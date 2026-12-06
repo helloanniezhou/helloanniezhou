@@ -1,19 +1,22 @@
 :root {
-  /* Pen art is 29 x 28; hotspot ~ nib — tweak x y if the tip feels off */
-  --cursor-pen: url("/cursors/pen.svg") 0 20, auto;
+  /* Align the pointer and canvas ink with the nib at the bottom-left tip. */
+  --cursor-pen: url("/cursors/pen-small.svg") 0 20, auto;
 
   --surface-card: hsl(0 0% 100%);
   --tc-black: hsl(240 10% 12%);
   --tc-grey: hsl(240 8% 38%);
   --accent: rgb(0, 0, 255);
   --radius-sm: 12px;
-  --space-3: 1.5rem;
+  --space-3: 1.29808rem;
 
   /* Type scale */
-  --tc-s: 1.1375rem;
-  --tc-m: 1.3rem;
-  --tc-l: 1.95rem;
-  --tc-xl: 2.275rem;
+  --tc-s: 0.9375rem;
+  --tc-m: 1.0625rem;
+  --tc-l: 1.5rem;
+  --tc-xl: 1.75rem;
+  --type-nav: 1rem;
+  --type-label: 1.125rem;
+  --type-project: 1.25rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -70,6 +73,8 @@ body,
 }
 
 body {
+  user-select: none;
+  -webkit-user-select: none;
   font-size: var(--tc-m);
   font-family: "Instrument Sans", sans-serif;
   color: var(--tc-black);
@@ -79,6 +84,17 @@ input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="c
 textarea,
 [contenteditable="true"] {
   cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ink-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
 }
 
 /* Deter casual copy/drag-save; does not block determined downloads */
@@ -113,7 +129,7 @@ img {
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 56px 96px;
+  padding: 48.46154px 83.07692px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -128,11 +144,11 @@ img {
 
 .intro-text {
   margin: 0;
-  font-size: 1.75rem;
-  font-weight: 300;
+  font-size: 1.42355rem;
+  font-weight: 400;
   color: var(--tc-black);
   line-height: 1.55;
-  padding-bottom: 1rem;
+  padding-bottom: 0.86538rem;
 }
 
 .intro-text--body {
@@ -141,17 +157,17 @@ img {
 
 @media (max-width: 1200px) {
   .page {
-    padding: 42px 28px;
+    padding: 36.34615px 24.23077px;
   }
 }
 
 @media (max-width: 768px) {
   .page {
-    padding: 26px 16px 32px;
+    padding: 22.5px 13.84615px 27.69231px;
   }
 
   .page.page--twocol {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 1.73077rem;
+    padding-right: 1.73077rem;
   }
 }

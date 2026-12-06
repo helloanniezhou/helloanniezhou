@@ -3,7 +3,7 @@
 article.project-doc {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.51442rem;
   width: 100%;
   max-width: 640px;
 }
@@ -12,12 +12,12 @@ article.project-doc > nav a {
   display: inline-flex;
   flex-direction: row;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.30288rem;
   font-size: var(--tc-s);
   font-weight: 400;
   color: var(--tc-grey);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 2.59615px;
 }
 
 article.project-doc > nav a:hover {
@@ -27,12 +27,12 @@ article.project-doc > nav a:hover {
 article.project-doc > header {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.30288rem;
 }
 
 article.project-doc > header h1 {
   margin: 0;
-  font-size: var(--tc-l, 28px);
+  font-size: var(--tc-l, 24.23077px);
   font-weight: 700;
   color: var(--tc-black);
   line-height: 1.2;
@@ -48,7 +48,7 @@ article.project-doc > header p {
 article.project-doc section {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.43269rem;
 }
 
 article.project-doc section h2 {
@@ -64,7 +64,7 @@ article.project-doc section > p {
   font-size: var(--tc-m);
   font-weight: 400;
   color: var(--tc-grey);
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
 article.project-doc strong {
@@ -79,13 +79,13 @@ article.project-doc .accent {
 
 article.project-doc .underline {
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 1.73077px;
 }
 
 article.project-doc dl {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.86538rem;
   margin: 0;
 }
 
@@ -100,11 +100,11 @@ article.project-doc dt {
 
 article.project-doc dd {
   margin: 0;
-  padding: 0 0 0.75rem;
+  padding: 0 0 0.64904rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   font-size: var(--tc-m);
   color: var(--tc-grey);
-  line-height: 1.55;
+  line-height: 1.65;
 }
 
 article.project-doc dd:last-of-type {
@@ -115,7 +115,7 @@ article.project-doc dd:last-of-type {
 article.project-doc figure {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.30288rem;
   margin: 0;
 }
 
@@ -164,15 +164,15 @@ article.project-doc ul {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.25962rem;
 }
 
 article.project-doc ul li {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.5rem;
-  padding: 0.75rem 0;
+  gap: 0.43269rem;
+  padding: 0.64904rem 0;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
@@ -204,7 +204,7 @@ article.project-doc ul li figure[data-viz="circle"] {
 
 article.project-doc ul li figure[data-viz="bars"] {
   flex-direction: column;
-  gap: 5px;
+  gap: 4.32692px;
   width: auto;
   height: auto;
   border: none;
@@ -255,13 +255,13 @@ article.project-doc section h3 + p {
 }
 
 article.project-doc section:has(> h2 + article) {
-  gap: 1rem;
+  gap: 0.86538rem;
 }
 
 article.project-doc section > article {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.30288rem;
 }
 
 article.project-doc section > article h3 {
@@ -291,5 +291,14 @@ article.project-doc section > img + p {
 }
 
 article.project-doc section > img + img {
-  margin-top: 1rem;
+  margin-top: 0.86538rem;
+}
+
+/* Consistent wrapping for case-study titles and long-form copy. */
+article.project-doc :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+article.project-doc p {
+  text-wrap: pretty;
 }

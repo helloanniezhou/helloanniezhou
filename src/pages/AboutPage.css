@@ -1,0 +1,83 @@
+.about-page {
+  width: 100%;
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+  text-wrap: balance;
+}
+
+.about-page p {
+  text-wrap: pretty;
+}
+
+.about-page h1.about-title {
+  min-height: 3.5rem;
+  margin-bottom: 1.5rem;
+  font-size: var(--type-label);
+  font-weight: 500;
+}
+
+.about-page .intro-text {
+  font-size: clamp(var(--tc-l), 2.256vw, var(--tc-xl));
+  line-height: 1.4;
+  padding-bottom: 1.25rem;
+}
+
+.about-page .intro-text--body {
+  font-size: var(--tc-m);
+  line-height: 1.65;
+  color: var(--tc-grey);
+  padding-bottom: 0;
+}
+
+.about-page .about-projects-section {
+  padding-top: 2.75rem;
+  scroll-margin-top: 2rem;
+}
+
+.home-projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-project {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgb(0 0 0 / 8%);
+}
+
+.home-project:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.about-page .home-project h3 {
+  font-size: var(--type-project);
+  line-height: 1.4;
+  margin: 0 0 0.5rem;
+}
+
+.home-project p {
+  margin: 0;
+  font-size: var(--tc-m);
+  line-height: 1.65;
+  color: var(--tc-grey);
+}
+
+.about-page a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+@media (max-width: 600px) {
+  .about-page .about-projects-section {
+    padding-top: 2.25rem;
+  }
+
+  .home-project {
+    padding: 1.25rem 0;
+  }
+}

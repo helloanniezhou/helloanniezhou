@@ -7,7 +7,9 @@ import ArtworkPage from "./pages/ArtworkPage";
 import ResumePage from "./pages/ResumePage";
 import CrmPage from "./pages/CrmPage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
+import SketchbookPage from "./pages/SketchbookPage";
 import ScrollReveal from "./components/ScrollReveal";
+import InkTrail from "./components/InkTrail";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -35,6 +37,7 @@ function App() {
   return (
     <div className="page page--twocol">
       <ScrollToTop />
+      <InkTrail />
       <ScrollReveal />
       <Analytics />
       <BlockImageContextMenu />
@@ -42,6 +45,7 @@ function App() {
         <Routes>
           <Route path="/CRM" element={<CrmPage />} />
           <Route path="/crm" element={<Navigate to="/CRM" replace />} />
+          <Route path="/sketchbook" element={<SketchbookPage />} />
           <Route element={<TwoColumnLayout />}>
             <Route path="/" element={<AboutPage />} />
             <Route path="/about" element={<Navigate to="/" replace />} />
@@ -53,9 +57,6 @@ function App() {
         </Routes>
       </div>
 
-      <footer className="tc-foot">
-        <p>Designed and developed by Annie Zhou</p>
-      </footer>
     </div>
   );
 }

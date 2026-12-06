@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { projects } from "../content/projects";
-import "./CrmPage.css";
 
 export default function CrmPage() {
   return (

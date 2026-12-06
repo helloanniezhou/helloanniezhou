@@ -1,0 +1,21 @@
+.home-doodle {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  aspect-ratio: 290 / 150;
+  margin: 0 0 8px;
+  pointer-events: none;
+}
+
+.home-doodle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@media (max-width: 600px) {
+  .home-doodle {
+    margin-bottom: 0;
+  }
+}

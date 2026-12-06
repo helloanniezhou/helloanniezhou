@@ -11,12 +11,10 @@
     "deploy:main": "bash scripts/deploy-main.sh"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.106.2",
     "@vercel/analytics": "^2.0.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "react-router-dom": "^7.13.2",
-    "react-transition-group": "^4.4.5"
+    "react-router-dom": "^7.13.2"
   },
   "devDependencies": {
     "vite": "^7.1.0"
