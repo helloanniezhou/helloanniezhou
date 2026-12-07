@@ -48,3 +48,7 @@ Blocks support paragraphs, headings (`heading_1`–`heading_3`), images, bullete
 Ask your coding assistant to edit the local content files or React components, for example: “Add a project called My Project with this case study and these images, using the current portfolio style.” No external editor or integration is required.
 
 The former `/CRM` route now shows the local project list and editing instructions. The former database integration and server authentication have been removed. No environment variables are required to run the site. Vercel analytics and the route rewrite configuration remain in use. Deploy using your existing hosting workflow after reviewing the changes.
+
+## Design system
+
+See [the design system](docs/design-system.md) for shared interaction patterns, tokens, and component usage.

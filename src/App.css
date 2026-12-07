@@ -11,7 +11,7 @@
 
   /* Type scale */
   --tc-s: 0.9375rem;
-  --tc-m: 1.0625rem;
+  --tc-m: var(--tc-s);
   --tc-l: 1.5rem;
   --tc-xl: 1.75rem;
   --type-nav: 1rem;
@@ -129,7 +129,7 @@ img {
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 48.46154px 83.07692px;
+  padding: 48.46154px 83.07692px 8rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -157,13 +157,13 @@ img {
 
 @media (max-width: 1200px) {
   .page {
-    padding: 36.34615px 24.23077px;
+    padding: 36.34615px 24.23077px 6rem;
   }
 }
 
 @media (max-width: 768px) {
   .page {
-    padding: 22.5px 13.84615px 27.69231px;
+    padding: 22.5px 13.84615px 5rem;
   }
 
   .page.page--twocol {

@@ -3,7 +3,7 @@ export const projects = [
   { slug: "project-genie", title: "Project Genie", published: true },
   { slug: "fitness-for-fitbit", title: "Google Health & Pixel Watch", published: true },
   { slug: "airwallex", title: "Airwallex", published: true },
-  { slug: "google-go", title: "Google Go", published: true },
+  { slug: "google-go", title: "Google Go", published: true, archived: true },
   { slug: "ask-health", title: "Ask Health for Fitbit", published: false },
 ];
 

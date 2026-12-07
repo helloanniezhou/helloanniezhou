@@ -54,7 +54,7 @@
 }
 
 .about-page .home-project h3 {
-  font-size: var(--type-project);
+  font-size: var(--tc-m);
   line-height: 1.4;
   margin: 0 0 0.5rem;
 }

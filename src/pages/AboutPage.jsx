@@ -1,30 +1,38 @@
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
+import Disclosure from "../components/ui/Disclosure";
 import RichText from "../components/content/RichText";
 import aboutProjectsDoc from "../content/about-projects.json";
 import "./AboutPage.css";
 
 
 
+function ProjectList({ blocks }) {
+  return (
+    <ul className="home-projects">
+      {blocks.map((block) => (
+        <li key={block.id} className="home-project">
+          <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
+          <p><RichText runs={block.richText.slice(1).map((run, index) => index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run)} /></p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function AboutPage() {
   const location = useLocation();
-  const prevPathRef = useRef(undefined);
 
   const projectBlocks = (aboutProjectsDoc?.blocks || []).filter((block) => block.type === "bulleted_list_item");
-  const hasProjects = Boolean(projectBlocks?.length);
+  const sections = [
+    { id: "projects", title: "Projects", blocks: projectBlocks.filter((block) => !block.archived) },
+    { id: "archive", title: "Archive", blocks: projectBlocks.filter((block) => block.archived) },
+  ];
 
   useLayoutEffect(() => {
-    const el = document.getElementById("projects");
-    const prev = prevPathRef.current;
-    prevPathRef.current = location.pathname;
-
-    if (!el || location.hash !== "#projects") return;
-
-    const navigatedHomeFromProject = prev != null && prev !== "/" && location.pathname === "/";
-    const initialLoadWithHash = prev === undefined && location.hash === "#projects";
-    if (navigatedHomeFromProject || initialLoadWithHash) {
-      el.scrollIntoView({ behavior: "auto", block: "start" });
-    }
+    const sectionId = location.hash.slice(1);
+    if (!["projects", "archive"].includes(sectionId)) return;
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: "auto", block: "start" });
   }, [location.pathname, location.hash]);
 
   return (
@@ -48,19 +56,20 @@ function AboutPage() {
         I currently lead design for Project Genie at Google Labs, drawing on a background in human-centered design and a Harvard MBA.
       </p>
 
-      {hasProjects ? (
-        <section id="projects" className="about-projects-section" aria-labelledby="projects-heading">
-          <h2 id="projects-heading">Projects</h2>
-          <ul className="home-projects">
-            {projectBlocks.map((block) => (
-              <li key={block.id} className="home-project">
-                <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
-                <p><RichText runs={block.richText.slice(1).map((run, index) => index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run)} /></p>
-              </li>
-            ))}
-          </ul>
+      {sections.filter((section) => section.blocks.length).map((section) => (
+        <section key={section.id} id={section.id} className="about-projects-section" aria-labelledby={`${section.id}-heading`}>
+          {section.id === "archive" ? (
+            <Disclosure id="archive-heading" label="Archive" heading className="disclosure--trailing">
+              <ProjectList blocks={section.blocks} />
+            </Disclosure>
+          ) : (
+            <>
+              <h2 id={`${section.id}-heading`}>{section.title}</h2>
+              <ProjectList blocks={section.blocks} />
+            </>
+          )}
         </section>
-      ) : null}
+      ))}
 
     </article>
   );

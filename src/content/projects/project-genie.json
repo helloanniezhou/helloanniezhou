@@ -6,7 +6,7 @@
       "type": "heading_3",
       "richText": [
         {
-          "text": "Overview",
+          "text": "Shaping a creation experience around an emerging world model.",
           "bold": true
         }
       ]
@@ -22,18 +22,7 @@
       "type": "paragraph",
       "richText": [
         {
-          "text": "I'm leading design for Project Genie",
-          "bold": true
-        },
-        {
-          "text": ", exploring how Google DeepMind’s "
-        },
-        {
-          "text": "latest frontier world model",
-          "bold": true
-        },
-        {
-          "text": " can enable new consumer experiences. I partner across product and research to shape product strategy and inform evolving model capabilities."
+          "text": "I lead design for Project Genie, exploring how Google DeepMind’s world models can enable new consumer experiences. Working with product, research, and engineering, I help define who we’re building for, explore what they want to create, and translate those learnings into product and design direction."
         }
       ]
     },
@@ -48,42 +37,6 @@
       ]
     },
     {
-      "id": "role-heading",
-      "type": "heading_3",
-      "richText": [
-        {
-          "text": "Role",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "role-design",
-      "type": "bulleted_list_item",
-      "richText": [
-        {
-          "text": "Lead UX design across a team of designers",
-          "bold": true
-        },
-        {
-          "text": ", setting the experience vision, design direction, and product principles."
-        }
-      ]
-    },
-    {
-      "id": "role-product",
-      "type": "bulleted_list_item",
-      "richText": [
-        {
-          "text": "Shape product direction and strategy with product managers and research scientists",
-          "bold": true
-        },
-        {
-          "text": ", translating emerging model capabilities into potential consumer use cases and bringing product and UX learnings into model development."
-        }
-      ]
-    },
-    {
       "id": "divider",
       "type": "divider"
     },
@@ -92,7 +45,7 @@
       "type": "heading_3",
       "richText": [
         {
-          "text": "The challenge",
+          "text": "Finding a starting point",
           "bold": true
         }
       ]
@@ -102,96 +55,72 @@
       "type": "paragraph",
       "richText": [
         {
-          "text": "The latest model is still taking shape.",
-          "bold": true
-        },
-        {
-          "text": " Product vision and model development need to inform each other. I lead the effort to explore what the latest model can enable through prototypes, bringing concrete product possibilities into the conversation with product managers and model research team."
+          "text": "We needed a product direction before we had seen the world model run. There were many possible applications—from multiplayer gameplay to digital storefronts—and open questions about what the technology could support and what people would find valuable."
         }
       ]
     },
     {
-      "id": "sprint-heading",
-      "type": "heading_3",
-      "richText": [
-        {
-          "text": "Prototype with the model.",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "sprint-intro",
+      "id": "workshop",
       "type": "paragraph",
       "richText": [
         {
-          "text": "I led cross-functional prototyping sprints",
-          "bold": true
-        },
-        {
-          "text": " to define a product vision and explore the latest model through prototypes. Working with the technology at an early stage helps us identify possible experiences and use cases."
+          "text": "I planned and led a cross-functional workshop with DeepMind and Labs to explore these possibilities. We chose AI creatives as our first audience, while keeping the specific applications open. Working directly with creators would help us understand what they wanted to make and which opportunities deserved further exploration."
         }
       ]
     },
     {
-      "id": "sprint-vision",
-      "type": "bulleted_list_item",
-      "richText": [
-        {
-          "text": "Define the vision. ",
-          "bold": true
-        },
-        {
-          "text": "Lead the cross-functional team in articulating a product vision around emerging model capabilities."
-        }
-      ]
-    },
-    {
-      "id": "sprint-prototypes",
-      "type": "bulleted_list_item",
-      "richText": [
-        {
-          "text": "Make the vision tangible. ",
-          "bold": true
-        },
-        {
-          "text": "Lead the prototyping effort, creating experiences with the early model to explore potential use cases."
-        }
-      ]
-    },
-    {
-      "id": "sprint-feedback",
-      "type": "bulleted_list_item",
-      "richText": [
-        {
-          "text": "Inform the next iteration. ",
-          "bold": true
-        },
-        {
-          "text": "Bring prototype learnings and model feedback to inform model hill-climbing and product opportunities."
-        }
-      ]
-    },
-    {
-      "id": "vision-heading",
+      "id": "creation-heading",
       "type": "heading_3",
       "richText": [
         {
-          "text": "Shape product direction",
+          "text": "Learning through creation",
           "bold": true
         }
       ]
     },
     {
-      "id": "vision",
+      "id": "creators",
       "type": "paragraph",
       "richText": [
         {
-          "text": "I work with the product managers to shape product direction, strategy, and roadmap.",
-          "bold": true
-        },
+          "text": "We began working with external designers and creators to understand what they wanted to build and how they approached making it."
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "type": "paragraph",
+      "richText": [
         {
-          "text": " Our partnership connects emerging world-model capabilities with potential consumer use cases and the experiences we want to build. I set the UX vision and design direction, establishing interaction patterns and principles for a new category of AI experience."
+          "text": "One clear barrier emerged: getting started was too difficult. We responded by providing template apps that creators could use as a starting point. This gave our exploration a concrete product problem to address: how to help someone take the first step toward making an interactive experience."
+        }
+      ]
+    },
+    {
+      "id": "quality-heading",
+      "type": "heading_3",
+      "richText": [
+        {
+          "text": "Making design quality part of the creation process",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "type": "paragraph",
+      "richText": [
+        {
+          "text": "I also saw a recurring quality problem in the apps we were producing. Their visual design needed stronger guidance."
+        }
+      ]
+    },
+    {
+      "id": "guidelines",
+      "type": "paragraph",
+      "richText": [
+        {
+          "text": "I steered the design-guideline effort and worked with engineering to put that guidance into a skill file the coding agent could use when building apps. This brought design direction into the generation process, giving the agent a reusable reference for the quality we wanted to achieve."
         }
       ]
     },
@@ -200,39 +129,7 @@
       "type": "heading_3",
       "richText": [
         {
-          "text": "Feed product learnings back into the model",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "model",
-      "type": "paragraph",
-      "richText": [
-        {
-          "text": "I share model feedback with Research team",
-          "bold": true
-        },
-        {
-          "text": " from a product and UX perspective. Our prototypes and learnings inform the direction of model improvement and help identify potential use cases."
-        }
-      ]
-    },
-    {
-      "id": "feedback-loop",
-      "type": "quote",
-      "richText": [
-        {
-          "text": "Emerging model capabilities → prototypes → product learnings → model direction"
-        }
-      ]
-    },
-    {
-      "id": "team-heading",
-      "type": "heading_3",
-      "richText": [
-        {
-          "text": "Lead the design team",
+          "text": "Connecting product exploration and model development",
           "bold": true
         }
       ]
@@ -242,11 +139,16 @@
       "type": "paragraph",
       "richText": [
         {
-          "text": "I lead a team of designers",
-          "bold": true
-        },
+          "text": "Alongside this work, I lead a team of designers and set the UX vision, interaction patterns, and product principles across parallel explorations."
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "type": "paragraph",
+      "richText": [
         {
-          "text": " across disciplines. Across parallel workstreams, I create coherence through shared interaction patterns, product principles, and a clear experience strategy."
+          "text": "I partner with PMs to shape product direction and share feedback with research from a product and UX perspective. Prototypes make potential experiences tangible and help us identify where model improvements could support the experiences we want to build."
         }
       ]
     },

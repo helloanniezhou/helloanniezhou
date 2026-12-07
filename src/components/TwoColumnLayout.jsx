@@ -1,34 +1,23 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, Outlet } from "react-router-dom";
 import { usePublishedPosts } from "../context/PublishedPostsContext";
 import { listCaseStudiesForNav } from "../content/projects";
 import "./TwoColumnLayout.css";
+import Disclosure from "./ui/Disclosure";
+
+function MenuIcon({ open = false, closing = false }) {
+  return (
+    <svg className={`menu-icon${open ? " menu-icon--open" : ""}${closing ? " menu-icon--closing" : ""}`} width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path className="menu-icon__top" d="M3 6h18" />
+      <path className="menu-icon__middle" d="M3 12h18" />
+      <path className="menu-icon__bottom" d="M3 18h18" />
+    </svg>
+  );
+}
 
 function linkClass({ isActive }) {
   return `tc-a${isActive ? " tc-a--on" : ""}`;
-}
-
-function ProjectsSideLink() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const onAbout = location.pathname === "/";
-
-  const handleClick = (e) => {
-    if (!onAbout) return;
-    e.preventDefault();
-    const el = document.getElementById("projects");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    navigate({ pathname: "/", hash: "projects" }, { replace: true });
-  };
-
-  return (
-    <Link to={{ pathname: "/", hash: "projects" }} className="tc-a" onClick={handleClick}>
-      Projects
-    </Link>
-  );
 }
 
 export default function TwoColumnLayout() {
@@ -53,7 +42,7 @@ export default function TwoColumnLayout() {
     const previousInert = page?.inert;
     document.body.style.overflow = "hidden";
     if (page) page.inert = true;
-    navigationRef.current?.querySelector("button")?.focus();
+    navigationRef.current?.querySelector("button")?.focus({ preventScroll: true });
     const media = window.matchMedia("(max-width: 1024px)");
     const onResize = () => { if (!media.matches) setMenuOpen(false); };
     media.addEventListener("change", onResize);
@@ -61,7 +50,7 @@ export default function TwoColumnLayout() {
       document.body.style.overflow = previousOverflow;
       if (page) page.inert = previousInert;
       media.removeEventListener("change", onResize);
-      menuButtonRef.current?.focus();
+      menuButtonRef.current?.focus({ preventScroll: true });
     };
   }, [menuOpen]);
   const closeMenu = () => {
@@ -89,7 +78,7 @@ export default function TwoColumnLayout() {
           if (!menuOpen) return;
           if (event.key === "Escape") closeMenu();
           if (event.key === "Tab") {
-            const controls = navigationRef.current.querySelectorAll("button, a[href]");
+            const controls = [...navigationRef.current.querySelectorAll("button, summary, a[href]")].filter((control) => control.getClientRects().length);
             const first = controls[0];
             const last = controls[controls.length - 1];
             if (event.shiftKey && document.activeElement === first) {
@@ -101,17 +90,17 @@ export default function TwoColumnLayout() {
         }}
       >
         <button className="tc-menu-toggle tc-menu-close" type="button" onClick={closeMenu} aria-label="Close navigation menu">
-          <span aria-hidden="true">×</span> Close
+          <MenuIcon open closing={menuClosing} />
+          <span>Close</span>
         </button>
         <div className="tc-stack">
           <NavLink to="/" end className={linkClass}>
             About
           </NavLink>
         </div>
-        <div className="tc-stack">
-          <ProjectsSideLink />
+        <Disclosure label="Projects" defaultOpen className="disclosure--trailing">
           <ul className="tc-stack tc-stack--tight">
-            {caseStudies.map(({ slug, title }) => (
+            {caseStudies.filter((project) => !project.archived).map(({ slug, title }) => (
               <li key={slug}>
                 <NavLink to={`/projects/${slug}`} className={linkClass}>
                   {slug === "fitness-for-fitbit" ? "Health Coach" : title}
@@ -119,7 +108,7 @@ export default function TwoColumnLayout() {
               </li>
             ))}
           </ul>
-        </div>
+        </Disclosure>
         <div className="tc-stack">
           <NavLink to="/resume" className={linkClass}>
             Resume
@@ -159,9 +148,7 @@ export default function TwoColumnLayout() {
           else { setMenuClosing(false); setMenuOpen(true); }
         }}
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d={menuOpen ? "M6 6l12 12M6 18L18 6" : "M3 6h18M3 12h18M3 18h18"} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
+        <MenuIcon />
         <span>{menuOpen ? "Close" : "Menu"}</span>
       </button>
       {menuOpen ? createPortal(navigation, document.body) : navigation}
