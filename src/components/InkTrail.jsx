@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { useTheme } from "../context/ThemeContext";
 
 const EDITABLE = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
 const LIFETIME = 1000;
@@ -7,6 +8,12 @@ const HOVER_LIFETIME = 160;
 
 export default function InkTrail() {
   const canvasRef = useRef(null);
+  const { currentTheme } = useTheme();
+  const inkColorRef = useRef(currentTheme.ink);
+
+  useEffect(() => {
+    inkColorRef.current = currentTheme.ink;
+  }, [currentTheme.ink]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -36,7 +43,7 @@ export default function InkTrail() {
     const draw = (now) => {
       context.clearRect(0, 0, width, height);
       strokes = strokes.filter((stroke) => now - stroke.time < (stroke.dragging ? LIFETIME : HOVER_LIFETIME));
-      context.strokeStyle = "#0000ff";
+      context.strokeStyle = inkColorRef.current;
       context.lineCap = "round";
       context.lineJoin = "round";
       for (const stroke of strokes) {

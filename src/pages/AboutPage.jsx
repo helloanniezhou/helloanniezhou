@@ -39,12 +39,7 @@ function AboutPage() {
     <article className="md about-page">
       <h1 className="about-title">
         About Annie
-        <img
-          className="about-title__look"
-          src="/cursors/look.svg"
-          alt=""
-          decoding="async"
-        />
+        <span className="about-title__look" aria-hidden="true" />
       </h1>
       <p className="intro-text">
         <strong>I shape product direction through design.</strong>

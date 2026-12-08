@@ -101,7 +101,7 @@ article.project-doc dt {
 article.project-doc dd {
   margin: 0;
   padding: 0 0 0.64904rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--tc-border);
   font-size: var(--tc-m);
   color: var(--tc-grey);
   line-height: 1.65;
@@ -122,7 +122,7 @@ article.project-doc figure {
 article.project-doc figure > img {
   display: block;
   width: 100%;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--tc-border);
 }
 
 article.project-doc figcaption {
@@ -141,7 +141,7 @@ article.project-doc hr {
   height: 1px;
   width: 100%;
   margin: 0;
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--tc-border);
 }
 
 article.project-doc blockquote {
@@ -173,7 +173,7 @@ article.project-doc ul li {
   align-items: flex-start;
   gap: 0.43269rem;
   padding: 0.64904rem 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--tc-border);
 }
 
 article.project-doc ul li:last-child {
@@ -232,7 +232,7 @@ article.project-doc ul li > i:first-child + p {
 article.project-doc section > img {
   display: block;
   width: 100%;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--tc-border);
 }
 
 article.project-doc section > p > strong {
