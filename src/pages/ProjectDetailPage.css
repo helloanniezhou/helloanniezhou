@@ -20,8 +20,9 @@ article.project-doc > nav a {
   text-underline-offset: 2.59615px;
 }
 
-article.project-doc > nav a:hover {
-  color: var(--tc-black);
+article.project-doc > nav a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 article.project-doc > header {

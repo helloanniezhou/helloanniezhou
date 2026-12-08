@@ -1,10 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { NavLink, Outlet } from "react-router-dom";
-import { usePublishedPosts } from "../context/PublishedPostsContext";
-import { listCaseStudiesForNav } from "../content/projects";
 import "./TwoColumnLayout.css";
-import Disclosure from "./ui/Disclosure";
+import ThemeSwatch from "./ThemeSwatch";
 
 function MenuIcon({ open = false, closing = false }) {
   return (
@@ -60,10 +58,6 @@ export default function TwoColumnLayout() {
       setMenuClosing(true);
     }
   };
-  const { isSlugPublished } = usePublishedPosts();
-  const caseStudies = listCaseStudiesForNav().filter(
-    ({ slug }) => isSlugPublished(slug)
-  );
 
   const navigation = (
       <nav
@@ -95,20 +89,9 @@ export default function TwoColumnLayout() {
         </button>
         <div className="tc-stack">
           <NavLink to="/" end className={linkClass}>
-            About
+            Work
           </NavLink>
         </div>
-        <Disclosure label="Projects" defaultOpen className="disclosure--trailing">
-          <ul className="tc-stack tc-stack--tight">
-            {caseStudies.filter((project) => !project.archived).map(({ slug, title }) => (
-              <li key={slug}>
-                <NavLink to={`/projects/${slug}`} className={linkClass}>
-                  {slug === "fitness-for-fitbit" ? "Health Coach" : title}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </Disclosure>
         <div className="tc-stack">
           <NavLink to="/resume" className={linkClass}>
             Resume
@@ -119,17 +102,20 @@ export default function TwoColumnLayout() {
             Artwork
           </NavLink>
         </div>
-        <div className="tc-socials">
-          <a className="tc-social" href="https://www.linkedin.com/in/annieyezhou/" target="_blank" rel="noopener noreferrer" aria-label="Annie Zhou on LinkedIn (opens in a new tab)" title="LinkedIn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M5.4 7.5a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2ZM3.6 9h3.6v12H3.6V9Zm5.9 0H13v1.6h.1c.5-.9 1.7-1.9 3.5-1.9 3.8 0 4.5 2.4 4.5 5.5V21h-3.6v-6c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.5V9Z" />
-            </svg>
-          </a>
-          <a className="tc-social" href="https://x.com/anniezhouu" target="_blank" rel="noopener noreferrer" aria-label="Annie Zhou on X (opens in a new tab)" title="X">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.2-8.3L1.8 2h6.5l4.4 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z" />
-            </svg>
-          </a>
+        <div className="tc-side-tools">
+          <div className="tc-socials">
+            <a className="tc-social" href="https://www.linkedin.com/in/annieyezhou/" target="_blank" rel="noopener noreferrer" aria-label="Annie Zhou on LinkedIn (opens in a new tab)" title="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5.4 7.5a2.1 2.1 0 1 0 0-4.2 2.1 2.1 0 0 0 0 4.2ZM3.6 9h3.6v12H3.6V9Zm5.9 0H13v1.6h.1c.5-.9 1.7-1.9 3.5-1.9 3.8 0 4.5 2.4 4.5 5.5V21h-3.6v-6c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.5V9Z" />
+              </svg>
+            </a>
+            <a className="tc-social" href="https://x.com/anniezhouu" target="_blank" rel="noopener noreferrer" aria-label="Annie Zhou on X (opens in a new tab)" title="X">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.2-8.3L1.8 2h6.5l4.4 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z" />
+              </svg>
+            </a>
+          </div>
+          <ThemeSwatch />
         </div>
       </nav>
   );

@@ -15,8 +15,16 @@
 .about-page h1.about-title {
   min-height: 3.5rem;
   margin-bottom: 1.5rem;
+}
+
+.about-page h1.about-title,
+.about-page #projects-heading {
+  font-family: inherit;
   font-size: var(--type-label);
   font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .about-page .intro-text {
@@ -45,7 +53,7 @@
 
 .home-project {
   padding: 1.5rem 0;
-  border-bottom: 1px solid rgb(0 0 0 / 8%);
+  border-bottom: 1px solid var(--tc-border);
 }
 
 .home-project:last-child {

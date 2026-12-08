@@ -108,7 +108,7 @@ export default function HomeDoodle() {
             <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.1" xChannelSelector="R" yChannelSelector="G" />
           </filter>
         </defs>
-        <path ref={path} d={threadPath(0)} fill="none" stroke="#0000FF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" filter={`url(#${filterId})`} />
+        <path ref={path} d={threadPath(0)} fill="none" stroke="var(--illustration, #0000FF)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" filter={`url(#${filterId})`} />
       </svg>
     </div>
   );

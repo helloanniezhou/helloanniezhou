@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { useTheme } from "../context/ThemeContext";
 
 const EDITABLE = 'input, textarea, select, [contenteditable]:not([contenteditable="false"])';
 const LIFETIME = 1000;
@@ -7,6 +8,12 @@ const HOVER_LIFETIME = 160;
 
 export default function InkTrail() {
   const canvasRef = useRef(null);
+  const { currentTheme } = useTheme();
+  const inkColorRef = useRef(currentTheme.ink);
+
+  useEffect(() => {
+    inkColorRef.current = currentTheme.ink;
+  }, [currentTheme.ink]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -36,7 +43,7 @@ export default function InkTrail() {
     const draw = (now) => {
       context.clearRect(0, 0, width, height);
       strokes = strokes.filter((stroke) => now - stroke.time < (stroke.dragging ? LIFETIME : HOVER_LIFETIME));
-      context.strokeStyle = "#0000ff";
+      context.strokeStyle = inkColorRef.current;
       context.lineCap = "round";
       context.lineJoin = "round";
       for (const stroke of strokes) {
@@ -91,7 +98,7 @@ export default function InkTrail() {
       if (activeStroke.points.length > 3000) activeStroke.points.splice(0, activeStroke.points.length - 3000);
       if (frame === null) frame = requestAnimationFrame(draw);
     };
-    const preventSelection = (event) => {
+    const preventDrag = (event) => {
       if (!event.target.closest?.(EDITABLE)) event.preventDefault();
     };
     resize();
@@ -103,8 +110,7 @@ export default function InkTrail() {
     window.addEventListener("scroll", clear, true);
     window.addEventListener("blur", clear);
     document.addEventListener("pointerleave", reset);
-    document.addEventListener("selectstart", preventSelection);
-    document.addEventListener("dragstart", preventSelection);
+    document.addEventListener("dragstart", preventDrag);
     return () => {
       if (frame !== null) cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", move);
@@ -115,8 +121,7 @@ export default function InkTrail() {
       window.removeEventListener("scroll", clear, true);
       window.removeEventListener("blur", clear);
       document.removeEventListener("pointerleave", reset);
-      document.removeEventListener("selectstart", preventSelection);
-      document.removeEventListener("dragstart", preventSelection);
+      document.removeEventListener("dragstart", preventDrag);
     };
   }, []);
 

@@ -39,12 +39,19 @@ function AboutPage() {
     <article className="md about-page">
       <h1 className="about-title">
         About Annie
-        <img
-          className="about-title__look"
-          src="/cursors/look.svg"
-          alt=""
-          decoding="async"
-        />
+        <svg className="about-title__look" viewBox="0 0 39 38" aria-hidden="true" focusable="false">
+          <g className="look-open">
+            <use href="/cursors/look.svg#left-outline" />
+            <use href="/cursors/look.svg#right-outline" />
+            <g className="look-pupils">
+              <use href="/cursors/look.svg#left-pupil" />
+              <use href="/cursors/look.svg#right-pupil" />
+            </g>
+          </g>
+          <path className="look-lids" d="M3 23 Q8 29 15 23 M15 25 Q22 32 32 25" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <use href="/cursors/look.svg#left-brow" />
+          <use href="/cursors/look.svg#right-brow" />
+        </svg>
       </h1>
       <p className="intro-text">
         <strong>I shape product direction through design.</strong>

@@ -151,7 +151,7 @@
 .md .content-quote {
   margin: 1.51442rem 0;
   padding-left: 0.86538rem;
-  border-left: 3px solid rgba(0, 0, 0, 0.08);
+  border-left: 3px solid var(--tc-border);
 }
 
 .md .content-quote p {
@@ -164,7 +164,7 @@
 .md .content-divider {
   width: 100%;
   border: none;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid var(--tc-border);
   margin: 0 0 1.51442rem;
 }
 
@@ -197,7 +197,7 @@
   margin: 0 0 1.51442rem;
   padding: 0.64904rem 0.86538rem;
   border-radius: 0;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--tc-border);
   background: transparent;
 }
 
@@ -225,13 +225,13 @@
   overflow-x: auto;
   font-size: var(--tc-s);
   line-height: 1.45;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--tc-border);
   background: transparent;
 }
 
 .md .content-toggle {
   margin: 0 0 1.51442rem;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--tc-border);
   padding: 0.43269rem 0.64904rem;
 }
 

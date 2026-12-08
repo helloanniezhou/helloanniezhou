@@ -6,6 +6,9 @@
   --tc-black: hsl(240 10% 12%);
   --tc-grey: hsl(240 8% 38%);
   --accent: rgb(0, 0, 255);
+  --illustration: #0000ff;
+  --tc-border: rgb(0 0 0 / 8%);
+  --selection-bg: rgb(0 0 255 / 25%);
   --radius-sm: 12px;
   --space-3: 1.29808rem;
 
@@ -14,12 +17,42 @@
   --tc-m: var(--tc-s);
   --tc-l: 1.5rem;
   --tc-xl: 1.75rem;
-  --type-nav: 1rem;
+  --type-nav: var(--tc-m);
   --type-label: 1.125rem;
   --type-project: 1.25rem;
 }
 
+:root[data-theme="pink"] {
+  --cursor-pen: url("/cursors/pen-small-pink.svg") 0 20, auto;
+
+  --surface-card: #fce9ef;
+  --tc-black: #361623;
+  --tc-grey: #76485a;
+  --accent: #d62f73;
+  --illustration: #d62f73;
+  --tc-border: rgb(54 22 35 / 11%);
+  --selection-bg: rgb(214 47 115 / 22%);
+}
+
+:root[data-theme="red"] {
+  --cursor-pen: url("/cursors/pen-small-red.svg") 0 20, auto;
+
+  --surface-card: #292D0D;
+  --tc-black: #E5EAA4;
+  --tc-grey: #B9BF89;
+  --accent: #CAD63C;
+  --illustration: var(--accent);
+  --tc-border: rgb(229 234 164 / 16%);
+  --selection-bg: var(--accent);
+  --selection-ink: var(--surface-card);
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  html,
+  body {
+    transition: background-color 280ms ease, color 280ms ease;
+  }
+
   .route-frame {
     animation: page-fade-in 220ms ease-out both;
   }
@@ -51,13 +84,14 @@
 
 /* Styles for all selected text */
 ::selection {
-  background-color: rgb(0, 0, 255,0.25); 
-
+  background-color: var(--selection-bg);
+  color: var(--selection-ink, currentColor);
 }
 
 /* Specific to Firefox (optional but recommended) */
 ::-moz-selection {
-  background-color: rgb(0, 0, 255,0.25); 
+  background-color: var(--selection-bg);
+  color: var(--selection-ink, currentColor);
 }
 
 
@@ -73,8 +107,6 @@ body,
 }
 
 body {
-  user-select: none;
-  -webkit-user-select: none;
   font-size: var(--tc-m);
   font-family: "Instrument Sans", sans-serif;
   color: var(--tc-black);

@@ -64,6 +64,17 @@
   font-weight: 500;
 }
 
+.tc-side-tools {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tc-side-tools > .theme-swatch {
+  margin-top: auto;
+}
+
 .tc-socials {
   display: flex;
   align-items: center;
@@ -116,9 +127,35 @@
 }
 
 .about-title__look {
+  display: inline-block;
   flex-shrink: 0;
   width: 3.5rem;
-  height: auto;
+  aspect-ratio: 39 / 38;
+  color: var(--illustration);
+}
+
+.look-lids { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .look-open { animation: look-close 4s ease-in-out infinite; }
+  .look-lids { animation: look-lids 4s ease-in-out infinite; }
+  .look-pupils { animation: look-glance 8s ease-in-out infinite; }
+}
+
+@keyframes look-close {
+  0%, 60%, 66%, 100% { clip-path: inset(0); }
+  62.5%, 63.5% { clip-path: inset(65% 0 35%); }
+}
+
+@keyframes look-lids {
+  0%, 60%, 66%, 100% { opacity: 0; }
+  62.5%, 63.5% { opacity: 1; }
+}
+
+@keyframes look-glance {
+  0%, 17%, 51%, 100% { transform: translate(0, 0); }
+  20%, 44% { transform: translate(2px, -0.6px); }
+  70%, 88% { transform: translate(0.6px, 0.7px); }
 }
 
 .md h2 {
@@ -141,7 +178,8 @@
   text-underline-offset: 3px;
 }
 
-.md a:hover {
+.md a:is(:hover, :focus-visible),
+.md a:is(:hover, :focus-visible) :where(span, strong, em, code) {
   color: var(--accent);
   text-decoration-color: var(--accent);
 }
@@ -279,6 +317,24 @@ article.project-doc .md {
 }
 
 @media (min-width: 1025px) {
+  .tc {
+    --sidebar-width: 6.5rem;
+  }
+
+  .tc-body {
+    margin-inline-start: calc(var(--sidebar-width) + 3.02885rem);
+  }
+
+  .tc-side {
+    position: fixed;
+    top: 1.73077rem;
+    width: calc(var(--sidebar-width) + 12px);
+    box-sizing: border-box;
+    height: calc(100dvh - 3rem);
+    padding: 4px 12px 12px 12px;
+    margin: -4px 0 0 -12px;
+  }
+
   .tc-side .disclosure__trigger {
     min-height: 0;
     font-size: var(--type-nav);
@@ -416,7 +472,7 @@ body:has(.page--twocol) {
 
   .tc-side .tc-a {
     display: block;
-    font-size: var(--tc-s);
+    font-size: var(--type-nav);
     line-height: 1.5;
     min-height: 44px;
     align-content: center;
@@ -437,8 +493,18 @@ body:has(.page--twocol) {
     padding-top: 0.25rem;
   }
 
+  .tc-side .tc-side-tools {
+    gap: 0.125rem;
+  }
+
   .tc-menu-close {
     flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-title__look {
+    transition: none;
   }
 }
 
