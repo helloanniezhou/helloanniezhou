@@ -37,12 +37,12 @@
 :root[data-theme="green"] {
   --cursor-pen: url("/cursors/pen-small-green.svg") 0 20, auto;
 
-  --surface-card: #21450e;
+  --surface-card: #132908;
   --tc-black: #cad63c;
-  --tc-grey: #a7ba5c;
+  --tc-grey: #a2b657;
   --accent: #eef5a8;
   --illustration: #cad63c;
-  --tc-border: rgb(202 214 60 / 16%);
+  --tc-border: rgb(202 214 60 / 15%);
   --selection-bg: rgb(202 214 60 / 28%);
 }
 

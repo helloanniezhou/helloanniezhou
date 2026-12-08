@@ -54,8 +54,8 @@
 }
 
 .theme-swatch__btn--green {
-  --swatch-fill: linear-gradient(135deg, #21450e 50%, #cad63c 50%);
-  --swatch-edge: rgb(33 69 14 / 22%);
+  --swatch-fill: linear-gradient(135deg, #132908 50%, #cad63c 50%);
+  --swatch-edge: rgb(19 41 8 / 24%);
   --swatch-ripple: #cad63c;
 }
 
