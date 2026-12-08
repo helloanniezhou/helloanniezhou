@@ -34,16 +34,16 @@
   --selection-bg: rgb(214 47 115 / 22%);
 }
 
-:root[data-theme="red"] {
-  --cursor-pen: url("/cursors/pen-small-red.svg") 0 20, auto;
+:root[data-theme="green"] {
+  --cursor-pen: url("/cursors/pen-small-green.svg") 0 20, auto;
 
-  --surface-card: #460812;
-  --tc-black: #ffd6e5;
-  --tc-grey: #e593b3;
-  --accent: #fff2f7;
-  --illustration: #ffb3d0;
-  --tc-border: rgb(255 214 229 / 14%);
-  --selection-bg: rgb(255 179 208 / 28%);
+  --surface-card: #21450e;
+  --tc-black: #cad63c;
+  --tc-grey: #a7ba5c;
+  --accent: #eef5a8;
+  --illustration: #cad63c;
+  --tc-border: rgb(202 214 60 / 16%);
+  --selection-bg: rgb(202 214 60 / 28%);
 }
 
 @media (prefers-reduced-motion: no-preference) {

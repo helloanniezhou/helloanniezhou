@@ -16,23 +16,28 @@ export const THEMES = [
     favicon: "/cursors/pen-small-pink.svg",
   },
   {
-    id: "red",
-    label: "Red & baby pink dark theme",
-    ink: "#ffb3d0",
-    favicon: "/cursors/pen-small-red.svg",
+    id: "green",
+    label: "Forest green dark theme",
+    ink: "#cad63c",
+    favicon: "/cursors/pen-small-green.svg",
   },
 ];
 
 const VALID_THEME_IDS = new Set(THEMES.map((item) => item.id));
 
+function normalizeThemeId(value) {
+  if (value === "red") return "green";
+  return value && VALID_THEME_IDS.has(value) ? value : null;
+}
+
 function readInitialTheme() {
   if (typeof document !== "undefined") {
-    const preset = document.documentElement.dataset.theme;
-    if (preset && VALID_THEME_IDS.has(preset)) return preset;
+    const preset = normalizeThemeId(document.documentElement.dataset.theme);
+    if (preset) return preset;
   }
   try {
-    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved && VALID_THEME_IDS.has(saved)) return saved;
+    const saved = normalizeThemeId(window.localStorage.getItem(THEME_STORAGE_KEY));
+    if (saved) return saved;
   } catch {
     // Ignore storage access errors in restricted browsing modes.
   }

@@ -53,29 +53,29 @@
   --swatch-ripple: #d62f73;
 }
 
-.theme-swatch__btn--red {
-  --swatch-fill: linear-gradient(135deg, #460812 50%, #ffb3d0 50%);
-  --swatch-edge: rgb(54 22 35 / 18%);
-  --swatch-ripple: #ffb3d0;
+.theme-swatch__btn--green {
+  --swatch-fill: linear-gradient(135deg, #21450e 50%, #cad63c 50%);
+  --swatch-edge: rgb(33 69 14 / 22%);
+  --swatch-ripple: #cad63c;
 }
 
-:root[data-theme="red"] .theme-swatch__btn--blue {
-  --swatch-edge: rgb(255 214 229 / 32%);
+:root[data-theme="green"] .theme-swatch__btn--blue {
+  --swatch-edge: rgb(202 214 60 / 34%);
 }
 
-:root[data-theme="red"] .theme-swatch__btn--pink {
-  --swatch-edge: rgb(255 214 229 / 28%);
+:root[data-theme="green"] .theme-swatch__btn--pink {
+  --swatch-edge: rgb(202 214 60 / 28%);
 }
 
-:root[data-theme="red"] .theme-swatch__btn--red {
-  --swatch-edge: rgb(255 214 229 / 34%);
+:root[data-theme="green"] .theme-swatch__btn--green {
+  --swatch-edge: rgb(202 214 60 / 38%);
 }
 
 .theme-swatch__btn:hover .theme-swatch__dot {
   transform: scale(1.18);
 }
 
-.theme-swatch__btn--red:hover .theme-swatch__dot {
+.theme-swatch__btn--green:hover .theme-swatch__dot {
   transform: scale(1.18) rotate(-22deg);
 }
 
@@ -118,7 +118,7 @@
   }
 
   .theme-swatch__btn:hover .theme-swatch__dot,
-  .theme-swatch__btn--red:hover .theme-swatch__dot,
+  .theme-swatch__btn--green:hover .theme-swatch__dot,
   .theme-swatch__btn:active .theme-swatch__dot {
     transform: none;
   }

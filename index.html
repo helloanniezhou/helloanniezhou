@@ -14,7 +14,8 @@
     <script>
       try {
         var t = localStorage.getItem("portfolio-theme");
-        if (t === "blue" || t === "pink" || t === "red") {
+        if (t === "red") t = "green";
+        if (t === "blue" || t === "pink" || t === "green") {
           document.documentElement.dataset.theme = t;
         }
       } catch (e) {}
