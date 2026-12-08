@@ -600,5 +600,84 @@
         }
       ]
     }
+  ],
+  "slides": [
+    {
+      "label": "Overview",
+      "title": "Google Health Coach",
+      "body": "How could an early AI chatbot coach someone through an everyday health decision?",
+      "role": "Design lead, managing three designers",
+      "image": "/project-images/ask-health/HealthCoach_Inline.width-2000.format-webp.webp",
+      "alt": "Google Health Coach public product visual",
+      "links": [
+        {
+          "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/HealthApp-2-Onboarding_Hero_1.width-1200.format-webp.webp",
+          "label": "Open full visual ↗"
+        }
+      ],
+      "id": "fitness-for-fitbit-1"
+    },
+    {
+      "label": "Challenge",
+      "title": "The wearable only knew part of the story",
+      "body": "A watch can record sleep and exercise. It can’t tell whether someone is traveling, has access to a gym or wants to train for a race. To coach someone, we needed to connect what the wearable sensed with what the person wanted to do next.",
+      "choices": [
+        {
+          "title": "What the watch knows",
+          "body": "Sleep and activity"
+        },
+        {
+          "title": "What the person knows",
+          "body": "Goals, equipment and time"
+        }
+      ],
+      "id": "fitness-for-fitbit-2"
+    },
+    {
+      "label": "Solution",
+      "title": "Design the conversation around a real decision",
+      "body": "I led early AI fitness exploration and prototyping. My team evaluated coaching responses. We had to look at the advice itself as part of the experience a person would receive.",
+      "image": "/project-images/ask-health/Ask_Coach.width-1000.format-webp.webp",
+      "alt": "Ask Coach conversation interface from Annie’s portfolio",
+      "id": "fitness-for-fitbit-3"
+    },
+    {
+      "label": "Solution",
+      "title": "Let people revise the plan",
+      "body": "In the public preview, people could start with a conversation about their goals, then ask for a workout that fit their equipment or change a session when their circumstances changed.",
+      "image": "/project-images/ask-health/hands_on_PHA_inline_a.width-2000.format-webp.webp",
+      "alt": "Personal health coach interface from the Fitbit preview",
+      "links": [
+        {
+          "url": "https://blog.google/products-and-platforms/devices/fitbit/personal-health-coach-public-preview/",
+          "label": "Public preview ↗"
+        }
+      ],
+      "id": "fitness-for-fitbit-4"
+    },
+    {
+      "label": "Impact",
+      "title": "500,000+ people gave preview feedback",
+      "body": "The preview began with eligible US Android Fitbit Premium users in October 2025. By May 2026, Google reported feedback from more than half a million users. People asked for more flexible plans and help performing workouts.",
+      "quote": "“I don’t need constant reminders to turn off my phone at night or take it easy on busy days.”",
+      "credit": "Rita El Khoury, Android Authority · hands-on review",
+      "links": [
+        {
+          "url": "https://support.google.com/googlehealth/thread/434012473/we-listened-to-your-feedback?hl=en",
+          "label": "Preview feedback ↗"
+        },
+        {
+          "url": "https://www.androidauthority.com/fitbit-new-health-coach-worse-than-my-mom-3668153/",
+          "label": "Read the review ↗"
+        }
+      ],
+      "id": "fitness-for-fitbit-5"
+    },
+    {
+      "label": "Learning",
+      "title": "Good coaching leaves room to change the plan",
+      "body": "A workout can fit someone’s activity history and still be wrong for today. I’d judge a coaching response by what happens next. Can the person explain what changed, adjust the plan, and leave knowing what to do?",
+      "id": "fitness-for-fitbit-6"
+    }
   ]
 }

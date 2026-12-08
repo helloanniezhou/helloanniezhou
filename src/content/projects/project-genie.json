@@ -161,5 +161,108 @@
       "loop": true,
       "title": "Project Genie demo"
     }
+  ],
+  "slides": [
+    {
+      "label": "Overview",
+      "title": "Project Genie",
+      "body": "What should we build with a world model?",
+      "role": "Design lead, Google Labs",
+      "video": "/project-images/project-genie/projectGenie.mp4",
+      "poster": "/project-images/project-genie/clayplace.webp",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=YxkGdX4WIBE",
+          "label": "Open full visual ↗"
+        }
+      ],
+      "id": "project-genie-1"
+    },
+    {
+      "label": "Challenge",
+      "title": "What would bring someone back?",
+      "body": "A demo could show someone what it felt like to step inside a photorealistic world. Leadership wanted us to turn that capability into a product. We needed to find a reason someone would use it again.",
+      "id": "project-genie-2"
+    },
+    {
+      "label": "Product decision",
+      "title": "Should we build for one use or let creators explore?",
+      "body": "Our PM and I explored ideas from multiplayer games to digital storefronts. The model was still developing, and we had little evidence that any one application could serve people better than their existing tools.",
+      "choices": [
+        {
+          "title": "One use case",
+          "body": "Build for a specific task, such as film previsualization."
+        },
+        {
+          "title": "A creation tool",
+          "body": "Give creators the tools to try many use cases."
+        }
+      ],
+      "id": "project-genie-3"
+    },
+    {
+      "label": "Solution",
+      "title": "We built a creation platform for AI creatives",
+      "body": "We started with people already making things with AI. A filmmaker could try a scene before shooting it. A developer could test an idea for gameplay. We built an agent to help both turn an idea into a world they could explore.",
+      "image": "/project-images/project-genie/slide-4.webp",
+      "alt": "External creators gathered around a laptop during the Project Genie workshop",
+      "id": "project-genie-4"
+    },
+    {
+      "label": "Problem",
+      "title": "Creators got stuck before we could see their ideas",
+      "body": "I led workshops with external creators. When we saw how hard it was to start from scratch, we gave them template apps they could change.",
+      "choices": [
+        {
+          "title": "Start with a template",
+          "body": "Choose an existing experience."
+        },
+        {
+          "title": "Make a first edit",
+          "body": "Change one part of it."
+        }
+      ],
+      "id": "project-genie-5"
+    },
+    {
+      "label": "Solution",
+      "title": "The agent needed design guidance, too",
+      "body": "The generated apps often looked rough. I worked with engineering to put design guidelines into a skill file the coding agent could use while building each app.",
+      "choices": [
+        {
+          "title": "Design guidelines",
+          "body": "Describe how a generated app should look and behave."
+        },
+        {
+          "title": "Agent instructions",
+          "body": "Give the coding agent those guidelines as it builds the interface."
+        }
+      ],
+      "id": "project-genie-6"
+    },
+    {
+      "label": "Impact",
+      "title": "People could create, explore and remix a world",
+      "body": "The January 2026 launch opened the prototype to US Google AI Ultra subscribers aged 18+. Early sessions lasted up to 60 seconds. In a launch-day test, a reviewer enjoyed steering around a track and noticed when the road unexpectedly became grass.",
+      "quote": "“I enjoyed trying to make the turns and stay on the road.”",
+      "credit": "Jay Peters, The Verge · hands-on review",
+      "links": [
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/",
+          "label": "Google launch ↗"
+        },
+        {
+          "url": "https://www.theverge.com/news/869726/google-ai-project-genie-3-world-model-hands-on",
+          "label": "Read the review ↗"
+        }
+      ],
+      "id": "project-genie-7"
+    },
+    {
+      "label": "Learning",
+      "title": "The first edit told us what the creator cared about",
+      "body": "Giving someone a working example changed what I could learn. Their first edit showed me which part of the experience they wanted to make their own.",
+      "id": "project-genie-8"
+    }
   ]
 }

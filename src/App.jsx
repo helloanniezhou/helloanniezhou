@@ -6,6 +6,7 @@ import AboutPage from "./pages/AboutPage";
 import ArtworkPage from "./pages/ArtworkPage";
 import ResumePage from "./pages/ResumePage";
 import CrmPage from "./pages/CrmPage";
+import ProjectSlides from "./pages/ProjectSlides";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
 import SketchbookPage from "./pages/SketchbookPage";
 import ScrollReveal from "./components/ScrollReveal";
@@ -46,6 +47,7 @@ function App() {
           <Route path="/CRM" element={<CrmPage />} />
           <Route path="/crm" element={<Navigate to="/CRM" replace />} />
           <Route path="/sketchbook" element={<SketchbookPage />} />
+          <Route path="/projects/:slug/slide" element={<ProjectSlides />} />
           <Route element={<TwoColumnLayout />}>
             <Route path="/" element={<AboutPage />} />
             <Route path="/about" element={<Navigate to="/" replace />} />
