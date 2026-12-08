@@ -6,8 +6,17 @@
       "type": "heading_3",
       "richText": [
         {
-          "text": "Shaping a creation experience around an emerging world model.",
+          "text": "What should we build with a world model?",
           "bold": true
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "type": "paragraph",
+      "richText": [
+        {
+          "text": "I led design for this phase of Project Genie at Google Labs from June to November 2026, coordinating four designers. I partnered with product, engineering, and DeepMind research to explore what people could make with a world model and build a platform where creators could try those ideas."
         }
       ]
     },
@@ -16,15 +25,6 @@
       "type": "video",
       "url": "https://www.youtube-nocookie.com/embed/YxkGdX4WIBE",
       "title": "Project Genie — Experimenting with infinite interactive worlds"
-    },
-    {
-      "id": "overview",
-      "type": "paragraph",
-      "richText": [
-        {
-          "text": "I lead design for Project Genie, exploring how Google DeepMind’s world models can enable new consumer experiences. Working with product, research, and engineering, I help define who we’re building for, explore what they want to create, and translate those learnings into product and design direction."
-        }
-      ]
     },
     {
       "id": "links",
@@ -45,7 +45,7 @@
       "type": "heading_3",
       "richText": [
         {
-          "text": "Finding a starting point",
+          "text": "We had to pick a direction before we could try the model",
           "bold": true
         }
       ]
@@ -55,7 +55,7 @@
       "type": "paragraph",
       "richText": [
         {
-          "text": "We needed a product direction before we had seen the world model run. There were many possible applications—from multiplayer gameplay to digital storefronts—and open questions about what the technology could support and what people would find valuable."
+          "text": "A world model could let someone step inside a generated scene and interact with it in real time. We needed to show what that felt like and find out where it could help people do something they already cared about."
         }
       ]
     },
@@ -64,91 +64,35 @@
       "type": "paragraph",
       "richText": [
         {
-          "text": "I planned and led a cross-functional workshop with DeepMind and Labs to explore these possibilities. We chose AI creatives as our first audience, while keeping the specific applications open. Working directly with creators would help us understand what they wanted to make and which opportunities deserved further exploration."
+          "text": "I led a workshop with Labs and DeepMind before we had hands-on access to the model. We explored game development, interactive storytelling, digital storefronts, and online exhibitions."
         }
       ]
     },
     {
-      "id": "creation-heading",
+      "id": "direction-heading",
       "type": "heading_3",
       "richText": [
         {
-          "text": "Learning through creation",
+          "text": "Prototyping helped us choose a platform and a first audience",
           "bold": true
         }
       ]
     },
     {
-      "id": "creators",
+      "id": "prototyping",
       "type": "paragraph",
       "richText": [
         {
-          "text": "We began working with external designers and creators to understand what they wanted to build and how they approached making it."
+          "text": "I partnered with engineering to build an internal prototyping tool using an early version of the research model. Trying the concepts made it easier to see what the model could support. We still had too little evidence to build the whole product around one use case."
         }
       ]
     },
     {
-      "id": "templates",
+      "id": "audience",
       "type": "paragraph",
       "richText": [
         {
-          "text": "One clear barrier emerged: getting started was too difficult. We responded by providing template apps that creators could use as a starting point. This gave our exploration a concrete product problem to address: how to help someone take the first step toward making an interactive experience."
-        }
-      ]
-    },
-    {
-      "id": "quality-heading",
-      "type": "heading_3",
-      "richText": [
-        {
-          "text": "Making design quality part of the creation process",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "quality",
-      "type": "paragraph",
-      "richText": [
-        {
-          "text": "I also saw a recurring quality problem in the apps we were producing. Their visual design needed stronger guidance."
-        }
-      ]
-    },
-    {
-      "id": "guidelines",
-      "type": "paragraph",
-      "richText": [
-        {
-          "text": "I steered the design-guideline effort and worked with engineering to put that guidance into a skill file the coding agent could use when building apps. This brought design direction into the generation process, giving the agent a reusable reference for the quality we wanted to achieve."
-        }
-      ]
-    },
-    {
-      "id": "model-heading",
-      "type": "heading_3",
-      "richText": [
-        {
-          "text": "Connecting product exploration and model development",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "team",
-      "type": "paragraph",
-      "richText": [
-        {
-          "text": "Alongside this work, I lead a team of designers and set the UX vision, interaction patterns, and product principles across parallel explorations."
-        }
-      ]
-    },
-    {
-      "id": "model",
-      "type": "paragraph",
-      "richText": [
-        {
-          "text": "I partner with PMs to shape product direction and share feedback with research from a product and UX perspective. Prototypes make potential experiences tangible and help us identify where model improvements could support the experiences we want to build."
+          "text": "We chose to build a creation platform and start with people already making things with AI. A filmmaker could step inside a scene before shooting it. A game developer could explore how an idea felt to play. Starting with these creators gave us a way to learn where the model fit their work."
         }
       ]
     },
@@ -160,6 +104,90 @@
       "muted": true,
       "loop": true,
       "title": "Project Genie demo"
+    },
+    {
+      "id": "creation-heading",
+      "type": "heading_3",
+      "richText": [
+        {
+          "text": "The gallery showed what people could make",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "type": "paragraph",
+      "richText": [
+        {
+          "text": "We built a gallery of featured apps so people could try experiences before making their own. The hardest part was making those apps work reliably when the model could respond differently each time. We iterated on how people played and rewrote suggested actions around interactions the model handled more consistently."
+        }
+      ]
+    },
+    {
+      "id": "art-direction",
+      "type": "paragraph",
+      "richText": [
+        {
+          "text": "I led workshops with external creators. We worked with them on art direction so each featured app had a distinct point of view. We also defined what a featured app needed to do well across art direction, use of the model, usability, safety, and reliability."
+        }
+      ]
+    },
+    {
+      "id": "quality-heading",
+      "type": "heading_3",
+      "richText": [
+        {
+          "text": "The creation agent needed design guidance",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "quality",
+      "type": "paragraph",
+      "richText": [
+        {
+          "text": "The agent helped people turn an idea into an interactive app, but the generated interfaces often looked rough. I worked with engineering to build a baseline app and put design guidelines into a skill file the coding agent could use as it built an interface."
+        }
+      ]
+    },
+    {
+      "id": "guidelines",
+      "type": "paragraph",
+      "richText": [
+        {
+          "text": "We ran multiple evaluations to compare the generated apps. We wanted the guidance to improve the interface while leaving room for creators to make something distinctive."
+        }
+      ]
+    },
+    {
+      "id": "learning-heading",
+      "type": "heading_3",
+      "richText": [
+        {
+          "text": "Trying a world and making one were different hurdles",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "type": "paragraph",
+      "richText": [
+        {
+          "text": "In creator sessions, starting from scratch was hard. We gave people template apps they could change so they had something concrete to build on. In Trusted Tester feedback, we still saw people stop after one generation. Some also struggled with the WASD keys used to move through a world."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "type": "paragraph",
+      "richText": [
+        {
+          "text": "That gave us two questions to carry forward. How can we make it easier to move through a world on the first try? And how can we help someone make a second edit once they have a working app?"
+        }
+      ]
     }
   ],
   "slides": [
@@ -167,7 +195,7 @@
       "label": "Overview",
       "title": "Project Genie",
       "body": "What should we build with a world model?",
-      "role": "Design lead, Google Labs",
+      "role": "Design lead, Google Labs · Jun–Nov 2026 · Coordinated four designers",
       "video": "/project-images/project-genie/projectGenie.mp4",
       "poster": "/project-images/project-genie/clayplace.webp",
       "links": [
@@ -180,38 +208,38 @@
     },
     {
       "label": "Challenge",
-      "title": "What would bring someone back?",
-      "body": "A demo could show someone what it felt like to step inside a photorealistic world. Leadership wanted us to turn that capability into a product. We needed to find a reason someone would use it again.",
+      "title": "What could people do with a world model?",
+      "body": "We needed to show what it felt like to step inside a generated world and find out where that capability could help people do something they already cared about.",
       "id": "project-genie-2"
     },
     {
       "label": "Product decision",
-      "title": "Should we build for one use or let creators explore?",
-      "body": "Our PM and I explored ideas from multiplayer games to digital storefronts. The model was still developing, and we had little evidence that any one application could serve people better than their existing tools.",
+      "title": "Prototyping helped us choose a direction",
+      "body": "I led a workshop with Labs and DeepMind, then partnered with engineering to prototype ideas using an early version of the model. We saw enough to choose a first audience, but we still had too little evidence to bet on one use case.",
       "choices": [
         {
-          "title": "One use case",
-          "body": "Build for a specific task, such as film previsualization."
+          "title": "Build a platform",
+          "body": "Let creators try different uses in one place."
         },
         {
-          "title": "A creation tool",
-          "body": "Give creators the tools to try many use cases."
+          "title": "Pick a first audience",
+          "body": "Start with people already creating with AI, including filmmakers and game developers."
         }
       ],
       "id": "project-genie-3"
     },
     {
-      "label": "Solution",
-      "title": "We built a creation platform for AI creatives",
-      "body": "We started with people already making things with AI. A filmmaker could try a scene before shooting it. A developer could test an idea for gameplay. We built an agent to help both turn an idea into a world they could explore.",
+      "label": "Gallery",
+      "title": "Show people what they can make",
+      "body": "We designed a gallery of featured apps. We refined suggested actions around what the model could handle reliably and worked with external creators to give each app a distinct art direction.",
       "image": "/project-images/project-genie/slide-4.webp",
       "alt": "External creators gathered around a laptop during the Project Genie workshop",
       "id": "project-genie-4"
     },
     {
-      "label": "Problem",
-      "title": "Creators got stuck before we could see their ideas",
-      "body": "I led workshops with external creators. When we saw how hard it was to start from scratch, we gave them template apps they could change.",
+      "label": "Creation",
+      "title": "Give creators a starting point",
+      "body": "I led workshops with external creators. Starting from scratch was hard, so we gave people working template apps they could change.",
       "choices": [
         {
           "title": "Start with a template",
@@ -225,9 +253,9 @@
       "id": "project-genie-5"
     },
     {
-      "label": "Solution",
-      "title": "The agent needed design guidance, too",
-      "body": "The generated apps often looked rough. I worked with engineering to put design guidelines into a skill file the coding agent could use while building each app.",
+      "label": "Creation agent",
+      "title": "Give the agent design guidance",
+      "body": "I worked with engineering to build a baseline app and give the coding agent design guidelines. We ran multiple evaluations to compare the generated apps and explore how much guidance improved the interface while leaving room for creative choices.",
       "choices": [
         {
           "title": "Design guidelines",
@@ -241,27 +269,15 @@
       "id": "project-genie-6"
     },
     {
-      "label": "Impact",
-      "title": "People could create, explore and remix a world",
-      "body": "The January 2026 launch opened the prototype to US Google AI Ultra subscribers aged 18+. Early sessions lasted up to 60 seconds. In a launch-day test, a reviewer enjoyed steering around a track and noticed when the road unexpectedly became grass.",
-      "quote": "“I enjoyed trying to make the turns and stay on the road.”",
-      "credit": "Jay Peters, The Verge · hands-on review",
-      "links": [
-        {
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/project-genie/",
-          "label": "Google launch ↗"
-        },
-        {
-          "url": "https://www.theverge.com/news/869726/google-ai-project-genie-3-world-model-hands-on",
-          "label": "Read the review ↗"
-        }
-      ],
+      "label": "Tester feedback",
+      "title": "Getting to a second edit was still hard",
+      "body": "We saw Trusted Testers stop after one generation. Some also struggled with the WASD keys used to move through a world.",
       "id": "project-genie-7"
     },
     {
-      "label": "Learning",
-      "title": "The first edit told us what the creator cared about",
-      "body": "Giving someone a working example changed what I could learn. Their first edit showed me which part of the experience they wanted to make their own.",
+      "label": "Next questions",
+      "title": "How do we help someone keep going?",
+      "body": "I’d focus on two moments: the first time someone moves through a world and the first time they change a working app.",
       "id": "project-genie-8"
     }
   ]
