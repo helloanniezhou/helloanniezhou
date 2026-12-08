@@ -37,13 +37,13 @@
 :root[data-theme="red"] {
   --cursor-pen: url("/cursors/pen-small-red.svg") 0 20, auto;
 
-  --surface-card: #7d111e;
+  --surface-card: #460812;
   --tc-black: #ffd6e5;
-  --tc-grey: #ee9fbc;
+  --tc-grey: #e593b3;
   --accent: #fff2f7;
   --illustration: #ffb3d0;
-  --tc-border: rgb(255 214 229 / 16%);
-  --selection-bg: rgb(255 179 208 / 30%);
+  --tc-border: rgb(255 214 229 / 14%);
+  --selection-bg: rgb(255 179 208 / 28%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
