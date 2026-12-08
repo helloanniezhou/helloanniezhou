@@ -1,92 +1,16 @@
-import React, { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import React from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import "./TwoColumnLayout.css";
 import ThemeSwatch from "./ThemeSwatch";
-
-function MenuIcon({ open = false, closing = false }) {
-  return (
-    <svg className={`menu-icon${open ? " menu-icon--open" : ""}${closing ? " menu-icon--closing" : ""}`} width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path className="menu-icon__top" d="M3 6h18" />
-      <path className="menu-icon__middle" d="M3 12h18" />
-      <path className="menu-icon__bottom" d="M3 18h18" />
-    </svg>
-  );
-}
 
 function linkClass({ isActive }) {
   return `tc-a${isActive ? " tc-a--on" : ""}`;
 }
 
 export default function TwoColumnLayout() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [menuClosing, setMenuClosing] = useState(false);
-  const menuButtonRef = useRef(null);
-  const navigationRef = useRef(null);
-
-  useEffect(() => {
-    if (!menuClosing) return;
-    const timeout = window.setTimeout(() => {
-      setMenuOpen(false);
-      setMenuClosing(false);
-    }, 180);
-    return () => window.clearTimeout(timeout);
-  }, [menuClosing]);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const page = menuButtonRef.current?.closest(".page");
-    const previousOverflow = document.body.style.overflow;
-    const previousInert = page?.inert;
-    document.body.style.overflow = "hidden";
-    if (page) page.inert = true;
-    navigationRef.current?.querySelector("button")?.focus({ preventScroll: true });
-    const media = window.matchMedia("(max-width: 1024px)");
-    const onResize = () => { if (!media.matches) setMenuOpen(false); };
-    media.addEventListener("change", onResize);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      if (page) page.inert = previousInert;
-      media.removeEventListener("change", onResize);
-      menuButtonRef.current?.focus({ preventScroll: true });
-    };
-  }, [menuOpen]);
-  const closeMenu = () => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setMenuOpen(false);
-    } else {
-      setMenuClosing(true);
-    }
-  };
-
-  const navigation = (
-      <nav
-        ref={navigationRef}
-        id="site-navigation"
-        className={`tc-side${menuOpen ? " tc-side--open" : ""}${menuClosing ? " tc-side--closing" : ""}`}
-        aria-label="Site"
-        onClick={(event) => {
-          if (menuOpen && event.target.closest("a")) closeMenu();
-        }}
-        onKeyDown={(event) => {
-          if (!menuOpen) return;
-          if (event.key === "Escape") closeMenu();
-          if (event.key === "Tab") {
-            const controls = [...navigationRef.current.querySelectorAll("button, summary, a[href]")].filter((control) => control.getClientRects().length);
-            const first = controls[0];
-            const last = controls[controls.length - 1];
-            if (event.shiftKey && document.activeElement === first) {
-              event.preventDefault(); last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-              event.preventDefault(); first.focus();
-            }
-          }
-        }}
-      >
-        <button className="tc-menu-toggle tc-menu-close" type="button" onClick={closeMenu} aria-label="Close navigation menu">
-          <MenuIcon open closing={menuClosing} />
-          <span>Close</span>
-        </button>
+  return (
+    <div className="tc">
+      <nav id="site-navigation" className="tc-side" aria-label="Site">
         <div className="tc-stack">
           <NavLink to="/" end className={linkClass}>
             Work
@@ -118,27 +42,6 @@ export default function TwoColumnLayout() {
           <ThemeSwatch />
         </div>
       </nav>
-  );
-
-  return (
-    <div className="tc">
-      <button
-        ref={menuButtonRef}
-        className="tc-menu-toggle"
-        type="button"
-        aria-expanded={menuOpen}
-        aria-controls="site-navigation"
-        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-        onClick={() => {
-          if (menuOpen) closeMenu();
-          else { setMenuClosing(false); setMenuOpen(true); }
-        }}
-      >
-        <MenuIcon />
-        <span>{menuOpen ? "Close" : "Menu"}</span>
-      </button>
-      {menuOpen ? createPortal(navigation, document.body) : navigation}
-
       <main className="tc-body">
         <Outlet />
       </main>
