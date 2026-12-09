@@ -12,14 +12,16 @@
   --radius-sm: 12px;
   --space-3: 1.29808rem;
 
-  /* Type scale */
-  --tc-s: 0.9375rem;
-  --tc-m: var(--tc-s);
-  --tc-l: 1.5rem;
-  --tc-xl: 1.75rem;
+  /* Type scale (16px base, scaled relatively) */
+  --type-base: 1rem;
+  --tc-xs: calc(var(--type-base) * 0.75);
+  --tc-s: calc(var(--type-base) * 0.875);
+  --tc-m: var(--type-base);
+  --tc-l: calc(var(--type-base) * 1.625);
+  --tc-xl: calc(var(--type-base) * 1.875);
   --type-nav: var(--tc-m);
-  --type-label: 1.125rem;
-  --type-project: 1.25rem;
+  --type-label: calc(var(--type-base) * 1.1875);
+  --type-project: calc(var(--type-base) * 1.3125);
 }
 
 :root[data-theme="pink"] {
@@ -176,7 +178,7 @@ img {
 
 .intro-text {
   margin: 0;
-  font-size: 1.42355rem;
+  font-size: calc(var(--type-base) * 1.5);
   font-weight: 400;
   color: var(--tc-black);
   line-height: 1.55;

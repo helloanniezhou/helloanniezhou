@@ -261,7 +261,7 @@
 /* Section eyebrow labels */
 .md .content-block.content-label {
   margin: 4rem 0 0.2rem;
-  font-size: 0.75rem;
+  font-size: var(--tc-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -294,7 +294,7 @@
 
 .md .content-video-figure figcaption {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: var(--tc-s);
   color: var(--tc-grey);
   line-height: 1.45;
 }
@@ -316,16 +316,16 @@
 
 .md .content-column-list--meta .content-label {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: var(--tc-xs);
   color: var(--tc-grey);
 }
 
 .md .content-column-list--meta .content-p {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: calc(var(--type-base) * 0.9375);
   font-weight: 500;
   color: var(--tc-black);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* 2-column and 3-column editorial layouts */
@@ -358,13 +358,13 @@
 
 .md .content-column-list--cards .content-label {
   margin: 0 0 0.15rem;
-  font-size: 0.7rem;
+  font-size: var(--tc-xs);
   color: var(--tc-grey);
 }
 
 .md .content-column-list--cards .content-p {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: calc(var(--type-base) * 0.9375);
   color: var(--tc-grey);
   line-height: 1.6;
 }
@@ -400,7 +400,7 @@
 }
 
 .md .content-column-list--orbs .content-figure figcaption {
-  font-size: 0.825rem;
+  font-size: var(--tc-s);
   line-height: 1.45;
 }
 
@@ -414,7 +414,7 @@
 
 .md .content-tags__label {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--tc-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -439,10 +439,10 @@ article.project-doc .md ul.content-tags__list > li.content-tags__item,
   padding: 0;
   border: 0;
   background: transparent;
-  font-size: 0.875rem;
+  font-size: calc(var(--type-base) * 0.9375);
   font-weight: 500;
   color: var(--tc-black);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 article.project-doc .md ul.content-tags__list > li.content-tags__item:not(:last-child)::after,
@@ -466,7 +466,7 @@ article.project-doc .md blockquote.content-quote--featured,
 }
 
 .md .content-quote__label {
-  font-size: 0.7rem;
+  font-size: var(--tc-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -480,7 +480,7 @@ article.project-doc .md > .content-p {
 article.project-doc .md blockquote.content-quote--featured p,
 .md blockquote.content-quote--featured p {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: calc(var(--type-base) * 1.125);
   font-weight: 500;
   color: var(--tc-black);
   line-height: 1.5;
@@ -488,9 +488,9 @@ article.project-doc .md blockquote.content-quote--featured p,
 }
 
 .md .content-quote__credit {
-  font-size: 0.825rem;
+  font-size: var(--tc-s);
   color: var(--tc-grey);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 @media (max-width: 640px) {
