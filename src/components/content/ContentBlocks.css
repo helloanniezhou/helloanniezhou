@@ -487,11 +487,11 @@ article.project-doc .md > .content-p {
 article.project-doc .md blockquote.content-quote--featured p,
 .md blockquote.content-quote--featured p {
   margin: 0;
-  font-size: calc(var(--type-base) * 1.125);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
   font-weight: 500;
   color: var(--tc-black);
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
 }
 
 .md .content-quote__credit {

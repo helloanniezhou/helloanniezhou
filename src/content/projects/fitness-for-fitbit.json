@@ -39,16 +39,16 @@
       "id": "health-overview-body",
       "type": "paragraph",
       "richText": [
-        { "text": "I initiated and led design for Google Health Coach, managing 3 UX designers on an AI-powered personal coaching experience informed by wearable biometrics from Pixel Watch and Fitbit. My work spanned early AI fitness exploration, onboarding and chat design, coaching response evaluation, and AI prototyping education for designers." }
+        { "text": "I initiated and led design for Google Health Coach, an AI personal coach powered by biometrics from Pixel Watch and Fitbit wearables. My work spanned early AI fitness prototypes, onboarding and chat, response evals, and AI prototyping workflows for the design team." }
       ]
     },
     {
       "id": "health-launch-links",
       "type": "paragraph",
       "richText": [
-        { "text": "Explore Personal Health Coach preview ↗", "href": "https://blog.google/products-and-platforms/devices/fitbit/personal-health-coach-public-preview/" },
+        { "text": "Public preview ↗", "href": "https://blog.google/products-and-platforms/devices/fitbit/personal-health-coach-public-preview/" },
         { "text": "   ·   " },
-        { "text": "Read Google Health Coach blog ↗", "href": "https://blog.google/products-and-platforms/products/google-health/google-health-coach/" }
+        { "text": "Read the blog ↗", "href": "https://blog.google/products-and-platforms/products/google-health/google-health-coach/" }
       ]
     },
     {
@@ -61,14 +61,7 @@
           "type": "column",
           "children": [
             { "id": "health-problem-label", "type": "label", "richText": [{ "text": "01 · The Problem" }] },
-            { "id": "health-problem-heading", "type": "heading_3", "richText": [{ "text": "Data-rich wearables still left users asking: what should I do today?", "bold": true }] },
-            {
-              "id": "health-problem-intro",
-              "type": "paragraph",
-              "richText": [
-                { "text": "Fitbit and Pixel Watch captured rich signals—HRV, resting heart rate, sleep stages, and activity load—but users had to interpret isolated charts themselves instead of receiving clear, personalized guidance on how to train or recover." }
-              ]
-            }
+            { "id": "health-problem-heading", "type": "heading_3", "richText": [{ "text": "Data-rich wearables still left users asking: what should I do today?", "bold": true }] }
           ]
         },
         {
@@ -85,7 +78,7 @@
                   "type": "column",
                   "children": [
                     { "id": "signal-watch-title", "type": "paragraph", "richText": [{ "text": "What the watch knows", "bold": true }] },
-                    { "id": "signal-watch-body", "type": "paragraph", "richText": [{ "text": "Continuous biometrics: heart-rate variability, resting heart rate, sleep stages, and cardio activity load." }] }
+                    { "id": "signal-watch-body", "type": "paragraph", "richText": [{ "text": "Continuous biometrics: HRV, resting heart rate, sleep stages, and cardio load." }] }
                   ]
                 },
                 {
@@ -93,15 +86,15 @@
                   "type": "column",
                   "children": [
                     { "id": "signal-person-title", "type": "paragraph", "richText": [{ "text": "What the person knows", "bold": true }] },
-                    { "id": "signal-person-body", "type": "paragraph", "richText": [{ "text": "Real-life context: personal goals, travel, available gym equipment, energy, and how much time they have today." }] }
+                    { "id": "signal-person-body", "type": "paragraph", "richText": [{ "text": "Real-life context: goals, travel, available equipment, energy, and time." }] }
                   ]
                 },
                 {
                   "id": "signal-gap",
                   "type": "column",
                   "children": [
-                    { "id": "signal-gap-title", "type": "paragraph", "richText": [{ "text": "Turn charts into everyday decisions", "bold": true }] },
-                    { "id": "signal-gap-body", "type": "paragraph", "richText": [{ "text": "Move beyond individual metrics toward personalized coaching that helps people decide how to train or recover right now." }] }
+                    { "id": "signal-gap-title", "type": "paragraph", "richText": [{ "text": "The gap", "bold": true }] },
+                    { "id": "signal-gap-body", "type": "paragraph", "richText": [{ "text": "Connecting both to help people decide how to train or recover right now." }] }
                   ]
                 }
               ]
@@ -120,14 +113,7 @@
           "type": "column",
           "children": [
             { "id": "health-pivot-label", "type": "label", "richText": [{ "text": "02 · Initiating AI Coaching" }] },
-            { "id": "health-pivot-heading", "type": "heading_3", "richText": [{ "text": "From early fitness experiments to a product-wide AI pivot", "bold": true }] },
-            {
-              "id": "health-pivot-intro",
-              "type": "paragraph",
-              "richText": [
-                { "text": "In 2024, while leading Fitness strategy on Pixel Watch 3, I initiated a new effort to bring AI to Google Health. Partnering with research engineers, we started with small experiments helping people generate fitness plans with AI." }
-              ]
-            }
+            { "id": "health-pivot-heading", "type": "heading_3", "richText": [{ "text": "From early fitness experiments to a product-wide AI pivot", "bold": true }] }
           ]
         },
         {
@@ -144,15 +130,15 @@
                   "type": "column",
                   "children": [
                     { "id": "pivot-s1-title", "type": "paragraph", "richText": [{ "text": "Early AI fitness experiments", "bold": true }] },
-                    { "id": "pivot-s1-body", "type": "paragraph", "richText": [{ "text": "Partnered with research engineers to prototype personalized AI fitness plans grounded in real wearable data, laying the groundwork for a conversational coach." }] }
+                    { "id": "pivot-s1-body", "type": "paragraph", "richText": [{ "text": "In 2024, while leading Pixel Watch 3 fitness strategy, I partnered with research engineers to prototype AI fitness plans grounded in real wearable data." }] }
                   ]
                 },
                 {
                   "id": "pivot-step-2",
                   "type": "column",
                   "children": [
-                    { "id": "pivot-s2-title", "type": "paragraph", "richText": [{ "text": "Leading the Health Coach pivot", "bold": true }] },
-                    { "id": "pivot-s2-body", "type": "paragraph", "richText": [{ "text": "Very quickly, the entire product pivoted to focus on AI and creating Google Health Coach. I stepped in to lead Health Coach design and manage 3 UX designers." }] }
+                    { "id": "pivot-s2-title", "type": "paragraph", "richText": [{ "text": "Leading the pivot", "bold": true }] },
+                    { "id": "pivot-s2-body", "type": "paragraph", "richText": [{ "text": "The product soon pivoted to AI coaching, and I stepped in to lead coaching design." }] }
                   ]
                 }
               ]
@@ -201,9 +187,8 @@
       "type": "quote",
       "label": "Design Thesis",
       "richText": [
-        { "text": "“A workout can fit someone’s activity history and still be wrong for today. Good coaching leaves room to explain what changed, adjust the plan, and leave knowing what to do.”" }
-      ],
-      "attribution": "Core coaching principle · Google Health Coach"
+        { "text": "A workout can fit someone’s activity history and still be wrong for today. Good coaching leaves room to explain what changed, adjust the plan, and leave knowing what to do." }
+      ]
     },
     {
       "id": "spread-health-coach",
@@ -220,7 +205,7 @@
               "id": "health-coach-intro",
               "type": "paragraph",
               "richText": [
-                { "text": "Designing an AI coach meant treating the advice itself as the product. We focused on capturing attention with biometric summaries upfront and making coaching quality systematically testable." }
+                { "text": "Designing an AI coach meant treating the advice itself as the product." }
               ]
             }
           ]
@@ -238,8 +223,8 @@
                   "id": "coach-onboarding",
                   "type": "column",
                   "children": [
-                    { "id": "coach-onboarding-title", "type": "paragraph", "richText": [{ "text": "Capturing attention with biometric data", "bold": true }] },
-                    { "id": "coach-onboarding-body", "type": "paragraph", "richText": [{ "text": "Summarized personal wearable data upfront to prove immediate value—experimenting with summary length and testing a fixed number of questions versus completely natural conversation." }] }
+                    { "id": "coach-onboarding-title", "type": "paragraph", "richText": [{ "text": "Leading with biometric summaries", "bold": true }] },
+                    { "id": "coach-onboarding-body", "type": "paragraph", "richText": [{ "text": "Summarized personal wearable data upfront to prove value immediately, testing summary length and fixed prompts vs. open conversation." }] }
                   ]
                 },
                 {
@@ -247,7 +232,7 @@
                   "type": "column",
                   "children": [
                     { "id": "coach-evals-title", "type": "paragraph", "richText": [{ "text": "Making coaching quality testable", "bold": true }] },
-                    { "id": "coach-evals-body", "type": "paragraph", "richText": [{ "text": "Partnered with UX writers and research scientists on evaluation rubrics for relevance, biometric grounding, and coaching tone—paired with conversation starters to make starting a chat effortless." }] }
+                    { "id": "coach-evals-body", "type": "paragraph", "richText": [{ "text": "Partnered with UX writers and research scientists on eval rubrics for relevance, biometric grounding, and tone, paired with conversation starters to make starting a chat effortless." }] }
                   ]
                 }
               ]
@@ -281,7 +266,7 @@
                       "url": "/project-images/ask-health/hands_on_PHA_inline_c.width-2000.format-webp.webp",
                       "alt": "Ask Coach explaining sleep schedule patterns and energy",
                       "presentation": "phone-chat",
-                      "caption": [{ "text": "Sleep insights become a starting point for deeper conversation." }]
+                      "caption": [{ "text": "Sleep insights as a starting point for deeper conversation." }]
                     }
                   ]
                 }
@@ -301,14 +286,7 @@
           "type": "column",
           "children": [
             { "id": "health-impact-label", "type": "label", "richText": [{ "text": "04 · Launch & Impact" }] },
-            { "id": "health-impact-heading", "type": "heading_3", "richText": [{ "text": "From initial preview to a growing Fitbit ecosystem", "bold": true }] },
-            {
-              "id": "health-impact-intro",
-              "type": "paragraph",
-              "richText": [
-                { "text": "What began as an initial public preview has grown into a core part of Google Health’s AI coaching experience—expanding across more Fitbit devices like Fitbit Air and reaching a wider audience with Ask Coach." }
-              ]
-            }
+            { "id": "health-impact-heading", "type": "heading_3", "richText": [{ "text": "From initial preview to a growing Fitbit ecosystem", "bold": true }] }
           ]
         },
         {
@@ -324,8 +302,8 @@
                   "id": "health-outcome-1",
                   "type": "column",
                   "children": [
-                    { "id": "health-o1-title", "type": "paragraph", "richText": [{ "text": "From early experiment to flagship AI coaching at scale", "bold": true }] },
-                    { "id": "health-o1-body", "type": "paragraph", "richText": [{ "text": "Took Ask Coach from an early research-engineering prototype to Google Health’s flagship AI coaching experience—expanding beyond the initial preview across more Fitbit devices, including Fitbit Air, to bring personalized biometric coaching to a rapidly growing community." }] },
+                    { "id": "health-o1-title", "type": "paragraph", "richText": [{ "text": "Scaling Ask Coach", "bold": true }] },
+                    { "id": "health-o1-body", "type": "paragraph", "richText": [{ "text": "Grew from an early research prototype and public preview into Google Health’s core AI coaching experience, expanding across devices including Fitbit Air." }] },
                     {
                       "id": "health-ta-techtips-img",
                       "type": "image",
@@ -342,8 +320,8 @@
                   "id": "health-outcome-2",
                   "type": "column",
                   "children": [
-                    { "id": "health-o2-title", "type": "paragraph", "richText": [{ "text": "AI-powered prototyping & output evals", "bold": true }] },
-                    { "id": "health-o2-body", "type": "paragraph", "richText": [{ "text": "Adopted AI tools firsthand—building Live mode prototypes with the Gemini Live API—and helped the design team adopt AI prototyping workflows and systematic output-evaluation methodologies." }] }
+                    { "id": "health-o2-title", "type": "paragraph", "richText": [{ "text": "AI prototyping & output evals", "bold": true }] },
+                    { "id": "health-o2-body", "type": "paragraph", "richText": [{ "text": "Built Live mode prototypes with the Gemini Live API and helped the design team adopt AI prototyping and output eval workflows." }] }
                   ]
                 }
               ]
