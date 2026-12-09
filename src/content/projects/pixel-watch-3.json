@@ -195,6 +195,23 @@
                       "maxWidth": "100%"
                     }
                   ]
+                },
+                {
+                  "id": "pw3-form",
+                  "type": "column",
+                  "children": [
+                    { "id": "pw3-form-label", "type": "label", "richText": [{ "text": "Step 03" }] },
+                    { "id": "pw3-form-title", "type": "paragraph", "richText": [{ "text": "Post-run form analysis", "bold": true }] },
+                    { "id": "pw3-form-body", "type": "paragraph", "richText": [{ "text": "Advanced running metrics compare step cadence and form against each runner’s personal range to help them reflect and improve afterward." }] },
+                    {
+                      "id": "pw3-form-img",
+                      "type": "image",
+                      "url": "/project-images/fitness-for-fitbit/341bef17e03580508f66c440a93874dd.png",
+                      "alt": "Post-run form analysis comparing step cadence against the user’s personal range",
+                      "caption": [{ "text": "Post-run running form analysis and personal performance ranges." }],
+                      "maxWidth": "100%"
+                    }
+                  ]
                 }
               ]
             }
@@ -211,7 +228,7 @@
           "id": "pw3-craft-left",
           "type": "column",
           "children": [
-            { "id": "pw3-craft-label", "type": "label", "richText": [{ "text": "03 · Post-Run Reflection & Craft" }] },
+            { "id": "pw3-craft-label", "type": "label", "richText": [{ "text": "03 · Wearable Craft" }] },
             { "id": "pw3-craft-heading", "type": "heading_3", "richText": [{ "text": "Prototyping directly on the wrist for realistic feedback", "bold": true }] },
             {
               "id": "pw3-craft-intro",
@@ -231,23 +248,6 @@
               "type": "column_list",
               "layout": "stack",
               "children": [
-                {
-                  "id": "pw3-form",
-                  "type": "column",
-                  "children": [
-                    { "id": "pw3-form-label", "type": "label", "richText": [{ "text": "Feature 03" }] },
-                    { "id": "pw3-form-title", "type": "paragraph", "richText": [{ "text": "Post-run form analysis", "bold": true }] },
-                    { "id": "pw3-form-body", "type": "paragraph", "richText": [{ "text": "Advanced running metrics compare step cadence and form against each runner’s personal range to help them reflect and improve afterward." }] },
-                    {
-                      "id": "pw3-form-img",
-                      "type": "image",
-                      "url": "/project-images/fitness-for-fitbit/341bef17e03580508f66c440a93874dd.png",
-                      "alt": "Post-run form analysis comparing step cadence against the user’s personal range",
-                      "caption": [{ "text": "Post-run running form analysis and personal performance ranges." }],
-                      "maxWidth": "100%"
-                    }
-                  ]
-                },
                 {
                   "id": "pw3-prototyping",
                   "type": "column",
