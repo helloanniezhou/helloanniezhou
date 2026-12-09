@@ -228,7 +228,7 @@
                   "children": [
                     { "id": "pillar-gallery-label", "type": "label", "richText": [{ "text": "Pillar 01" }] },
                     { "id": "pillar-gallery-title", "type": "paragraph", "richText": [{ "text": "Gallery of hero apps", "bold": true }] },
-                    { "id": "pillar-gallery-body", "type": "paragraph", "richText": [{ "text": "Curated, art-directed worlds users can jump into immediately and remix—changing environments, rules, and scene-matched audio." }] },
+                    { "id": "pillar-gallery-body", "type": "paragraph", "richText": [{ "text": "Curated, art-directed worlds designed to showcase what the technology can make possible across use cases—and inspire people to remix and start creating their own." }] },
                     {
                       "id": "pillar-gallery-gif",
                       "type": "image",
