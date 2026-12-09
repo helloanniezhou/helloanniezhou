@@ -62,24 +62,15 @@
   }
 
   .home-projects-stage {
-    --stage-progress: 0;
     position: sticky;
     top: 0;
     height: 100dvh;
+    padding-block: 5rem;
+    box-sizing: border-box;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 0 3.5rem;
     align-items: center;
-  }
-
-  .home-projects--compact {
-    transform: translate3d(0, calc((0.5 - var(--stage-progress)) * 32px), 0);
-    will-change: transform;
-  }
-
-  .home-projects-stage__sticky {
-    transform: translate3d(0, calc((var(--stage-progress) - 0.5) * 18px), 0);
-    will-change: transform;
   }
 }
 
