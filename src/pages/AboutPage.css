@@ -166,30 +166,39 @@
 
 .home-projects-stage__sticky {
   position: sticky;
-  top: max(2rem, calc(50dvh - 12rem));
+  top: 14dvh;
+  min-height: 72dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   align-self: start;
   width: 100%;
 }
 
 .home-projects-stage__frame {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   text-decoration: none;
 }
 
 .home-projects-stage__img-wrap {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   animation: stage-image-swap 260ms ease-out both;
 }
 
 .home-projects-stage__img-wrap img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 72dvh;
+  object-fit: contain;
 }
 
 @keyframes stage-image-swap {

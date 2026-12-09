@@ -12,8 +12,8 @@ const PROJECT_MEDIA = {
     label: "Project Genie",
   },
   "/projects/fitness-for-fitbit": {
-    src: "/project-images/ask-health/HealthCoach_Inline.width-2000.format-webp.webp",
-    alt: "Google Health Coach personalized insights and Ask Coach",
+    src: "/project-images/ask-health/Ask_Coach.width-1000.format-webp.webp",
+    alt: "Google Health Coach Ask Coach experience",
     label: "Google Health Coach",
   },
   "/projects/pixel-watch-3": {
