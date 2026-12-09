@@ -41,33 +41,48 @@ function FeaturedProjectList({ blocks }) {
   });
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const runwayRef = useRef(null);
   const stageRef = useRef(null);
+  const itemRefs = useRef([]);
 
   useEffect(() => {
-    const runway = runwayRef.current;
     const stage = stageRef.current;
-    if (!runway || !stage || !items.length) return;
+    if (!stage || !items.length) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let rafId = 0;
 
     const update = () => {
       rafId = 0;
-      const rect = runway.getBoundingClientRect();
-      const scrollable = Math.max(1, rect.height - window.innerHeight);
-      const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
-      const scaled = raw * items.length;
-      const nextIndex = Math.min(items.length - 1, Math.floor(scaled));
-      const localProgress = Math.min(1, Math.max(0, scaled - nextIndex));
+      const focusY = window.innerHeight * 0.42;
+      let bestIndex = 0;
+      let bestDist = Infinity;
+
+      itemRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height * 0.5;
+        const dist = Math.abs(center - focusY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIndex = idx;
+        }
+        if (!reducedMotion) {
+          const offset = Math.max(-1, Math.min(1, (center - focusY) / (window.innerHeight * 0.6)));
+          el.style.setProperty("--item-parallax", offset.toFixed(3));
+        } else {
+          el.style.setProperty("--item-parallax", "0");
+        }
+      });
 
       if (!reducedMotion) {
-        stage.style.setProperty("--chapter-progress", localProgress.toFixed(3));
+        const stageRect = stage.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, -stageRect.top / Math.max(1, stageRect.height - window.innerHeight)));
+        stage.style.setProperty("--stage-progress", progress.toFixed(3));
       } else {
-        stage.style.setProperty("--chapter-progress", "0.5");
+        stage.style.setProperty("--stage-progress", "0.5");
       }
 
-      setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
+      setActiveIndex((prev) => (prev === bestIndex ? prev : bestIndex));
     };
 
     const onScroll = () => {
@@ -84,93 +99,58 @@ function FeaturedProjectList({ blocks }) {
     };
   }, [items.length]);
 
-  const jumpToProject = (idx) => {
-    const runway = runwayRef.current;
-    if (!runway) return;
-    const runwayTop = runway.getBoundingClientRect().top + window.scrollY;
-    const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight);
-    const targetY = runwayTop + ((idx + 0.15) / items.length) * scrollable;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  };
-
   const active = items[activeIndex] || items[0];
   if (!active) return null;
 
   return (
-    <>
-      <div
-        ref={runwayRef}
-        className="home-projects-scrolly"
-        style={{ "--project-count": items.length }}
-      >
-        <div ref={stageRef} className="home-projects-scrolly__sticky">
-          <div className="home-projects-scrolly__copy">
-            <div className="home-projects-scrolly__steps" aria-label="Featured projects">
-              {items.map((item, idx) => (
-                <button
-                  key={item.block.id}
-                  type="button"
-                  className={`home-projects-scrolly__step${idx === activeIndex ? " is-active" : ""}`}
-                  onClick={() => jumpToProject(idx)}
-                  aria-label={`Jump to ${item.media?.label || `project ${idx + 1}`}`}
-                  aria-current={idx === activeIndex ? "step" : undefined}
-                />
-              ))}
-              <span className="home-projects-scrolly__counter">
-                0{activeIndex + 1} / 0{items.length}
-              </span>
-            </div>
-
-            <div key={active.block.id} className="home-projects-scrolly__text">
-              <h3><RichText runs={active.block.richText.slice(0, 1)} /></h3>
-              <p>
-                <RichText
-                  runs={active.block.richText
-                    .slice(1)
-                    .map((run, index) =>
-                      index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run
-                    )}
-                />
-              </p>
-            </div>
-          </div>
-
-          <div className="home-projects-scrolly__media">
-            {active.media && (
-              <Link to={active.href} className="home-projects-stage__frame" tabIndex={-1}>
-                <div key={active.media.src} className="home-projects-stage__img-wrap">
-                  <img src={active.media.src} alt={active.media.alt} decoding="async" />
-                </div>
-              </Link>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <ul className="home-projects home-projects--mobile">
-        {items.map(({ block, href, media }) => (
-          <li key={block.id} className="home-project">
-            <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
-            <p>
-              <RichText
-                runs={block.richText
-                  .slice(1)
-                  .map((run, index) =>
-                    index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run
-                  )}
-              />
-            </p>
-            {media && (
-              <div className="home-project__inline-media">
-                <Link to={href} className="home-project__media-link" tabIndex={-1} aria-hidden="true">
-                  <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
-                </Link>
+    <div ref={stageRef} className="home-projects-stage">
+      <ul className="home-projects">
+        {items.map(({ block, href, media }, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <li
+              key={block.id}
+              ref={(el) => {
+                itemRefs.current[idx] = el;
+              }}
+              className={`home-project home-project--staged${isActive ? " home-project--active" : ""}`}
+              onMouseEnter={() => setActiveIndex(idx)}
+              onFocus={() => setActiveIndex(idx)}
+            >
+              <div className="home-project__inner">
+                <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
+                <p>
+                  <RichText
+                    runs={block.richText
+                      .slice(1)
+                      .map((run, index) =>
+                        index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run
+                      )}
+                  />
+                </p>
               </div>
-            )}
-          </li>
-        ))}
+              {media && (
+                <div className="home-project__inline-media">
+                  <Link to={href} className="home-project__media-link" tabIndex={-1} aria-hidden="true">
+                    <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+                  </Link>
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ul>
-    </>
+
+      {active.media && (
+        <aside className="home-projects-stage__sticky" aria-live="polite">
+          <Link to={active.href} className="home-projects-stage__frame" tabIndex={-1}>
+            <div key={active.media.src} className="home-projects-stage__img-wrap">
+              <img src={active.media.src} alt={active.media.alt} decoding="async" />
+            </div>
+          </Link>
+        </aside>
+      )}
+    </div>
   );
 }
 
