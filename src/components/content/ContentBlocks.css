@@ -611,6 +611,10 @@ article.project-doc .md blockquote.content-quote--featured p,
   font-weight: 600;
 }
 
+.md .content-column-list--stack .content-figure {
+  margin-top: 0.85rem;
+}
+
 @media (min-width: 901px) {
   .md .content-column-list--spread > .content-blocks > .content-column:first-child {
     position: sticky;

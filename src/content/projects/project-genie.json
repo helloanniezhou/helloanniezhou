@@ -218,7 +218,14 @@
                   "children": [
                     { "id": "pillar-gallery-label", "type": "label", "richText": [{ "text": "Pillar 01" }] },
                     { "id": "pillar-gallery-title", "type": "paragraph", "richText": [{ "text": "Gallery of hero apps", "bold": true }] },
-                    { "id": "pillar-gallery-body", "type": "paragraph", "richText": [{ "text": "Curated, art-directed worlds users can jump into immediately and remix—changing environments, rules, and scene-matched audio." }] }
+                    { "id": "pillar-gallery-body", "type": "paragraph", "richText": [{ "text": "Curated, art-directed worlds users can jump into immediately and remix—changing environments, rules, and scene-matched audio." }] },
+                    {
+                      "id": "pillar-gallery-gif",
+                      "type": "image",
+                      "url": "/project-images/project-genie/gallery.gif",
+                      "alt": "Animated preview of the Project Genie gallery of hero apps",
+                      "caption": [{ "text": "Browsing the curated gallery of hero apps in Project Genie." }]
+                    }
                   ]
                 },
                 {
