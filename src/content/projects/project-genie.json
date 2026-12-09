@@ -270,18 +270,6 @@
               "richText": [
                 { "text": "Early world models can behave unpredictably—and default outputs easily slip into generic AI aesthetics. We turned hero apps into a proving ground for both reliability and art direction." }
               ]
-            },
-            {
-              "id": "hero-principles",
-              "type": "tags",
-              "label": "Five principles for hero apps",
-              "items": [
-                "Art direction",
-                "Appropriate model usage",
-                "Usability",
-                "Safety",
-                "Reliability"
-              ]
             }
           ]
         },
@@ -312,6 +300,18 @@
                     { "id": "gallery-l2-body", "type": "paragraph", "richText": [{ "text": "Strong art direction made an immediate difference in how alive a world felt. We partnered directly with external creators to establish distinctive visual worlds." }] }
                   ]
                 }
+              ]
+            },
+            {
+              "id": "hero-principles",
+              "type": "tags",
+              "label": "Five principles for hero apps",
+              "items": [
+                "Art direction",
+                "Appropriate model usage",
+                "Usability",
+                "Safety",
+                "Reliability"
               ]
             },
             {
