@@ -41,40 +41,32 @@ function FeaturedProjectList({ blocks }) {
   });
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [hoverIndex, setHoverIndex] = useState(null);
+  const runwayRef = useRef(null);
   const stageRef = useRef(null);
-  const itemRefs = useRef([]);
 
   useEffect(() => {
+    const runway = runwayRef.current;
     const stage = stageRef.current;
-    if (!stage || !items.length) return;
+    if (!runway || !stage || !items.length) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let rafId = 0;
 
     const update = () => {
       rafId = 0;
-      const focusY = window.innerHeight * 0.45;
-      let bestIndex = 0;
-      let bestDist = Infinity;
+      const rect = runway.getBoundingClientRect();
+      const scrollable = Math.max(1, rect.height - window.innerHeight);
+      const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const nextIndex = Math.min(items.length - 1, Math.floor(raw * items.length));
 
-      itemRefs.current.forEach((el, idx) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const center = rect.top + rect.height * 0.5;
-        const dist = Math.abs(center - focusY);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIndex = idx;
-        }
-        if (!reducedMotion) {
-          const offset = Math.max(-1, Math.min(1, (center - focusY) / (window.innerHeight * 0.6)));
-          el.style.setProperty("--item-parallax", offset.toFixed(3));
-        } else {
-          el.style.setProperty("--item-parallax", "0");
-        }
-      });
+      if (!reducedMotion) {
+        stage.style.setProperty("--stage-progress", raw.toFixed(3));
+      } else {
+        stage.style.setProperty("--stage-progress", "0.5");
+      }
 
-      setActiveIndex((prev) => (prev === bestIndex ? prev : bestIndex));
+      setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
     };
 
     const onScroll = () => {
@@ -91,57 +83,65 @@ function FeaturedProjectList({ blocks }) {
     };
   }, [items.length]);
 
-  const active = items[activeIndex] || items[0];
+  const currentIndex = hoverIndex ?? activeIndex;
+  const active = items[currentIndex] || items[0];
   if (!active) return null;
 
   return (
-    <div ref={stageRef} className="home-projects-stage">
-      <ul className="home-projects">
-        {items.map(({ block, href, media }, idx) => {
-          const isActive = idx === activeIndex;
-          return (
-            <li
-              key={block.id}
-              ref={(el) => {
-                itemRefs.current[idx] = el;
-              }}
-              className={`home-project home-project--staged${href ? " home-project--linkable" : ""}${isActive ? " home-project--active" : ""}`}
-              onMouseEnter={() => setActiveIndex(idx)}
-              onFocus={() => setActiveIndex(idx)}
-            >
-              <div className="home-project__inner">
-                <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
-                <p>
-                  <RichText
-                    runs={block.richText
-                      .slice(1)
-                      .map((run, index) =>
-                        index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run
-                      )}
-                  />
-                </p>
-              </div>
-              {media && (
-                <div className="home-project__inline-media">
-                  <Link to={href} className="home-project__media-link" tabIndex={-1} aria-hidden="true">
-                    <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
-                  </Link>
+    <div
+      ref={runwayRef}
+      className="home-projects-runway"
+      style={{ "--project-count": items.length }}
+    >
+      <div ref={stageRef} className="home-projects-stage">
+        <ul
+          className="home-projects home-projects--compact"
+          onMouseLeave={() => setHoverIndex(null)}
+        >
+          {items.map(({ block, href, media }, idx) => {
+            const isActive = idx === currentIndex;
+            return (
+              <li
+                key={block.id}
+                className={`home-project home-project--staged${href ? " home-project--linkable" : ""}${isActive ? " home-project--active" : ""}`}
+                onMouseEnter={() => setHoverIndex(idx)}
+                onFocus={() => setHoverIndex(idx)}
+                onBlur={() => setHoverIndex(null)}
+              >
+                <div className="home-project__inner">
+                  <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
+                  <p>
+                    <RichText
+                      runs={block.richText
+                        .slice(1)
+                        .map((run, index) =>
+                          index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run
+                        )}
+                    />
+                  </p>
                 </div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+                {media && (
+                  <div className="home-project__inline-media">
+                    <Link to={href} className="home-project__media-link" tabIndex={-1} aria-hidden="true">
+                      <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+                    </Link>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
 
-      {active.media && (
-        <aside className="home-projects-stage__sticky" aria-live="polite">
-          <Link to={active.href} className="home-projects-stage__frame" tabIndex={-1}>
-            <div key={active.media.src} className="home-projects-stage__img-wrap">
-              <img src={active.media.src} alt={active.media.alt} decoding="async" />
-            </div>
-          </Link>
-        </aside>
-      )}
+        {active.media && (
+          <aside className="home-projects-stage__sticky" aria-live="polite">
+            <Link to={active.href} className="home-projects-stage__frame" tabIndex={-1}>
+              <div key={active.media.src} className="home-projects-stage__img-wrap">
+                <img src={active.media.src} alt={active.media.alt} decoding="async" />
+              </div>
+            </Link>
+          </aside>
+        )}
+      </div>
     </div>
   );
 }
