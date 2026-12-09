@@ -105,7 +105,7 @@ function FeaturedProjectList({ blocks }) {
               ref={(el) => {
                 itemRefs.current[idx] = el;
               }}
-              className={`home-project home-project--staged${isActive ? " home-project--active" : ""}`}
+              className={`home-project home-project--staged${href ? " home-project--linkable" : ""}${isActive ? " home-project--active" : ""}`}
               onMouseEnter={() => setActiveIndex(idx)}
               onFocus={() => setActiveIndex(idx)}
             >
@@ -149,12 +149,15 @@ function FeaturedProjectList({ blocks }) {
 function ArchiveProjectList({ blocks }) {
   return (
     <ul className="home-projects">
-      {blocks.map((block) => (
-        <li key={block.id} className="home-project">
-          <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
-          <p><RichText runs={block.richText.slice(1).map((run, index) => index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run)} /></p>
-        </li>
-      ))}
+      {blocks.map((block) => {
+        const href = block.richText?.[0]?.href || null;
+        return (
+          <li key={block.id} className={`home-project${href ? " home-project--linkable" : ""}`}>
+            <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
+            <p><RichText runs={block.richText.slice(1).map((run, index) => index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run)} /></p>
+          </li>
+        );
+      })}
     </ul>
   );
 }

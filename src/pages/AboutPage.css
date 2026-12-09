@@ -77,8 +77,30 @@
 
 .home-project {
   --item-parallax: 0;
+  position: relative;
   padding: 2.25rem 0;
   border-bottom: 0;
+}
+
+.home-project--linkable {
+  cursor: var(--cursor-pen);
+}
+
+.home-project--linkable h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.home-project--linkable p a {
+  position: relative;
+  z-index: 2;
+}
+
+.home-project--linkable:hover h3 a,
+.home-project--linkable:hover h3 a strong {
+  color: var(--accent);
 }
 
 .home-project--staged {
