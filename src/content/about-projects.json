@@ -3,11 +3,12 @@
     {
       "id": "google-labs-project-genie",
       "type": "bulleted_list_item",
+      "year": "2026",
       "richText": [
         {
           "text": "Project Genie",
           "bold": true,
-          "href": "/projects/project-genie"
+          "href": "/project-genie"
         },
         {
           "text": " — Led design to define use cases for Google DeepMind’s world model and ship Project Genie with Genie 4."
@@ -17,6 +18,7 @@
     {
       "id": "341bef17-e035-8028-98de-e35aefdb0540",
       "type": "bulleted_list_item",
+      "year": "2025",
       "richText": [
         {
           "type": "text",
@@ -27,7 +29,7 @@
           "underline": false,
           "code": false,
           "color": "default",
-          "href": "/projects/fitness-for-fitbit"
+          "href": "/google-health"
         },
         {
           "type": "text",
@@ -46,6 +48,7 @@
     {
       "id": "pixel-watch-3-home",
       "type": "bulleted_list_item",
+      "year": "2023–2024",
       "richText": [
         {
           "type": "text",
@@ -56,7 +59,7 @@
           "underline": false,
           "code": false,
           "color": "default",
-          "href": "/projects/pixel-watch-3"
+          "href": "/pixel-watch-3"
         },
         {
           "type": "text",
@@ -73,38 +76,9 @@
       "children": []
     },
     {
-      "id": "341bef17-e035-804f-a77b-f082c79c4c3d",
-      "type": "bulleted_list_item",
-      "richText": [
-        {
-          "type": "text",
-          "text": "Google Go",
-          "bold": true,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default",
-          "href": "/projects/google-go"
-        },
-        {
-          "type": "text",
-          "text": " — Designed Search onboarding for first-time smartphone users, shipping a patented Karaoke mode and videos that lifted adoption.",
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default",
-          "href": null
-        }
-      ],
-      "children": [],
-      "archived": true
-    },
-    {
       "id": "341bef17-e035-80bf-8837-e0df82d1aa5f",
       "type": "bulleted_list_item",
+      "year": "2021",
       "richText": [
         {
           "type": "text",
@@ -115,7 +89,7 @@
           "underline": false,
           "code": false,
           "color": "default",
-          "href": "/projects/airwallex"
+          "href": "/airwallex"
         },
         {
           "type": "text",
@@ -134,6 +108,7 @@
     {
       "id": "341bef17-e035-80b2-9097-c684cf94e3f5",
       "type": "bulleted_list_item",
+      "year": "2019–2020",
       "richText": [
         {
           "type": "text",
@@ -158,12 +133,42 @@
           "href": null
         }
       ],
-      "children": [],
-      "archived": true
+      "children": []
+    },
+    {
+      "id": "341bef17-e035-804f-a77b-f082c79c4c3d",
+      "type": "bulleted_list_item",
+      "year": "2017–2019",
+      "richText": [
+        {
+          "type": "text",
+          "text": "Google Go",
+          "bold": true,
+          "italic": false,
+          "strikethrough": false,
+          "underline": false,
+          "code": false,
+          "color": "default",
+          "href": "/google-go"
+        },
+        {
+          "type": "text",
+          "text": " — Designed Search onboarding for first-time smartphone users, shipping a patented Karaoke mode and videos that lifted adoption.",
+          "bold": false,
+          "italic": false,
+          "strikethrough": false,
+          "underline": false,
+          "code": false,
+          "color": "default",
+          "href": null
+        }
+      ],
+      "children": []
     },
     {
       "id": "341bef17-e035-80c5-8c41-f7afa6104827",
       "type": "bulleted_list_item",
+      "year": "2015–2017",
       "richText": [
         {
           "type": "text",
@@ -188,8 +193,7 @@
           "href": null
         }
       ],
-      "children": [],
-      "archived": true
+      "children": []
     },
     {
       "id": "341bef17-e035-80d1-af95-ea9e19a2be97",

@@ -200,7 +200,7 @@
           "type": "column",
           "children": [
             { "id": "health-coach-label", "type": "label", "richText": [{ "text": "03 · Designing the Health Coach" }] },
-            { "id": "health-coach-heading", "type": "heading_3", "richText": [{ "text": "Onboarding and testable coaching quality", "bold": true }] },
+            { "id": "health-coach-heading", "type": "heading_3", "richText": [{ "text": "Onboarding, coaching quality, and voice", "bold": true }] },
             {
               "id": "health-coach-intro",
               "type": "paragraph",
@@ -223,16 +223,24 @@
                   "id": "coach-onboarding",
                   "type": "column",
                   "children": [
-                    { "id": "coach-onboarding-title", "type": "paragraph", "richText": [{ "text": "Leading with biometric summaries", "bold": true }] },
-                    { "id": "coach-onboarding-body", "type": "paragraph", "richText": [{ "text": "Summarized personal wearable data upfront to prove value immediately, testing summary length and fixed prompts vs. open conversation." }] }
+                    { "id": "coach-onboarding-title", "type": "paragraph", "richText": [{ "text": "Designing the onboarding experience", "bold": true }] },
+                    { "id": "coach-onboarding-body", "type": "paragraph", "richText": [{ "text": "Designed onboarding so the coach summarizes your health snapshot upfront, asks a series of questions based on your interests, and builds a personalized plan for you." }] }
                   ]
                 },
                 {
                   "id": "coach-evals",
                   "type": "column",
                   "children": [
-                    { "id": "coach-evals-title", "type": "paragraph", "richText": [{ "text": "Making coaching quality testable", "bold": true }] },
-                    { "id": "coach-evals-body", "type": "paragraph", "richText": [{ "text": "Partnered with UX writers and research scientists on eval rubrics for relevance, biometric grounding, and tone, paired with conversation starters to make starting a chat effortless." }] }
+                    { "id": "coach-evals-title", "type": "paragraph", "richText": [{ "text": "Designing the coach", "bold": true }] },
+                    { "id": "coach-evals-body", "type": "paragraph", "richText": [{ "text": "Authored the CUJs with our UX writer, advocated for a human eval program, and co-led golden response standards to deliver readable, useful coaching responses." }] }
+                  ]
+                },
+                {
+                  "id": "coach-voice",
+                  "type": "column",
+                  "children": [
+                    { "id": "coach-voice-title", "type": "paragraph", "richText": [{ "text": "Leading the voice experience", "bold": true }] },
+                    { "id": "coach-voice-body", "type": "paragraph", "richText": [{ "text": "Led the voice experience for Coach using the Gemini Live model, shaping natural, real-time spoken conversations." }] }
                   ]
                 }
               ]
@@ -345,7 +353,7 @@
           "label": "Open full visual ↗"
         }
       ],
-      "id": "fitness-for-fitbit-1"
+      "id": "google-health-1"
     },
     {
       "label": "Challenge",
@@ -361,7 +369,7 @@
           "body": "Goals, equipment and time"
         }
       ],
-      "id": "fitness-for-fitbit-2"
+      "id": "google-health-2"
     },
     {
       "label": "Solution",
@@ -369,7 +377,7 @@
       "body": "I led early AI fitness exploration and prototyping. My team evaluated coaching responses. We had to look at the advice itself as part of the experience a person would receive.",
       "image": "/project-images/ask-health/Ask_Coach.width-1000.format-webp.webp",
       "alt": "Ask Coach conversation interface from Annie’s portfolio",
-      "id": "fitness-for-fitbit-3"
+      "id": "google-health-3"
     },
     {
       "label": "Solution",
@@ -383,7 +391,7 @@
           "label": "Public preview ↗"
         }
       ],
-      "id": "fitness-for-fitbit-4"
+      "id": "google-health-4"
     },
     {
       "label": "Impact",
@@ -399,13 +407,13 @@
           "label": "Preview feedback ↗"
         }
       ],
-      "id": "fitness-for-fitbit-5"
+      "id": "google-health-5"
     },
     {
       "label": "Learning",
       "title": "Good coaching leaves room to change the plan",
       "body": "A workout can fit someone’s activity history and still be wrong for today. I’d judge a coaching response by what happens next. Can the person explain what changed, adjust the plan, and leave knowing what to do?",
-      "id": "fitness-for-fitbit-6"
+      "id": "google-health-6"
     }
   ]
 }

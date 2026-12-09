@@ -21,7 +21,7 @@ const projects = [
     image: "/project-images/fitness-for-fitbit/readiness-watch-only.png",
     alt: "Fitbit readiness experience on a smartwatch",
     className: "sketch-card--fitbit",
-    slug: "fitness-for-fitbit",
+    slug: "google-health",
   },
   {
     number: "03",
@@ -47,7 +47,7 @@ const projects = [
 
 function SketchCard({ project }) {
   return (
-    <Link className={`sketch-card ${project.className}`} to={`/projects/${project.slug}`}>
+    <Link className={`sketch-card ${project.className}`} to={`/${project.slug}`}>
       <div className="sketch-card__image-wrap">
         <img src={project.image} alt={project.alt} loading="lazy" decoding="async" />
         <span className="sketch-card__arrow" aria-hidden="true">↗</span>

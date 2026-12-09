@@ -53,30 +53,8 @@
   --swatch-ripple: #ed4832;
 }
 
-.theme-swatch__btn--red {
-  --swatch-fill: linear-gradient(135deg, #161A14 50%, #DCE2C8 50%);
-  --swatch-edge: rgb(54 22 35 / 18%);
-  --swatch-ripple: #DCE2C8;
-}
-
-:root[data-theme="red"] .theme-swatch__btn--blue {
-  --swatch-edge: rgb(229 234 164 / 32%);
-}
-
-:root[data-theme="red"] .theme-swatch__btn--pink {
-  --swatch-edge: rgb(229 234 164 / 28%);
-}
-
-:root[data-theme="red"] .theme-swatch__btn--red {
-  --swatch-edge: rgb(229 234 164 / 34%);
-}
-
 .theme-swatch__btn:hover .theme-swatch__dot {
   transform: scale(1.18);
-}
-
-.theme-swatch__btn--red:hover .theme-swatch__dot {
-  transform: scale(1.18) rotate(-22deg);
 }
 
 .theme-swatch__btn:active .theme-swatch__dot {
@@ -118,7 +96,6 @@
   }
 
   .theme-swatch__btn:hover .theme-swatch__dot,
-  .theme-swatch__btn--red:hover .theme-swatch__dot,
   .theme-swatch__btn:active .theme-swatch__dot {
     transform: none;
   }

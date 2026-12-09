@@ -37,19 +37,6 @@
   --selection-ink: #ffffff;
 }
 
-:root[data-theme="red"] {
-  --cursor-pen: url("/cursors/pen-small-red.svg") 0 20, auto;
-
-  --surface-card: #161A14;
-  --tc-black: #DCE2C8;
-  --tc-grey: #969E86;
-  --accent: #B8C46A;
-  --illustration: var(--accent);
-  --tc-border: rgb(220 226 200 / 13%);
-  --selection-bg: var(--accent);
-  --selection-ink: var(--surface-card);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html,
   body {
@@ -138,6 +125,8 @@ img {
   -webkit-user-select: none;
   -moz-user-select: none;
   -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 /* Links/buttons: keep pen instead of the default hand */

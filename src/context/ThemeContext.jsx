@@ -15,12 +15,6 @@ export const THEMES = [
     ink: "#ed4832",
     favicon: "/cursors/pen-small-pink.svg",
   },
-  {
-    id: "red",
-    label: "Chartreuse and dark mustard green theme",
-    ink: "#CAD63C",
-    favicon: "/cursors/pen-small-red.svg",
-  },
 ];
 
 const VALID_THEME_IDS = new Set(THEMES.map((item) => item.id));

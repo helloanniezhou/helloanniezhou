@@ -101,34 +101,33 @@
 
   .home-projects-runway {
     position: relative;
-    height: calc(var(--project-count, 4) * 65vh);
+    height: calc(var(--project-count, 4) * 44vh);
   }
 
   .home-projects-stage {
     position: sticky;
     top: 0;
     height: 100dvh;
-    padding-block: 5rem;
+    padding-block: 3rem;
     box-sizing: border-box;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 0 3.5rem;
     align-items: center;
+    overflow: hidden;
   }
 
-  .home-projects-stage #projects-heading {
-    position: absolute;
-    top: 3.5rem;
-    left: 0;
-    margin: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 240ms ease;
+  .home-projects-stage__list-col {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    align-items: center;
   }
 
-  .home-projects-stage--pinned #projects-heading {
-    opacity: 1;
-    pointer-events: auto;
+  .home-projects-stage__list-viewport {
+    width: 100%;
+    max-height: 100%;
+    overflow: hidden;
   }
 }
 
@@ -160,8 +159,8 @@
   z-index: 2;
 }
 
-.home-project--linkable:hover h3 a,
-.home-project--linkable:hover h3 a strong {
+.home-project--linkable:not(.home-project--staged):hover h3 a,
+.home-project--linkable:not(.home-project--staged):hover h3 a strong {
   color: var(--accent);
 }
 
@@ -170,7 +169,7 @@
 }
 
 .home-project--staged {
-  padding: 1.15rem 0;
+  padding: 0.7rem 0;
 }
 
 .home-project--staged:first-child {
@@ -185,10 +184,28 @@
   transition: color 240ms ease, opacity 240ms ease;
 }
 
+.home-project__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.35rem;
+}
+
 .about-page .home-project h3 {
   font-size: var(--tc-m);
   line-height: 1.35;
-  margin: 0 0 0.35rem;
+  margin: 0;
+  transition: color 240ms ease;
+}
+
+.home-project__year {
+  flex-shrink: 0;
+  font-size: var(--tc-s);
+  font-weight: 400;
+  color: var(--tc-grey);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   transition: color 240ms ease;
 }
 
@@ -216,15 +233,11 @@
   .home-project--staged.home-project--active h3,
   .home-project--staged.home-project--active h3 a,
   .home-project--staged.home-project--active h3 strong {
-    color: var(--tc-black);
+    color: var(--accent);
   }
 
   .home-project--staged.home-project--active p {
     color: var(--tc-black);
-  }
-
-  .home-project--staged:hover .home-project__inner {
-    opacity: 1;
   }
 }
 

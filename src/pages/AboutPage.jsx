@@ -1,50 +1,68 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import Disclosure from "../components/ui/Disclosure";
 import RichText from "../components/content/RichText";
 import aboutProjectsDoc from "../content/about-projects.json";
 import "./AboutPage.css";
 
 const PROJECT_MEDIA = {
-  "/projects/project-genie": {
+  "/project-genie": {
     src: "/project-images/project-genie/gallery.gif",
     alt: "Project Genie hero app gallery",
     label: "Project Genie",
   },
-  "/projects/fitness-for-fitbit": {
+  "/google-health": {
     src: "/project-images/ask-health/Ask_Coach.width-1000.format-webp.webp",
     alt: "Google Health Coach Ask Coach experience",
     label: "Google Health Coach",
   },
-  "/projects/pixel-watch-3": {
+  "/pixel-watch-3": {
     src: "/project-images/fitness-for-fitbit/pixel-watch-3-running-features.avif",
     alt: "Pixel Watch 3 running and fitness features",
     label: "Pixel Watch 3",
   },
-  "/projects/airwallex": {
+  "/airwallex": {
     src: "/project-images/airwallex/341bef17e0358057b64ee383adc7093d.png",
     alt: "Airwallex Payment Links experience",
     label: "Airwallex Payment Links",
   },
-  "/projects/google-go": {
+  "/google-go": {
     src: "/project-images/google-go/341bef17e035804cbbe2c884f9c11af7.jpg",
     alt: "Google Go lightweight search app",
     label: "Google Go",
   },
+  "Google Pay": {
+    src: "/project-images/google-pay/googlepay.png",
+    alt: "Google Pay redesigned Plex account and savings goals screens",
+    label: "Google Pay",
+  },
+  "Google Assistant": {
+    src: "/project-images/google-home/GoogleHome_TA.webp",
+    alt: "Google Home smart speaker powered by Google Assistant",
+    label: "Google Assistant",
+  },
 };
 
-function FeaturedProjectList({ blocks, headingId, title }) {
+function FeaturedProjectList({ blocks }) {
   const items = blocks.map((block) => {
     const href = block.richText?.[0]?.href || null;
-    const media = href ? PROJECT_MEDIA[href] : null;
+    const name = block.richText?.[0]?.text?.trim() || null;
+    const media = (href && PROJECT_MEDIA[href]) || (name && PROJECT_MEDIA[name]) || null;
     return { block, href, media };
   });
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoverIndex, setHoverIndex] = useState(null);
-  const [isPinned, setIsPinned] = useState(false);
   const runwayRef = useRef(null);
   const stageRef = useRef(null);
+  const listViewportRef = useRef(null);
+  const lastPointerRef = useRef({ x: null, y: null });
+
+  const handlePointerActivate = (idx, event) => {
+    const { clientX, clientY } = event;
+    if (lastPointerRef.current.x === clientX && lastPointerRef.current.y === clientY) return;
+    lastPointerRef.current = { x: clientX, y: clientY };
+    setHoverIndex((prev) => (prev === idx ? prev : idx));
+  };
 
   useEffect(() => {
     const runway = runwayRef.current;
@@ -57,12 +75,17 @@ function FeaturedProjectList({ blocks, headingId, title }) {
     const update = () => {
       rafId = 0;
       const rect = runway.getBoundingClientRect();
-      const pinned = rect.top <= 1;
       const scrollable = Math.max(1, rect.height - window.innerHeight);
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
       const nextIndex = Math.min(items.length - 1, Math.floor(raw * items.length));
 
-      setIsPinned((prev) => (prev === pinned ? prev : pinned));
+      const viewport = listViewportRef.current;
+      if (viewport) {
+        const isDesktop = window.innerWidth > 900;
+        const overflow = isDesktop ? Math.max(0, viewport.scrollHeight - viewport.clientHeight) : 0;
+        viewport.scrollTop = overflow > 0 ? raw * overflow : 0;
+      }
+
       setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
     };
 
@@ -98,25 +121,29 @@ function FeaturedProjectList({ blocks, headingId, title }) {
       className="home-projects-runway"
       style={{ "--project-count": items.length }}
     >
-      <div ref={stageRef} className={`home-projects-stage${isPinned ? " home-projects-stage--pinned" : ""}`}>
+      <div ref={stageRef} className="home-projects-stage">
         <div className="home-projects-stage__list-col">
-          {title && <h2 id={headingId}>{title}</h2>}
-          <ul
-            className="home-projects home-projects--compact"
-            onMouseLeave={() => setHoverIndex(null)}
-          >
+          <div ref={listViewportRef} className="home-projects-stage__list-viewport">
+            <ul
+              className="home-projects home-projects--compact"
+              onMouseLeave={() => setHoverIndex(null)}
+            >
             {items.map(({ block, href, media }, idx) => {
               const isActive = idx === currentIndex;
               return (
                 <li
                   key={block.id}
                   className={`home-project home-project--staged${href ? " home-project--linkable" : ""}${isActive ? " home-project--active" : ""}`}
-                  onMouseEnter={() => setHoverIndex(idx)}
+                  onMouseEnter={(e) => handlePointerActivate(idx, e)}
+                  onMouseMove={(e) => handlePointerActivate(idx, e)}
                   onFocus={() => setHoverIndex(idx)}
                   onBlur={() => setHoverIndex(null)}
                 >
                   <div className="home-project__inner">
-                    <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
+                    <div className="home-project__header">
+                      <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
+                      {block.year && <span className="home-project__year">{block.year}</span>}
+                    </div>
                     <p>
                       <RichText
                         runs={block.richText
@@ -129,24 +156,39 @@ function FeaturedProjectList({ blocks, headingId, title }) {
                   </div>
                   {media && (
                     <div className="home-project__inline-media">
-                      <Link to={href} className="home-project__media-link" tabIndex={-1} aria-hidden="true">
-                        <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
-                      </Link>
+                      {href ? (
+                        <Link to={href} className="home-project__media-link" tabIndex={-1} aria-hidden="true">
+                          <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+                        </Link>
+                      ) : (
+                        <div className="home-project__media-link">
+                          <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+                        </div>
+                      )}
                     </div>
                   )}
                 </li>
               );
             })}
-          </ul>
+            </ul>
+          </div>
         </div>
 
         {active.media && (
           <aside className="home-projects-stage__sticky" aria-live="polite">
-            <Link to={active.href} className="home-projects-stage__frame" tabIndex={-1}>
-              <div key={active.media.src} className="home-projects-stage__img-wrap">
-                <img src={active.media.src} alt={active.media.alt} decoding="async" />
+            {active.href ? (
+              <Link to={active.href} className="home-projects-stage__frame" tabIndex={-1}>
+                <div key={active.media.src} className="home-projects-stage__img-wrap">
+                  <img src={active.media.src} alt={active.media.alt} decoding="async" />
+                </div>
+              </Link>
+            ) : (
+              <div className="home-projects-stage__frame">
+                <div key={active.media.src} className="home-projects-stage__img-wrap">
+                  <img src={active.media.src} alt={active.media.alt} decoding="async" />
+                </div>
               </div>
-            </Link>
+            )}
           </aside>
         )}
       </div>
@@ -154,35 +196,15 @@ function FeaturedProjectList({ blocks, headingId, title }) {
   );
 }
 
-function ArchiveProjectList({ blocks }) {
-  return (
-    <ul className="home-projects">
-      {blocks.map((block) => {
-        const href = block.richText?.[0]?.href || null;
-        return (
-          <li key={block.id} className={`home-project${href ? " home-project--linkable" : ""}`}>
-            <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
-            <p><RichText runs={block.richText.slice(1).map((run, index) => index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run)} /></p>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 function AboutPage() {
   const location = useLocation();
 
   const projectBlocks = (aboutProjectsDoc?.blocks || []).filter((block) => block.type === "bulleted_list_item");
-  const sections = [
-    { id: "projects", title: "Projects", blocks: projectBlocks.filter((block) => !block.archived) },
-    { id: "archive", title: "Older Projects", blocks: projectBlocks.filter((block) => block.archived) },
-  ];
 
   useLayoutEffect(() => {
     const sectionId = location.hash.slice(1);
     if (!["projects", "archive"].includes(sectionId)) return;
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "auto", block: "start" });
+    document.getElementById("projects")?.scrollIntoView({ behavior: "auto", block: "start" });
   }, [location.pathname, location.hash]);
 
   return (
@@ -228,21 +250,11 @@ function AboutPage() {
         </div>
       </div>
 
-      {sections.filter((section) => section.blocks.length).map((section) => (
-        <section key={section.id} id={section.id} className="about-projects-section" aria-labelledby={`${section.id}-heading`}>
-          {section.id === "archive" ? (
-            <Disclosure id="archive-heading" label="Older Projects" heading className="disclosure--trailing">
-              <ArchiveProjectList blocks={section.blocks} />
-            </Disclosure>
-          ) : (
-            <FeaturedProjectList
-              blocks={section.blocks}
-              headingId={`${section.id}-heading`}
-              title={section.title}
-            />
-          )}
+      {projectBlocks.length > 0 && (
+        <section id="projects" className="about-projects-section" aria-label="Projects">
+          <FeaturedProjectList blocks={projectBlocks} />
         </section>
-      ))}
+      )}
     </article>
   );
 }

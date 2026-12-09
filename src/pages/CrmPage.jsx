@@ -8,7 +8,7 @@ export default function CrmPage() {
       <h1>Portfolio projects</h1>
       <p>Manage your portfolio in the local code. Edit project content in <code>src/content/projects/</code> and titles, order, and visibility in <code>src/content/projects.js</code>.</p>
       <ul>{projects.map(({ slug, title, published }) => (
-        <li key={slug}>{published ? <Link to={`/projects/${slug}`}>{title}</Link> : title} — {published ? "Published" : "Draft"}</li>
+        <li key={slug}>{published ? <Link to={`/${slug}`}>{title}</Link> : title} — {published ? "Published" : "Draft"}</li>
       ))}</ul>
       <p>See the README for adding a new project.</p>
       <Link to="/">Back to portfolio</Link>
