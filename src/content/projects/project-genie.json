@@ -244,7 +244,14 @@
                   "children": [
                     { "id": "pillar-agent-label", "type": "label", "richText": [{ "text": "Pillar 02" }] },
                     { "id": "pillar-agent-title", "type": "paragraph", "richText": [{ "text": "Creation agent tool", "bold": true }] },
-                    { "id": "pillar-agent-body", "type": "paragraph", "richText": [{ "text": "Describe a story or simulation in natural language; the agent generates starting visuals and custom music while Gemini steers live events." }] }
+                    { "id": "pillar-agent-body", "type": "paragraph", "richText": [{ "text": "Describe a story or simulation in natural language; the agent generates starting visuals and custom music while Gemini steers live events." }] },
+                    {
+                      "id": "pillar-agent-gif",
+                      "type": "image",
+                      "url": "/project-images/project-genie/geniecreationagent.gif",
+                      "alt": "Animated preview of the Project Genie creation agent building an interactive world from natural language",
+                      "caption": [{ "text": "Building a world with the Project Genie creation agent." }]
+                    }
                   ]
                 }
               ]
