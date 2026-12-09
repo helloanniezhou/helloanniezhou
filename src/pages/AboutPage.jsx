@@ -1,121 +1,52 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import React, { useLayoutEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import Disclosure from "../components/ui/Disclosure";
 import RichText from "../components/content/RichText";
 import aboutProjectsDoc from "../content/about-projects.json";
 import "./AboutPage.css";
 
-const PROJECT_PREVIEWS = {
+const PROJECT_MEDIA = {
   "/projects/project-genie": {
     src: "/project-images/project-genie/gallery.gif",
-    alt: "Project Genie hero app gallery preview",
+    alt: "Project Genie hero app gallery",
   },
   "/projects/fitness-for-fitbit": {
     src: "/project-images/ask-health/HealthCoach_Inline.width-2000.format-webp.webp",
-    alt: "Google Health Coach preview",
+    alt: "Google Health Coach personalized insights and Ask Coach",
   },
   "/projects/pixel-watch-3": {
     src: "/project-images/fitness-for-fitbit/readiness-watch-only.png",
-    alt: "Pixel Watch 3 Daily Readiness preview",
+    alt: "Pixel Watch 3 Daily Readiness and Cardio Load",
   },
   "/projects/airwallex": {
     src: "/project-images/airwallex/341bef17e0358057b64ee383adc7093d.png",
-    alt: "Airwallex Payment Links preview",
+    alt: "Airwallex Payment Links experience",
   },
   "/projects/google-go": {
     src: "/project-images/google-go/341bef17e035804cbbe2c884f9c11af7.jpg",
-    alt: "Google Go preview",
+    alt: "Google Go lightweight search app",
   },
 };
 
-function FloatingProjectPreview({ active, pointerRef }) {
-  const cardRef = useRef(null);
-
-  useEffect(() => {
-    if (!active) return;
-    const card = cardRef.current;
-    if (!card) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    let rafId = 0;
-    let x = pointerRef.current.x;
-    let y = pointerRef.current.y;
-    let vx = 0;
-
-    function clampPos(targetX, targetY) {
-      const w = 296;
-      const h = 190;
-      const pad = 16;
-      const maxX = Math.max(pad, window.innerWidth - w - pad);
-      const maxY = Math.max(pad, window.innerHeight - h - pad);
-      const desiredX = targetX + 24;
-      const desiredY = targetY - h * 0.55;
-      return {
-        cx: Math.min(Math.max(desiredX, pad), maxX),
-        cy: Math.min(Math.max(desiredY, pad), maxY),
-      };
-    }
-
-    const initial = clampPos(x, y);
-    x = initial.cx;
-    y = initial.cy;
-    card.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-
-    if (reducedMotion) return;
-
-    function tick() {
-      const { cx, cy } = clampPos(pointerRef.current.x, pointerRef.current.y);
-      const dx = cx - x;
-      const dy = cy - y;
-      vx = vx * 0.72 + dx * 0.28;
-      x += dx * 0.16;
-      y += dy * 0.16;
-      const tilt = Math.max(-7, Math.min(7, vx * 0.18));
-      card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg)`;
-      rafId = window.requestAnimationFrame(tick);
-    }
-
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
-  }, [active, pointerRef]);
-
-  return (
-    <div
-      ref={cardRef}
-      className={`home-preview-float${active ? " home-preview-float--visible" : ""}`}
-      aria-hidden="true"
-    >
-      {active && (
-        <div key={active.src} className="home-preview-float__inner">
-          <img src={active.src} alt={active.alt} decoding="async" />
-        </div>
-      )}
-    </div>
-  );
-}
-
-function ProjectList({ blocks, onPreviewStart, onPreviewMove, onPreviewEnd }) {
+function ProjectList({ blocks }) {
   return (
     <ul className="home-projects">
       {blocks.map((block) => {
         const href = block.richText?.[0]?.href;
-        const preview = href ? PROJECT_PREVIEWS[href] : null;
+        const media = href ? PROJECT_MEDIA[href] : null;
         return (
-          <li key={block.id} className="home-project">
-            <h3
-              className={preview ? "home-project__title--has-preview" : undefined}
-              onMouseEnter={preview ? (e) => onPreviewStart(preview, e) : undefined}
-              onMouseMove={preview ? onPreviewMove : undefined}
-              onMouseLeave={preview ? onPreviewEnd : undefined}
-              onFocus={preview ? (e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                onPreviewStart(preview, { clientX: rect.right, clientY: rect.top + rect.height / 2 });
-              } : undefined}
-              onBlur={preview ? onPreviewEnd : undefined}
-            >
-              <RichText runs={block.richText.slice(0, 1)} />
-            </h3>
-            <p><RichText runs={block.richText.slice(1).map((run, index) => index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run)} /></p>
+          <li key={block.id} className={`home-project${media ? " home-project--with-media" : ""}`}>
+            <div className="home-project__copy">
+              <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
+              <p><RichText runs={block.richText.slice(1).map((run, index) => index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run)} /></p>
+            </div>
+            {media && (
+              <div className="home-project__media">
+                <Link to={href} className="home-project__media-link" tabIndex={-1} aria-hidden="true">
+                  <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+                </Link>
+              </div>
+            )}
           </li>
         );
       })}
@@ -125,8 +56,6 @@ function ProjectList({ blocks, onPreviewStart, onPreviewMove, onPreviewEnd }) {
 
 function AboutPage() {
   const location = useLocation();
-  const [activePreview, setActivePreview] = useState(null);
-  const pointerRef = useRef({ x: 0, y: 0 });
 
   const projectBlocks = (aboutProjectsDoc?.blocks || []).filter((block) => block.type === "bulleted_list_item");
   const sections = [
@@ -139,19 +68,6 @@ function AboutPage() {
     if (!["projects", "archive"].includes(sectionId)) return;
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "auto", block: "start" });
   }, [location.pathname, location.hash]);
-
-  function handlePreviewStart(preview, event) {
-    pointerRef.current = { x: event.clientX, y: event.clientY };
-    setActivePreview(preview);
-  }
-
-  function handlePreviewMove(event) {
-    pointerRef.current = { x: event.clientX, y: event.clientY };
-  }
-
-  function handlePreviewEnd() {
-    setActivePreview(null);
-  }
 
   return (
     <article className="md about-page">
@@ -185,28 +101,16 @@ function AboutPage() {
         <section key={section.id} id={section.id} className="about-projects-section" aria-labelledby={`${section.id}-heading`}>
           {section.id === "archive" ? (
             <Disclosure id="archive-heading" label="Older Projects" heading className="disclosure--trailing">
-              <ProjectList
-                blocks={section.blocks}
-                onPreviewStart={handlePreviewStart}
-                onPreviewMove={handlePreviewMove}
-                onPreviewEnd={handlePreviewEnd}
-              />
+              <ProjectList blocks={section.blocks} />
             </Disclosure>
           ) : (
             <>
               <h2 id={`${section.id}-heading`}>{section.title}</h2>
-              <ProjectList
-                blocks={section.blocks}
-                onPreviewStart={handlePreviewStart}
-                onPreviewMove={handlePreviewMove}
-                onPreviewEnd={handlePreviewEnd}
-              />
+              <ProjectList blocks={section.blocks} />
             </>
           )}
         </section>
       ))}
-
-      <FloatingProjectPreview active={activePreview} pointerRef={pointerRef} />
     </article>
   );
 }
