@@ -2,442 +2,553 @@
   "title": "Project Genie",
   "blocks": [
     {
-      "id": "genie4-launch-video",
-      "type": "video",
-      "url": "https://www.youtube-nocookie.com/embed/EDp4IoAUsXY",
-      "title": "Introducing the new Project Genie, powered by Genie 4",
-      "caption": [
-        { "text": "Introducing the new Project Genie, powered by Genie 4 — launched October 2026 with real-time natural-language steering, native audio, and interactive dialogue." }
-      ]
-    },
-    {
-      "id": "meta-strip",
+      "id": "spread-overview",
       "type": "column_list",
-      "layout": "meta",
+      "layout": "spread",
       "children": [
         {
-          "id": "meta-timeline",
+          "id": "overview-left",
           "type": "column",
           "children": [
-            { "id": "meta-timeline-label", "type": "label", "richText": [{ "text": "Timeline" }] },
-            { "id": "meta-timeline-val", "type": "paragraph", "richText": [{ "text": "Jun – Nov 2026 · 5 months" }] }
-          ]
-        },
-        {
-          "id": "meta-role",
-          "type": "column",
-          "children": [
-            { "id": "meta-role-label", "type": "label", "richText": [{ "text": "Role" }] },
-            { "id": "meta-role-val", "type": "paragraph", "richText": [{ "text": "Lead Designer · coordinating 4 designers" }] }
-          ]
-        },
-        {
-          "id": "meta-launch",
-          "type": "column",
-          "children": [
-            { "id": "meta-launch-label", "type": "label", "richText": [{ "text": "Launch" }] },
-            { "id": "meta-launch-val", "type": "paragraph", "richText": [{ "text": "Genie 4 · Google DeepMind & Labs" }] }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "overview",
-      "type": "paragraph",
-      "richText": [
-        { "text": "I lead design for Project Genie, turning Google DeepMind’s emerging world model into an interactive creation platform. Working across product, research, and engineering, I helped define our first audience, shape the platform architecture, and guide the product through the October 2026 Genie 4 launch." }
-      ]
-    },
-    {
-      "id": "launch-links",
-      "type": "paragraph",
-      "richText": [
-        { "text": "Try Project Genie ↗", "href": "https://labs.google/projectgenie" },
-        { "text": "   ·   " },
-        { "text": "Read the Genie 4 blog ↗", "href": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" },
-        { "text": "   ·   " },
-        { "text": "Watch creator behind-the-scenes ↗", "href": "https://www.youtube.com/watch?v=5lm5c4-alm4" }
-      ]
-    },
-    {
-      "id": "challenge-label",
-      "type": "label",
-      "richText": [{ "text": "01 · The Challenge" }]
-    },
-    {
-      "id": "challenge-heading",
-      "type": "heading_3",
-      "richText": [{ "text": "What is the right use case for an emerging world model?", "bold": true }]
-    },
-    {
-      "id": "challenge-intro",
-      "type": "paragraph",
-      "richText": [
-        { "text": "A research demo could show what it felt like to step inside a generated world, but we needed to turn that breakthrough into a real product—before we had even seen the model run live. We set out to solve two goals at once:" }
-      ]
-    },
-    {
-      "id": "challenge-goals",
-      "type": "column_list",
-      "layout": "cards-2",
-      "children": [
-        {
-          "id": "goal-demo",
-          "type": "column",
-          "children": [
-            { "id": "goal-demo-label", "type": "label", "richText": [{ "text": "Goal 01" }] },
-            { "id": "goal-demo-title", "type": "paragraph", "richText": [{ "text": "Demo the tech", "bold": true }] },
-            { "id": "goal-demo-body", "type": "paragraph", "richText": [{ "text": "Make Genie 4’s real-time simulation, physical realism, and native audio immediately tangible in the browser." }] }
-          ]
-        },
-        {
-          "id": "goal-conviction",
-          "type": "column",
-          "children": [
-            { "id": "goal-conviction-label", "type": "label", "richText": [{ "text": "Goal 02" }] },
-            { "id": "goal-conviction-title", "type": "paragraph", "richText": [{ "text": "Build conviction on use cases", "bold": true }] },
-            { "id": "goal-conviction-body", "type": "paragraph", "richText": [{ "text": "Learn what creators genuinely want to build and return to—instead of guessing a single vertical without evidence." }] }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "strategy-label",
-      "type": "label",
-      "richText": [{ "text": "02 · Early Direction Through Prototyping" }]
-    },
-    {
-      "id": "strategy-heading",
-      "type": "heading_3",
-      "richText": [{ "text": "From open brainstorming to a creator platform", "bold": true }]
-    },
-    {
-      "id": "strategy-steps",
-      "type": "column_list",
-      "layout": "cards-3",
-      "children": [
-        {
-          "id": "step-1",
-          "type": "column",
-          "children": [
-            { "id": "step-1-label", "type": "label", "richText": [{ "text": "Step 1" }] },
-            { "id": "step-1-title", "type": "paragraph", "richText": [{ "text": "Broad ideation", "bold": true }] },
-            { "id": "step-1-body", "type": "paragraph", "richText": [{ "text": "Held a cross-functional DeepMind + Labs brainstorm before touching the model—exploring games, interactive storytelling, storefronts, and online exhibitions." }] }
-          ]
-        },
-        {
-          "id": "step-2",
-          "type": "column",
-          "children": [
-            { "id": "step-2-label", "type": "label", "richText": [{ "text": "Step 2" }] },
-            { "id": "step-2-title", "type": "paragraph", "richText": [{ "text": "Early-checkpoint prototyping", "bold": true }] },
-            { "id": "step-2-body", "type": "paragraph", "richText": [{ "text": "Partnered with engineering to build an internal prototyping tool on an early research checkpoint. Testing concepts showed we had too little evidence to bet the whole product on one vertical." }] }
-          ]
-        },
-        {
-          "id": "step-3",
-          "type": "column",
-          "children": [
-            { "id": "step-3-label", "type": "label", "richText": [{ "text": "Step 3" }] },
-            { "id": "step-3-title", "type": "paragraph", "richText": [{ "text": "Platform + first audience", "bold": true }] },
-            { "id": "step-3-body", "type": "paragraph", "richText": [{ "text": "Chose an open creation platform focused on people already creating with AI—game developers and filmmakers who want to step inside their ideas." }] }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "thesis-quote",
-      "type": "quote",
-      "label": "Design Thesis",
-      "richText": [
-        { "text": "“A filmmaker might want to walk through a scene before shooting it. A developer might want to try out an idea for a game. The shared starting point was concrete enough to design for: bring an idea, use the agent to build it, then step inside and try it.”" }
-      ],
-      "attribution": "Product direction for Project Genie’s first audience"
-    },
-    {
-      "id": "platform-label",
-      "type": "label",
-      "richText": [{ "text": "03 · Designing the Platform" }]
-    },
-    {
-      "id": "platform-heading",
-      "type": "heading_3",
-      "richText": [{ "text": "Two pillars: Hero App Gallery & Creation Agent", "bold": true }]
-    },
-    {
-      "id": "platform-intro",
-      "type": "paragraph",
-      "richText": [
-        { "text": "Powered by Genie 4 and Gemini reasoning, Project Genie pairs curated playable worlds with an agentic studio—letting visitors experience what’s possible in seconds, then remix or build their own." }
-      ]
-    },
-    {
-      "id": "platform-pillars",
-      "type": "column_list",
-      "layout": "cards-2",
-      "children": [
-        {
-          "id": "pillar-gallery",
-          "type": "column",
-          "children": [
-            { "id": "pillar-gallery-label", "type": "label", "richText": [{ "text": "Pillar 01" }] },
-            { "id": "pillar-gallery-title", "type": "paragraph", "richText": [{ "text": "Gallery of hero apps", "bold": true }] },
-            { "id": "pillar-gallery-body", "type": "paragraph", "richText": [{ "text": "Curated, art-directed worlds users can jump into immediately and remix—changing environments, rules, and scene-matched audio." }] }
-          ]
-        },
-        {
-          "id": "pillar-agent",
-          "type": "column",
-          "children": [
-            { "id": "pillar-agent-label", "type": "label", "richText": [{ "text": "Pillar 02" }] },
-            { "id": "pillar-agent-title", "type": "paragraph", "richText": [{ "text": "Creation agent tool", "bold": true }] },
-            { "id": "pillar-agent-body", "type": "paragraph", "richText": [{ "text": "Describe a story or simulation in natural language; the agent generates starting visuals and custom music while Gemini steers live events." }] }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "gallery-label",
-      "type": "label",
-      "richText": [{ "text": "04 · Hero App Gallery" }]
-    },
-    {
-      "id": "gallery-heading",
-      "type": "heading_3",
-      "richText": [{ "text": "Solving model unpredictability and “AI slop” through craft", "bold": true }]
-    },
-    {
-      "id": "gallery-learnings",
-      "type": "column_list",
-      "layout": "cards-2",
-      "children": [
-        {
-          "id": "gallery-learning-1",
-          "type": "column",
-          "children": [
-            { "id": "gallery-l1-label", "type": "label", "richText": [{ "text": "Learning 1 · Reliability" }] },
-            { "id": "gallery-l1-title", "type": "paragraph", "richText": [{ "text": "Making unreliable models feel dependable", "bold": true }] },
-            { "id": "gallery-l1-body", "type": "paragraph", "richText": [{ "text": "Getting hero apps to work reliably despite an unpredictable world model was our hardest design problem. We iterated heavily on ways to play and crafted suggested actions so every action worked." }] }
-          ]
-        },
-        {
-          "id": "gallery-learning-2",
-          "type": "column",
-          "children": [
-            { "id": "gallery-l2-label", "type": "label", "richText": [{ "text": "Learning 2 · Craft" }] },
-            { "id": "gallery-l2-title", "type": "paragraph", "richText": [{ "text": "Art direction beats generic AI slop", "bold": true }] },
-            { "id": "gallery-l2-body", "type": "paragraph", "richText": [{ "text": "Strong art direction made an immediate difference in how alive a world felt. We partnered directly with external creators to establish distinctive visual worlds." }] }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "hero-principles",
-      "type": "tags",
-      "label": "Five principles for hero apps",
-      "items": [
-        "Art direction",
-        "Appropriate model usage",
-        "Usability",
-        "Safety",
-        "Reliability"
-      ]
-    },
-    {
-      "id": "hero-worlds-orbs",
-      "type": "column_list",
-      "layout": "orbs",
-      "children": [
-        {
-          "id": "orb-clayplace",
-          "type": "column",
-          "children": [
+            { "id": "overview-label", "type": "label", "richText": [{ "text": "Overview" }] },
             {
-              "id": "orb-clayplace-img",
-              "type": "image",
-              "url": "/project-images/project-genie/clayplace.webp",
-              "alt": "Clayplace world preview showing a stop-motion ladybug on a sculpted clay path",
-              "caption": [{ "text": "Clayplace", "bold": true }, { "text": " — tactile stop-motion world" }]
+              "id": "overview",
+              "type": "paragraph",
+              "richText": [
+                { "text": "I lead design for Project Genie, turning Google DeepMind’s emerging world model into an interactive creation platform. Working across product, research, and engineering, I helped define our first audience, shape the platform architecture, and guide the product through the October 2026 Genie 4 launch." }
+              ]
+            },
+            {
+              "id": "meta-strip",
+              "type": "column_list",
+              "layout": "meta",
+              "children": [
+                {
+                  "id": "meta-timeline",
+                  "type": "column",
+                  "children": [
+                    { "id": "meta-timeline-label", "type": "label", "richText": [{ "text": "Timeline" }] },
+                    { "id": "meta-timeline-val", "type": "paragraph", "richText": [{ "text": "Jun – Nov 2026 · 5 months" }] }
+                  ]
+                },
+                {
+                  "id": "meta-role",
+                  "type": "column",
+                  "children": [
+                    { "id": "meta-role-label", "type": "label", "richText": [{ "text": "Role" }] },
+                    { "id": "meta-role-val", "type": "paragraph", "richText": [{ "text": "Lead Designer · coordinating 4 designers" }] }
+                  ]
+                },
+                {
+                  "id": "meta-launch",
+                  "type": "column",
+                  "children": [
+                    { "id": "meta-launch-label", "type": "label", "richText": [{ "text": "Launch" }] },
+                    { "id": "meta-launch-val", "type": "paragraph", "richText": [{ "text": "Genie 4 · Google DeepMind & Labs" }] }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "launch-links",
+              "type": "paragraph",
+              "richText": [
+                { "text": "Try Project Genie ↗", "href": "https://labs.google/projectgenie" },
+                { "text": "   ·   " },
+                { "text": "Genie 4 blog ↗", "href": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" },
+                { "text": "   ·   " },
+                { "text": "Creator film ↗", "href": "https://www.youtube.com/watch?v=5lm5c4-alm4" }
+              ]
             }
           ]
         },
         {
-          "id": "orb-flyer",
+          "id": "overview-right",
           "type": "column",
           "children": [
             {
-              "id": "orb-flyer-img",
-              "type": "image",
-              "url": "/project-images/project-genie/folded-flyer.webp",
-              "alt": "Folded Flyer world preview showing a paper airplane gliding over a stream",
-              "caption": [{ "text": "Folded Flyer", "bold": true }, { "text": " — aerodynamics & water physics" }]
-            }
-          ]
-        },
-        {
-          "id": "orb-cat",
-          "type": "column",
-          "children": [
-            {
-              "id": "orb-cat-img",
-              "type": "image",
-              "url": "/project-images/project-genie/library-cat.webp",
-              "alt": "Library Cat world preview showing a black cat holding a book in a circular library",
-              "caption": [{ "text": "Library Cat", "bold": true }, { "text": " — interactive storybook space" }]
+              "id": "genie4-launch-video",
+              "type": "video",
+              "url": "https://www.youtube-nocookie.com/embed/EDp4IoAUsXY",
+              "title": "Introducing the new Project Genie, powered by Genie 4",
+              "caption": [
+                { "text": "Introducing the new Project Genie, powered by Genie 4 — launched October 2026 with real-time natural-language steering, native audio, and interactive dialogue." }
+              ]
             }
           ]
         }
       ]
     },
     {
-      "id": "creators-label",
-      "type": "label",
-      "richText": [{ "text": "05 · Co-Creating with External Filmmakers" }]
-    },
-    {
-      "id": "creators-heading",
-      "type": "heading_3",
-      "richText": [{ "text": "Shaping Genie 4 alongside real storytellers", "bold": true }]
-    },
-    {
-      "id": "creators-intro",
-      "type": "paragraph",
-      "richText": [
-        { "text": "To make Project Genie genuinely useful for storytellers, we partnered with filmmakers and artists—including Anand Gandhi and Will (BLVCKL!GHT)—in hands-on co-creation workshops, turning rough concepts into live, explorable worlds in real time." }
-      ]
-    },
-    {
-      "id": "creators-video",
-      "type": "video",
-      "url": "https://www.youtube-nocookie.com/embed/5lm5c4-alm4",
-      "title": "Behind the Scenes: Filmmakers build live worlds with Project Genie",
-      "caption": [
-        { "text": "Behind the scenes: filmmakers Anand Gandhi and Will (BLVCKL!GHT) building live worlds with Project Genie and Genie 4." }
-      ]
-    },
-    {
-      "id": "creators-photo",
-      "type": "image",
-      "url": "/project-images/project-genie/slide-4.webp",
-      "alt": "Annie Zhou and external creators gathered around a laptop during the Project Genie co-creation workshop",
-      "caption": [
-        { "text": "Reviewing live world generations with external filmmakers during our co-creation workshop." }
-      ]
-    },
-    {
-      "id": "agent-label",
-      "type": "label",
-      "richText": [{ "text": "06 · Designing the Creation Agent" }]
-    },
-    {
-      "id": "agent-heading",
-      "type": "heading_3",
-      "richText": [{ "text": "Putting design taste into the coding agent", "bold": true }]
-    },
-    {
-      "id": "agent-intro",
-      "type": "paragraph",
-      "richText": [
-        { "text": "Early agent-generated apps often suffered from generic “AI slop.” Rather than polishing outputs by hand, we brought design direction directly into the generation loop—balancing creative freedom with consistent visual quality." }
-      ]
-    },
-    {
-      "id": "agent-process",
+      "id": "spread-challenge",
       "type": "column_list",
-      "layout": "cards-3",
+      "layout": "spread",
       "children": [
         {
-          "id": "agent-step-1",
+          "id": "challenge-left",
           "type": "column",
           "children": [
-            { "id": "agent-s1-label", "type": "label", "richText": [{ "text": "01 · Baseline" }] },
-            { "id": "agent-s1-title", "type": "paragraph", "richText": [{ "text": "Reference app with eng", "bold": true }] },
-            { "id": "agent-s1-body", "type": "paragraph", "richText": [{ "text": "Built a baseline app alongside engineering to establish clean layout, controls, and interaction patterns." }] }
+            { "id": "challenge-label", "type": "label", "richText": [{ "text": "01 · The Challenge" }] },
+            { "id": "challenge-heading", "type": "heading_3", "richText": [{ "text": "What is the right use case for an emerging world model?", "bold": true }] },
+            {
+              "id": "challenge-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "A research demo could show what it felt like to step inside a generated world, but we needed to turn that breakthrough into a real product—before we had even seen the model run live." }
+              ]
+            }
           ]
         },
         {
-          "id": "agent-step-2",
+          "id": "challenge-right",
           "type": "column",
           "children": [
-            { "id": "agent-s2-label", "type": "label", "richText": [{ "text": "02 · Skill file" }] },
-            { "id": "agent-s2-title", "type": "paragraph", "richText": [{ "text": "Design guidelines .md", "bold": true }] },
-            { "id": "agent-s2-body", "type": "paragraph", "richText": [{ "text": "Authored a markdown design-guidelines file the coding agent reads while generating every new world app." }] }
-          ]
-        },
-        {
-          "id": "agent-step-3",
-          "type": "column",
-          "children": [
-            { "id": "agent-s3-label", "type": "label", "richText": [{ "text": "03 · Evals" }] },
-            { "id": "agent-s3-title", "type": "paragraph", "richText": [{ "text": "Side-by-side comparisons", "bold": true }] },
-            { "id": "agent-s3-body", "type": "paragraph", "richText": [{ "text": "Ran multiple eval rounds to compare outputs and tune the balance between expressive creativity and design quality." }] }
+            {
+              "id": "challenge-goals",
+              "type": "column_list",
+              "layout": "stack",
+              "children": [
+                {
+                  "id": "goal-demo",
+                  "type": "column",
+                  "children": [
+                    { "id": "goal-demo-label", "type": "label", "richText": [{ "text": "Goal 01" }] },
+                    { "id": "goal-demo-title", "type": "paragraph", "richText": [{ "text": "Demo the tech", "bold": true }] },
+                    { "id": "goal-demo-body", "type": "paragraph", "richText": [{ "text": "Make Genie 4’s real-time simulation, physical realism, and native audio immediately tangible in the browser." }] }
+                  ]
+                },
+                {
+                  "id": "goal-conviction",
+                  "type": "column",
+                  "children": [
+                    { "id": "goal-conviction-label", "type": "label", "richText": [{ "text": "Goal 02" }] },
+                    { "id": "goal-conviction-title", "type": "paragraph", "richText": [{ "text": "Build conviction on use cases", "bold": true }] },
+                    { "id": "goal-conviction-body", "type": "paragraph", "richText": [{ "text": "Learn what creators genuinely want to build and return to—instead of guessing a single vertical without evidence." }] }
+                  ]
+                }
+              ]
+            }
           ]
         }
       ]
     },
     {
-      "id": "impact-label",
-      "type": "label",
-      "richText": [{ "text": "07 · Feedback, Launch & What’s Next" }]
-    },
-    {
-      "id": "impact-heading",
-      "type": "heading_3",
-      "richText": [{ "text": "From Trusted Testers to the Genie 4 rollout", "bold": true }]
-    },
-    {
-      "id": "impact-intro",
-      "type": "paragraph",
-      "richText": [
-        { "text": "After testing extensively with our Trusted Tester group, Project Genie launched with Genie 4 in October 2026—rolling out to eligible Google AI Ultra subscribers (18+) with a waitlist for Google AI Pro members, alongside the " },
-        { "text": "Google DeepMind Genie 4 announcement ↗", "href": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" },
-        { "text": "." }
-      ]
-    },
-    {
-      "id": "press-quote",
-      "type": "quote",
-      "label": "Hands-On Reaction",
-      "richText": [
-        { "text": "“I enjoyed trying to make the turns and stay on the road.”" }
-      ],
-      "attribution": "Jay Peters, The Verge · Hands-on review of Project Genie"
-    },
-    {
-      "id": "final-learnings",
+      "id": "spread-strategy",
       "type": "column_list",
-      "layout": "cards-2",
+      "layout": "spread",
       "children": [
         {
-          "id": "final-learning-1",
+          "id": "strategy-left",
           "type": "column",
           "children": [
-            { "id": "final-l1-label", "type": "label", "richText": [{ "text": "Key Learning 01" }] },
-            { "id": "final-l1-title", "type": "paragraph", "richText": [{ "text": "Creation is still too hard", "bold": true }] },
-            { "id": "final-l1-body", "type": "paragraph", "richText": [{ "text": "Even with starter templates, most people still default to one-shot prompting. The next frontier is lowering friction so creators feel invited to iterate and remix." }] }
+            { "id": "strategy-label", "type": "label", "richText": [{ "text": "02 · Early Direction Through Prototyping" }] },
+            { "id": "strategy-heading", "type": "heading_3", "richText": [{ "text": "From open brainstorming to a creator platform", "bold": true }] },
+            {
+              "id": "strategy-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "Rather than betting the entire product on one unvalidated vertical, we prototyped early and chose a platform anchored around people already creating with AI." }
+              ]
+            },
+            {
+              "id": "thesis-quote",
+              "type": "quote",
+              "label": "Design Thesis",
+              "richText": [
+                { "text": "“A filmmaker might want to walk through a scene before shooting it. A developer might want to try out an idea for a game. Bring an idea, use the agent to build it, then step inside and try it.”" }
+              ],
+              "attribution": "Product direction for Project Genie’s first audience"
+            }
           ]
         },
         {
-          "id": "final-learning-2",
+          "id": "strategy-right",
           "type": "column",
           "children": [
-            { "id": "final-l2-label", "type": "label", "richText": [{ "text": "Key Learning 02" }] },
-            { "id": "final-l2-title", "type": "paragraph", "richText": [{ "text": "Real-time navigation needs new patterns", "bold": true }] },
-            { "id": "final-l2-body", "type": "paragraph", "richText": [{ "text": "Steering a live world model posed a real usability hurdle—many everyday users didn’t know how to use WASD keyboard controls to move through a scene." }] }
+            {
+              "id": "strategy-steps",
+              "type": "column_list",
+              "layout": "stack",
+              "children": [
+                {
+                  "id": "step-1",
+                  "type": "column",
+                  "children": [
+                    { "id": "step-1-label", "type": "label", "richText": [{ "text": "Step 01" }] },
+                    { "id": "step-1-title", "type": "paragraph", "richText": [{ "text": "Broad ideation", "bold": true }] },
+                    { "id": "step-1-body", "type": "paragraph", "richText": [{ "text": "Held a cross-functional DeepMind + Labs brainstorm before touching the model—exploring games, interactive storytelling, storefronts, and online exhibitions." }] }
+                  ]
+                },
+                {
+                  "id": "step-2",
+                  "type": "column",
+                  "children": [
+                    { "id": "step-2-label", "type": "label", "richText": [{ "text": "Step 02" }] },
+                    { "id": "step-2-title", "type": "paragraph", "richText": [{ "text": "Early-checkpoint prototyping", "bold": true }] },
+                    { "id": "step-2-body", "type": "paragraph", "richText": [{ "text": "Partnered with engineering to build an internal prototyping tool on an early research checkpoint. Testing concepts showed we had too little evidence to bet the whole product on one vertical." }] }
+                  ]
+                },
+                {
+                  "id": "step-3",
+                  "type": "column",
+                  "children": [
+                    { "id": "step-3-label", "type": "label", "richText": [{ "text": "Step 03" }] },
+                    { "id": "step-3-title", "type": "paragraph", "richText": [{ "text": "Platform + first audience", "bold": true }] },
+                    { "id": "step-3-body", "type": "paragraph", "richText": [{ "text": "Chose an open creation platform focused on game developers and filmmakers—people already creating with AI who want to step inside their ideas." }] }
+                  ]
+                }
+              ]
+            }
           ]
         }
       ]
     },
     {
-      "id": "project-genie-demo",
-      "type": "video",
-      "url": "/project-images/project-genie/projectGenie.mp4",
-      "autoPlay": true,
-      "muted": true,
-      "loop": true,
-      "title": "Project Genie interactive world exploration demo",
-      "caption": [
-        { "text": "Real-time in-browser world exploration in Project Genie." }
+      "id": "spread-platform",
+      "type": "column_list",
+      "layout": "spread",
+      "children": [
+        {
+          "id": "platform-left",
+          "type": "column",
+          "children": [
+            { "id": "platform-label", "type": "label", "richText": [{ "text": "03 · Designing the Platform" }] },
+            { "id": "platform-heading", "type": "heading_3", "richText": [{ "text": "Two pillars: Hero App Gallery & Creation Agent", "bold": true }] },
+            {
+              "id": "platform-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "Powered by Genie 4 and Gemini reasoning, Project Genie pairs curated playable worlds with an agentic studio—letting visitors experience what’s possible in seconds, then remix or build their own." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "platform-right",
+          "type": "column",
+          "children": [
+            {
+              "id": "platform-pillars",
+              "type": "column_list",
+              "layout": "stack",
+              "children": [
+                {
+                  "id": "pillar-gallery",
+                  "type": "column",
+                  "children": [
+                    { "id": "pillar-gallery-label", "type": "label", "richText": [{ "text": "Pillar 01" }] },
+                    { "id": "pillar-gallery-title", "type": "paragraph", "richText": [{ "text": "Gallery of hero apps", "bold": true }] },
+                    { "id": "pillar-gallery-body", "type": "paragraph", "richText": [{ "text": "Curated, art-directed worlds users can jump into immediately and remix—changing environments, rules, and scene-matched audio." }] }
+                  ]
+                },
+                {
+                  "id": "pillar-agent",
+                  "type": "column",
+                  "children": [
+                    { "id": "pillar-agent-label", "type": "label", "richText": [{ "text": "Pillar 02" }] },
+                    { "id": "pillar-agent-title", "type": "paragraph", "richText": [{ "text": "Creation agent tool", "bold": true }] },
+                    { "id": "pillar-agent-body", "type": "paragraph", "richText": [{ "text": "Describe a story or simulation in natural language; the agent generates starting visuals and custom music while Gemini steers live events." }] }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spread-gallery",
+      "type": "column_list",
+      "layout": "spread",
+      "children": [
+        {
+          "id": "gallery-left",
+          "type": "column",
+          "children": [
+            { "id": "gallery-label", "type": "label", "richText": [{ "text": "04 · Hero App Gallery" }] },
+            { "id": "gallery-heading", "type": "heading_3", "richText": [{ "text": "Solving model unpredictability and “AI slop” through craft", "bold": true }] },
+            {
+              "id": "gallery-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "Early world models can behave unpredictably—and default outputs easily slip into generic AI aesthetics. We turned hero apps into a proving ground for both reliability and art direction." }
+              ]
+            },
+            {
+              "id": "hero-principles",
+              "type": "tags",
+              "label": "Five principles for hero apps",
+              "items": [
+                "Art direction",
+                "Appropriate model usage",
+                "Usability",
+                "Safety",
+                "Reliability"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gallery-right",
+          "type": "column",
+          "children": [
+            {
+              "id": "gallery-learnings",
+              "type": "column_list",
+              "layout": "stack",
+              "children": [
+                {
+                  "id": "gallery-learning-1",
+                  "type": "column",
+                  "children": [
+                    { "id": "gallery-l1-label", "type": "label", "richText": [{ "text": "Learning 01 · Reliability" }] },
+                    { "id": "gallery-l1-title", "type": "paragraph", "richText": [{ "text": "Making unreliable models feel dependable", "bold": true }] },
+                    { "id": "gallery-l1-body", "type": "paragraph", "richText": [{ "text": "Getting hero apps to work reliably despite an unpredictable world model was our hardest design problem. We iterated heavily on ways to play and crafted suggested actions so every action worked." }] }
+                  ]
+                },
+                {
+                  "id": "gallery-learning-2",
+                  "type": "column",
+                  "children": [
+                    { "id": "gallery-l2-label", "type": "label", "richText": [{ "text": "Learning 02 · Craft" }] },
+                    { "id": "gallery-l2-title", "type": "paragraph", "richText": [{ "text": "Art direction beats generic AI slop", "bold": true }] },
+                    { "id": "gallery-l2-body", "type": "paragraph", "richText": [{ "text": "Strong art direction made an immediate difference in how alive a world felt. We partnered directly with external creators to establish distinctive visual worlds." }] }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "hero-worlds-orbs",
+              "type": "column_list",
+              "layout": "orbs",
+              "children": [
+                {
+                  "id": "orb-clayplace",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "orb-clayplace-img",
+                      "type": "image",
+                      "url": "/project-images/project-genie/clayplace.webp",
+                      "alt": "Clayplace world preview showing a stop-motion ladybug on a sculpted clay path",
+                      "caption": [{ "text": "Clayplace", "bold": true }, { "text": " — stop-motion world" }]
+                    }
+                  ]
+                },
+                {
+                  "id": "orb-flyer",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "orb-flyer-img",
+                      "type": "image",
+                      "url": "/project-images/project-genie/folded-flyer.webp",
+                      "alt": "Folded Flyer world preview showing a paper airplane gliding over a stream",
+                      "caption": [{ "text": "Folded Flyer", "bold": true }, { "text": " — aerodynamics & water" }]
+                    }
+                  ]
+                },
+                {
+                  "id": "orb-cat",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "orb-cat-img",
+                      "type": "image",
+                      "url": "/project-images/project-genie/library-cat.webp",
+                      "alt": "Library Cat world preview showing a black cat holding a book in a circular library",
+                      "caption": [{ "text": "Library Cat", "bold": true }, { "text": " — storybook space" }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spread-creators",
+      "type": "column_list",
+      "layout": "spread",
+      "children": [
+        {
+          "id": "creators-left",
+          "type": "column",
+          "children": [
+            { "id": "creators-label", "type": "label", "richText": [{ "text": "05 · Co-Creating with External Filmmakers" }] },
+            { "id": "creators-heading", "type": "heading_3", "richText": [{ "text": "Shaping Genie 4 alongside real storytellers", "bold": true }] },
+            {
+              "id": "creators-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "To make Project Genie genuinely useful for storytellers, we partnered with filmmakers and artists—including Anand Gandhi and Will (BLVCKL!GHT)—in hands-on co-creation workshops, turning rough concepts into live, explorable worlds in real time." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "creators-right",
+          "type": "column",
+          "children": [
+            {
+              "id": "creators-video",
+              "type": "video",
+              "url": "https://www.youtube-nocookie.com/embed/5lm5c4-alm4",
+              "title": "Behind the Scenes: Filmmakers build live worlds with Project Genie",
+              "caption": [
+                { "text": "Behind the scenes: filmmakers Anand Gandhi and Will (BLVCKL!GHT) building live worlds with Project Genie and Genie 4." }
+              ]
+            },
+            {
+              "id": "creators-photo",
+              "type": "image",
+              "url": "/project-images/project-genie/slide-4.webp",
+              "alt": "Annie Zhou and external creators gathered around a laptop during the Project Genie co-creation workshop",
+              "caption": [
+                { "text": "Reviewing live world generations with external filmmakers during our co-creation workshop." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spread-agent",
+      "type": "column_list",
+      "layout": "spread",
+      "children": [
+        {
+          "id": "agent-left",
+          "type": "column",
+          "children": [
+            { "id": "agent-label", "type": "label", "richText": [{ "text": "06 · Designing the Creation Agent" }] },
+            { "id": "agent-heading", "type": "heading_3", "richText": [{ "text": "Putting design taste into the coding agent", "bold": true }] },
+            {
+              "id": "agent-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "Early agent-generated apps often suffered from generic “AI slop.” Rather than polishing outputs by hand, we brought design direction directly into the generation loop—balancing creative freedom with consistent visual quality." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "agent-right",
+          "type": "column",
+          "children": [
+            {
+              "id": "agent-process",
+              "type": "column_list",
+              "layout": "stack",
+              "children": [
+                {
+                  "id": "agent-step-1",
+                  "type": "column",
+                  "children": [
+                    { "id": "agent-s1-label", "type": "label", "richText": [{ "text": "01 · Baseline" }] },
+                    { "id": "agent-s1-title", "type": "paragraph", "richText": [{ "text": "Reference app with engineering", "bold": true }] },
+                    { "id": "agent-s1-body", "type": "paragraph", "richText": [{ "text": "Built a baseline app alongside engineering to establish clean layout, controls, and interaction patterns." }] }
+                  ]
+                },
+                {
+                  "id": "agent-step-2",
+                  "type": "column",
+                  "children": [
+                    { "id": "agent-s2-label", "type": "label", "richText": [{ "text": "02 · Skill file" }] },
+                    { "id": "agent-s2-title", "type": "paragraph", "richText": [{ "text": "Design guidelines .md", "bold": true }] },
+                    { "id": "agent-s2-body", "type": "paragraph", "richText": [{ "text": "Authored a markdown design-guidelines file the coding agent reads while generating every new world app." }] }
+                  ]
+                },
+                {
+                  "id": "agent-step-3",
+                  "type": "column",
+                  "children": [
+                    { "id": "agent-s3-label", "type": "label", "richText": [{ "text": "03 · Evals" }] },
+                    { "id": "agent-s3-title", "type": "paragraph", "richText": [{ "text": "Side-by-side comparisons", "bold": true }] },
+                    { "id": "agent-s3-body", "type": "paragraph", "richText": [{ "text": "Ran multiple eval rounds to compare outputs and tune the balance between expressive creativity and design quality." }] }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spread-impact",
+      "type": "column_list",
+      "layout": "spread",
+      "children": [
+        {
+          "id": "impact-left",
+          "type": "column",
+          "children": [
+            { "id": "impact-label", "type": "label", "richText": [{ "text": "07 · Feedback, Launch & What’s Next" }] },
+            { "id": "impact-heading", "type": "heading_3", "richText": [{ "text": "From Trusted Testers to the Genie 4 rollout", "bold": true }] },
+            {
+              "id": "impact-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "After testing extensively with our Trusted Tester group, Project Genie launched with Genie 4 in October 2026—rolling out to eligible Google AI Ultra subscribers (18+) with a waitlist for Google AI Pro members, alongside the " },
+                { "text": "Google DeepMind Genie 4 announcement ↗", "href": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" },
+                { "text": "." }
+              ]
+            },
+            {
+              "id": "press-quote",
+              "type": "quote",
+              "label": "Hands-On Reaction",
+              "richText": [
+                { "text": "“I enjoyed trying to make the turns and stay on the road.”" }
+              ],
+              "attribution": "Jay Peters, The Verge · Hands-on review of Project Genie"
+            }
+          ]
+        },
+        {
+          "id": "impact-right",
+          "type": "column",
+          "children": [
+            {
+              "id": "final-learnings",
+              "type": "column_list",
+              "layout": "stack",
+              "children": [
+                {
+                  "id": "final-learning-1",
+                  "type": "column",
+                  "children": [
+                    { "id": "final-l1-label", "type": "label", "richText": [{ "text": "Key Learning 01" }] },
+                    { "id": "final-l1-title", "type": "paragraph", "richText": [{ "text": "Creation is still too hard", "bold": true }] },
+                    { "id": "final-l1-body", "type": "paragraph", "richText": [{ "text": "Even with starter templates, most people still default to one-shot prompting. The next frontier is lowering friction so creators feel invited to iterate and remix." }] }
+                  ]
+                },
+                {
+                  "id": "final-learning-2",
+                  "type": "column",
+                  "children": [
+                    { "id": "final-l2-label", "type": "label", "richText": [{ "text": "Key Learning 02" }] },
+                    { "id": "final-l2-title", "type": "paragraph", "richText": [{ "text": "Real-time navigation needs new patterns", "bold": true }] },
+                    { "id": "final-l2-body", "type": "paragraph", "richText": [{ "text": "Steering a live world model posed a real usability hurdle—many everyday users didn’t know how to use WASD keyboard controls to move through a scene." }] }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "project-genie-demo",
+              "type": "video",
+              "url": "/project-images/project-genie/projectGenie.mp4",
+              "autoPlay": true,
+              "muted": true,
+              "loop": true,
+              "title": "Project Genie interactive world exploration demo",
+              "caption": [
+                { "text": "Real-time in-browser world exploration in Project Genie." }
+              ]
+            }
+          ]
+        }
       ]
     }
   ],

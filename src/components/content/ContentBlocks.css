@@ -506,3 +506,117 @@ article.project-doc .md blockquote.content-quote--featured p,
   }
 }
 
+/* 2-column slideshow-style section spread (left: title + narrative, right: visual or subsections) */
+.md .content-column-list--spread {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 2.5rem 4rem;
+  align-items: start;
+  margin: 0;
+  padding: 4.5rem 0;
+}
+
+.md .content-column-list--spread:first-child {
+  padding-top: 1.5rem;
+}
+
+.md .content-column-list--spread > .content-blocks > .content-column > .content-blocks {
+  gap: 1rem;
+}
+
+.md .content-column-list--spread .content-label {
+  margin: 0;
+}
+
+.md .content-column-list--spread h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.md .content-column-list--spread .content-p {
+  margin: 0;
+  color: var(--tc-grey);
+}
+
+.md .content-column-list--spread .content-p strong {
+  color: var(--tc-black);
+  font-weight: 600;
+}
+
+.md .content-column-list--spread .content-video-figure,
+.md .content-column-list--spread .content-figure {
+  margin: 0;
+}
+
+.md .content-column-list--spread .content-video-figure + .content-figure {
+  margin-top: 1.5rem;
+}
+
+.md .content-column-list--spread .content-column-list--stack + .content-video-figure {
+  margin-top: 1.75rem;
+}
+
+.md .content-column-list--spread .content-quote--featured {
+  margin: 1.25rem 0 0;
+}
+
+.md .content-column-list--spread .content-tags {
+  margin: 1rem 0 0;
+}
+
+.md .content-column-list--spread .content-column-list--orbs {
+  margin: 1.75rem 0 0;
+}
+
+.md .content-column-list--spread .content-column-list--meta {
+  margin: 0.75rem 0;
+  padding: 1rem 0;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+/* Vertical subsection stack inside right column of a spread */
+.md .content-column-list--stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin: 0;
+}
+
+.md .content-column-list--stack > .content-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.md .content-column-list--stack .content-column > .content-blocks {
+  gap: 0.35rem;
+}
+
+.md .content-column-list--stack .content-label {
+  margin: 0 0 0.1rem;
+  font-size: var(--tc-xs);
+  color: var(--tc-grey);
+}
+
+.md .content-column-list--stack .content-p {
+  margin: 0;
+  font-size: calc(var(--type-base) * 0.9375);
+  color: var(--tc-grey);
+  line-height: 1.6;
+}
+
+.md .content-column-list--stack .content-p strong {
+  color: var(--tc-black);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .md .content-column-list--spread {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3rem 0;
+  }
+}
+
+

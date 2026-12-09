@@ -241,7 +241,11 @@ function ContentBlock({ block }) {
                   ? " content-column-list--cards content-column-list--cards-3"
                   : block.layout === "orbs"
                     ? " content-column-list--orbs"
-                    : "";
+                    : block.layout === "spread"
+                      ? " content-column-list--spread"
+                      : block.layout === "stack"
+                        ? " content-column-list--stack"
+                        : "";
     return (
       <div className={`content-block content-column-list${layoutClass}`}>
         {block.children?.length ? <ContentBlocks blocks={block.children} /> : null}

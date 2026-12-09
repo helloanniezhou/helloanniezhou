@@ -5,7 +5,7 @@ article.project-doc {
   flex-direction: column;
   gap: 1.51442rem;
   width: 100%;
-  max-width: 56rem;
+  max-width: 72rem;
 }
 
 article.project-doc > nav a {
