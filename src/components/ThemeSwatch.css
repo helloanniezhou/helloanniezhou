@@ -54,9 +54,9 @@
 }
 
 .theme-swatch__btn--red {
-  --swatch-fill: linear-gradient(135deg, #292D0D 50%, #E5EAA4 50%);
+  --swatch-fill: linear-gradient(135deg, #161A14 50%, #DCE2C8 50%);
   --swatch-edge: rgb(54 22 35 / 18%);
-  --swatch-ripple: #E5EAA4;
+  --swatch-ripple: #DCE2C8;
 }
 
 :root[data-theme="red"] .theme-swatch__btn--blue {
