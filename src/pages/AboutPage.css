@@ -1,6 +1,6 @@
 .md.about-page {
   width: 100%;
-  max-width: 72rem;
+  max-width: none;
 }
 
 .about-page h1,
@@ -32,6 +32,7 @@
   font-size: clamp(var(--tc-l), 2.256vw, var(--tc-xl));
   line-height: 1.4;
   padding-bottom: 1.25rem;
+  padding-right: 2.25rem;
   max-width: 44rem;
 }
 
@@ -40,6 +41,7 @@
   line-height: 1.65;
   color: var(--tc-grey);
   padding-bottom: 0;
+  padding-right: 2.25rem;
   max-width: 44rem;
 }
 
@@ -61,8 +63,8 @@
 .home-projects-stage {
   --stage-progress: 0.5;
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 2rem 3.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 3.5rem;
   align-items: start;
 }
 
@@ -79,7 +81,7 @@
 }
 
 .home-project--staged {
-  padding: 4rem 0;
+  padding: 4.5rem 0;
 }
 
 .home-project--staged:first-child {
@@ -141,21 +143,22 @@
 
 .home-projects-stage__sticky {
   position: sticky;
-  top: max(2rem, calc(50dvh - 12rem));
-  align-self: start;
+  top: 0;
+  height: 100dvh;
   width: 100%;
 }
 
 .home-projects-stage__frame {
   display: block;
   width: 100%;
+  height: 100%;
   text-decoration: none;
 }
 
 .home-projects-stage__img-wrap {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 10px;
+  height: 100%;
+  border-radius: 0;
   overflow: hidden;
   animation: stage-image-swap 260ms ease-out both;
 }

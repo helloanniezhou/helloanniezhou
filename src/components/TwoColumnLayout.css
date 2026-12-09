@@ -381,6 +381,19 @@ body:has(.page--twocol) {
     pointer-events: auto;
   }
 
+  .page.page--twocol:has(.about-page) {
+    --home-inset: calc(max(0px, (100% - 92rem) / 2) + 2.25rem);
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .tc:has(.about-page) .tc-side {
+    left: var(--home-inset);
+  }
+
+  .tc:has(.about-page) .tc-body {
+    margin-inline-start: calc(var(--home-inset) + var(--sidebar-width) + 3.02885rem);
+  }
 }
 
 .md.artwork-page {
