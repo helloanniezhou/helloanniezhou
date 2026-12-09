@@ -42,6 +42,8 @@ function FeaturedProjectList({ blocks }) {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const stageRef = useRef(null);
+  const railRef = useRef(null);
+  const frameRef = useRef(null);
   const itemRefs = useRef([]);
 
   useEffect(() => {
@@ -53,7 +55,7 @@ function FeaturedProjectList({ blocks }) {
 
     const update = () => {
       rafId = 0;
-      const focusY = window.innerHeight * 0.42;
+      const focusY = window.innerHeight * 0.45;
       let bestIndex = 0;
       let bestDist = Infinity;
 
@@ -74,14 +76,6 @@ function FeaturedProjectList({ blocks }) {
         }
       });
 
-      if (!reducedMotion) {
-        const stageRect = stage.getBoundingClientRect();
-        const progress = Math.max(0, Math.min(1, -stageRect.top / Math.max(1, stageRect.height - window.innerHeight)));
-        stage.style.setProperty("--stage-progress", progress.toFixed(3));
-      } else {
-        stage.style.setProperty("--stage-progress", "0.5");
-      }
-
       setActiveIndex((prev) => (prev === bestIndex ? prev : bestIndex));
     };
 
@@ -98,6 +92,27 @@ function FeaturedProjectList({ blocks }) {
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [items.length]);
+
+  useLayoutEffect(() => {
+    const alignMedia = () => {
+      const stage = stageRef.current;
+      const rail = railRef.current;
+      const frame = frameRef.current;
+      const item = itemRefs.current[activeIndex];
+      if (!stage || !rail || !frame || !item) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      const itemRect = item.getBoundingClientRect();
+      const frameHeight = frame.offsetHeight;
+      const rawY = (itemRect.top + itemRect.height / 2) - stageRect.top - frameHeight / 2;
+      const clampedY = Math.max(0, Math.min(Math.max(0, stageRect.height - frameHeight), rawY));
+      rail.style.setProperty("--media-y", `${clampedY.toFixed(1)}px`);
+    };
+
+    alignMedia();
+    window.addEventListener("resize", alignMedia, { passive: true });
+    return () => window.removeEventListener("resize", alignMedia);
+  }, [activeIndex, items.length]);
 
   const active = items[activeIndex] || items[0];
   if (!active) return null;
@@ -142,12 +157,14 @@ function FeaturedProjectList({ blocks }) {
       </ul>
 
       {active.media && (
-        <aside className="home-projects-stage__sticky" aria-live="polite">
-          <Link to={active.href} className="home-projects-stage__frame" tabIndex={-1}>
-            <div key={active.media.src} className="home-projects-stage__img-wrap">
-              <img src={active.media.src} alt={active.media.alt} decoding="async" />
-            </div>
-          </Link>
+        <aside ref={railRef} className="home-projects-stage__rail" aria-live="polite">
+          <div ref={frameRef} className="home-projects-stage__track">
+            <Link to={active.href} className="home-projects-stage__frame" tabIndex={-1}>
+              <div key={active.media.src} className="home-projects-stage__img-wrap">
+                <img src={active.media.src} alt={active.media.alt} decoding="async" />
+              </div>
+            </Link>
+          </div>
         </aside>
       )}
     </div>
