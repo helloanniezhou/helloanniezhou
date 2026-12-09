@@ -1,4 +1,4 @@
-import React, { useLayoutEffect } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Disclosure from "../components/ui/Disclosure";
 import RichText from "../components/content/RichText";
@@ -9,47 +9,134 @@ const PROJECT_MEDIA = {
   "/projects/project-genie": {
     src: "/project-images/project-genie/gallery.gif",
     alt: "Project Genie hero app gallery",
+    label: "Project Genie",
   },
   "/projects/fitness-for-fitbit": {
     src: "/project-images/ask-health/HealthCoach_Inline.width-2000.format-webp.webp",
     alt: "Google Health Coach personalized insights and Ask Coach",
+    label: "Google Health Coach",
   },
   "/projects/pixel-watch-3": {
     src: "/project-images/fitness-for-fitbit/readiness-watch-only.png",
     alt: "Pixel Watch 3 Daily Readiness and Cardio Load",
+    label: "Pixel Watch 3",
   },
   "/projects/airwallex": {
     src: "/project-images/airwallex/341bef17e0358057b64ee383adc7093d.png",
     alt: "Airwallex Payment Links experience",
+    label: "Airwallex Payment Links",
   },
   "/projects/google-go": {
     src: "/project-images/google-go/341bef17e035804cbbe2c884f9c11af7.jpg",
     alt: "Google Go lightweight search app",
+    label: "Google Go",
   },
 };
 
-function ProjectList({ blocks }) {
+function FeaturedProjectList({ blocks }) {
+  const firstHref = blocks.find((b) => PROJECT_MEDIA[b.richText?.[0]?.href])?.richText?.[0]?.href || null;
+  const [activeHref, setActiveHref] = useState(firstHref);
+  const itemRefs = useRef(new Map());
+
+  useEffect(() => {
+    const entries = [...itemRefs.current.entries()];
+    if (!entries.length) return;
+
+    let rafId = 0;
+    const updateActive = () => {
+      rafId = 0;
+      const focusY = window.innerHeight * 0.38;
+      let bestHref = firstHref;
+      let bestDist = Infinity;
+
+      for (const [href, el] of entries) {
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height * 0.4;
+        const dist = Math.abs(center - focusY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestHref = href;
+        }
+      }
+
+      if (bestHref) {
+        setActiveHref((prev) => (prev === bestHref ? prev : bestHref));
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [blocks, firstHref]);
+
+  const activeMedia = activeHref ? PROJECT_MEDIA[activeHref] : null;
+
   return (
-    <ul className="home-projects">
-      {blocks.map((block) => {
-        const href = block.richText?.[0]?.href;
-        const media = href ? PROJECT_MEDIA[href] : null;
-        return (
-          <li key={block.id} className={`home-project${media ? " home-project--with-media" : ""}`}>
-            <div className="home-project__copy">
+    <div className="home-projects-stage">
+      <ul className="home-projects">
+        {blocks.map((block) => {
+          const href = block.richText?.[0]?.href;
+          const media = href ? PROJECT_MEDIA[href] : null;
+          const isActive = href && href === activeHref;
+          return (
+            <li
+              key={block.id}
+              ref={(el) => {
+                if (href && media) {
+                  if (el) itemRefs.current.set(href, el);
+                  else itemRefs.current.delete(href);
+                }
+              }}
+              className={`home-project home-project--staged${isActive ? " home-project--active" : ""}`}
+              onMouseEnter={href && media ? () => setActiveHref(href) : undefined}
+              onFocus={href && media ? () => setActiveHref(href) : undefined}
+            >
               <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
               <p><RichText runs={block.richText.slice(1).map((run, index) => index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run)} /></p>
+              {media && (
+                <div className="home-project__inline-media">
+                  <Link to={href} className="home-project__media-link" tabIndex={-1} aria-hidden="true">
+                    <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+                  </Link>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      {activeMedia && (
+        <aside className="home-projects-stage__sticky" aria-live="polite">
+          <Link to={activeHref} className="home-projects-stage__frame" tabIndex={-1}>
+            <div key={activeMedia.src} className="home-projects-stage__img-wrap">
+              <img src={activeMedia.src} alt={activeMedia.alt} decoding="async" />
             </div>
-            {media && (
-              <div className="home-project__media">
-                <Link to={href} className="home-project__media-link" tabIndex={-1} aria-hidden="true">
-                  <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
-                </Link>
-              </div>
-            )}
-          </li>
-        );
-      })}
+          </Link>
+        </aside>
+      )}
+    </div>
+  );
+}
+
+function ArchiveProjectList({ blocks }) {
+  return (
+    <ul className="home-projects">
+      {blocks.map((block) => (
+        <li key={block.id} className="home-project">
+          <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
+          <p><RichText runs={block.richText.slice(1).map((run, index) => index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run)} /></p>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -101,12 +188,12 @@ function AboutPage() {
         <section key={section.id} id={section.id} className="about-projects-section" aria-labelledby={`${section.id}-heading`}>
           {section.id === "archive" ? (
             <Disclosure id="archive-heading" label="Older Projects" heading className="disclosure--trailing">
-              <ProjectList blocks={section.blocks} />
+              <ArchiveProjectList blocks={section.blocks} />
             </Disclosure>
           ) : (
             <>
               <h2 id={`${section.id}-heading`}>{section.title}</h2>
-              <ProjectList blocks={section.blocks} />
+              <FeaturedProjectList blocks={section.blocks} />
             </>
           )}
         </section>
