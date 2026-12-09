@@ -195,10 +195,10 @@ function AboutPage() {
         <strong>I shape product direction through design.</strong>
       </p>
       <p className="intro-text intro-text--body">
-        I&apos;m a product and design leader with 10+ years across AI and consumer products. I connect emerging technology, user needs, and business opportunity to help teams decide what to build and why. I partner with PMs to shape direction and use prototypes to make possibilities tangible.
+        I&apos;m a product and design leader with 10+ years building AI and consumer products—from Google Assistant and emerging-market apps to wearables like Pixel Watch. I connect emerging technology, user needs, and business opportunity to help teams decide what to build and why, using prototypes to turn early possibilities into clear product direction.
       </p>
       <p className="intro-text intro-text--body" style={{ marginTop: "1rem" }}>
-        I currently lead design for Project Genie at Google Labs, drawing on a background in human-centered design and a Harvard MBA.
+        Today, I lead design for Project Genie at Google Labs, bringing together a background in human-centered design and a Harvard MBA.
       </p>
       <p className="intro-text intro-text--body" style={{ marginTop: "1rem" }}>
         Feel free to reach out at{" "}
