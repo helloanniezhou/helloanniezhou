@@ -324,13 +324,13 @@
           "id": "creators-left",
           "type": "column",
           "children": [
-            { "id": "creators-label", "type": "label", "richText": [{ "text": "05 · Co-Creating with External Filmmakers" }] },
-            { "id": "creators-heading", "type": "heading_3", "richText": [{ "text": "Shaping Genie 4 alongside real storytellers", "bold": true }] },
+            { "id": "creators-label", "type": "label", "richText": [{ "text": "05 · Co-Creating with Users" }] },
+            { "id": "creators-heading", "type": "heading_3", "richText": [{ "text": "Shaping Genie 4 alongside early users", "bold": true }] },
             {
               "id": "creators-intro",
               "type": "paragraph",
               "richText": [
-                { "text": "To make Project Genie genuinely useful for storytellers, we partnered with filmmakers and artists—including Anand Gandhi and Will (BLVCKL!GHT)—in hands-on co-creation workshops, turning rough concepts into live, explorable worlds in real time." }
+                { "text": "To make Project Genie genuinely useful in practice, we co-created directly with our Trusted Tester group—partnering with early users, filmmakers, and artists including Anand Gandhi and Will (BLVCKL!GHT) in hands-on workshops to turn rough concepts into live, explorable worlds and feed their feedback back into the product." }
               ]
             }
           ]
@@ -371,12 +371,12 @@
           "type": "column",
           "children": [
             { "id": "agent-label", "type": "label", "richText": [{ "text": "06 · Designing the Creation Agent" }] },
-            { "id": "agent-heading", "type": "heading_3", "richText": [{ "text": "Putting design taste into the coding agent", "bold": true }] },
+            { "id": "agent-heading", "type": "heading_3", "richText": [{ "text": "Putting design taste into the Creation agent", "bold": true }] },
             {
               "id": "agent-intro",
               "type": "paragraph",
               "richText": [
-                { "text": "Early agent-generated apps often suffered from generic “AI slop.” Rather than polishing outputs by hand, we brought design direction directly into the generation loop—balancing creative freedom with consistent visual quality." }
+                { "text": "You can’t hand-polish every app an agent generates. To push past generic “AI slop,” I brought design directly into the Creation agent’s loop—shipping a reference app, authoring machine-readable design guidelines, and tuning outputs through evals." }
               ]
             }
           ]
@@ -394,24 +394,24 @@
                   "id": "agent-step-1",
                   "type": "column",
                   "children": [
-                    { "id": "agent-s1-title", "type": "paragraph", "richText": [{ "text": "Reference app with engineering", "bold": true }] },
-                    { "id": "agent-s1-body", "type": "paragraph", "richText": [{ "text": "Built a baseline app alongside engineering to establish clean layout, controls, and interaction patterns." }] }
+                    { "id": "agent-s1-title", "type": "paragraph", "richText": [{ "text": "Designed the baseline in code", "bold": true }] },
+                    { "id": "agent-s1-body", "type": "paragraph", "richText": [{ "text": "I partnered with engineering on a clean starter app, giving the agent a concrete reference for layout, controls, and interaction patterns—and significantly cutting down latency on a user’s first creation." }] }
                   ]
                 },
                 {
                   "id": "agent-step-2",
                   "type": "column",
                   "children": [
-                    { "id": "agent-s2-title", "type": "paragraph", "richText": [{ "text": "Design guidelines .md", "bold": true }] },
-                    { "id": "agent-s2-body", "type": "paragraph", "richText": [{ "text": "Authored a markdown design-guidelines file the coding agent reads while generating every new world app." }] }
+                    { "id": "agent-s2-title", "type": "paragraph", "richText": [{ "text": "Encoded taste in markdown", "bold": true }] },
+                    { "id": "agent-s2-body", "type": "paragraph", "richText": [{ "text": "I wrote a design-guidelines .md file that the Creation agent reads on every build—translating visual judgment into instructions the model can actually follow." }] }
                   ]
                 },
                 {
                   "id": "agent-step-3",
                   "type": "column",
                   "children": [
-                    { "id": "agent-s3-title", "type": "paragraph", "richText": [{ "text": "Side-by-side comparisons", "bold": true }] },
-                    { "id": "agent-s3-body", "type": "paragraph", "richText": [{ "text": "Ran multiple eval rounds to compare outputs and tune the balance between expressive creativity and design quality." }] }
+                    { "id": "agent-s3-title", "type": "paragraph", "richText": [{ "text": "Calibrated with side-by-side evals", "bold": true }] },
+                    { "id": "agent-s3-body", "type": "paragraph", "richText": [{ "text": "I ran eval rounds comparing generated apps side by side, refining the guidelines to raise design quality without flattening creativity." }] }
                   ]
                 }
               ]
@@ -527,12 +527,12 @@
     },
     {
       "label": "Creation Agent",
-      "title": "Encoding design taste into the coding agent",
-      "body": "Generated apps often looked rough. I partnered with engineering on a baseline app, authored a design-guidelines markdown skill file for the coding agent, and ran evals to balance creativity with design quality.",
+      "title": "Encoding design taste into the Creation agent",
+      "body": "Generated apps often looked rough. I partnered with engineering on a baseline app, authored a design-guidelines markdown skill file for the Creation agent, and ran evals to balance creativity with design quality.",
       "choices": [
         {
           "title": "Baseline + guidelines.md",
-          "body": "Give the coding agent concrete visual and interaction standards."
+          "body": "Give the Creation agent concrete visual and interaction standards."
         },
         {
           "title": "Iterative evals",
@@ -544,7 +544,7 @@
     {
       "label": "Launch & Impact",
       "title": "Project Genie launched with Genie 4 in October 2026",
-      "body": "After Trusted Tester feedback, Project Genie rolled out to eligible Google AI Ultra subscribers (18+) with a Pro waitlist—turning a raw world model into an approachable creation platform with curated hero apps and a design-guided coding agent.",
+      "body": "After Trusted Tester feedback, Project Genie rolled out to eligible Google AI Ultra subscribers (18+) with a Pro waitlist—turning a raw world model into an approachable creation platform with curated hero apps and a design-guided Creation agent.",
       "choices": [
         {
           "title": "Approachable UX",
