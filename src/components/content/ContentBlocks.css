@@ -359,6 +359,7 @@
 .md .content-column-list--cards .content-label {
   margin: 0 0 0.15rem;
   font-size: 0.7rem;
+  color: var(--tc-grey);
 }
 
 .md .content-column-list--cards .content-p {
@@ -469,7 +470,11 @@ article.project-doc .md blockquote.content-quote--featured,
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--tc-grey);
+}
+
+article.project-doc .md > .content-p {
+  max-width: 44rem;
 }
 
 article.project-doc .md blockquote.content-quote--featured p,
