@@ -73,12 +73,38 @@ function ContentBlock({ block }) {
     );
   }
 
+  if (t === "label") {
+    return (
+      <p className="content-block content-label">
+        <RichText runs={block.richText} />
+      </p>
+    );
+  }
+
+  if (t === "tags") {
+    if (!block.items?.length) return null;
+    return (
+      <div className="content-block content-tags">
+        {block.label ? <p className="content-tags__label">{block.label}</p> : null}
+        <ul className="content-tags__list">
+          {block.items.map((item, idx) => (
+            <li key={`${block.id}-${idx}`} className="content-tags__item">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   if (t === "quote") {
     return (
-      <blockquote className="content-block content-quote">
+      <blockquote className={`content-block content-quote${block.attribution || block.label ? " content-quote--featured" : ""}`}>
+        {block.label ? <span className="content-quote__label">{block.label}</span> : null}
         <p>
           <RichText runs={block.richText} />
         </p>
+        {block.attribution ? <footer className="content-quote__credit">{block.attribution}</footer> : null}
       </blockquote>
     );
   }
@@ -89,23 +115,21 @@ function ContentBlock({ block }) {
 
   if (t === "video") {
     if (!block.url) return null;
-    if (/\.(mp4|webm|ogg|mov)(?:[?#]|$)/i.test(block.url)) {
-      return (
-        <div className="content-block content-video">
-          <video
-            src={block.url}
-            autoPlay={block.autoPlay === true}
-            muted={block.muted === true}
-            loop={block.loop === true}
-            playsInline
-            controls
-            aria-label={block.title || "Project video"}
-          />
-        </div>
-      );
-    }
-    return (
-      <div className="content-block content-video">
+    const isFile = /\.(mp4|webm|ogg|mov)(?:[?#]|$)/i.test(block.url);
+    const media = isFile ? (
+      <div className="content-video">
+        <video
+          src={block.url}
+          autoPlay={block.autoPlay === true}
+          muted={block.muted === true}
+          loop={block.loop === true}
+          playsInline
+          controls
+          aria-label={block.title || "Project video"}
+        />
+      </div>
+    ) : (
+      <div className="content-video">
         <iframe
           src={block.url}
           title={block.title || "Project video"}
@@ -115,6 +139,17 @@ function ContentBlock({ block }) {
         />
       </div>
     );
+    if (block.caption?.length) {
+      return (
+        <figure className="content-block content-video-figure">
+          {media}
+          <figcaption>
+            <RichText runs={block.caption} />
+          </figcaption>
+        </figure>
+      );
+    }
+    return <div className="content-block content-video-wrap">{media}</div>;
   }
 
   if (t === "image") {
@@ -191,8 +226,24 @@ function ContentBlock({ block }) {
   }
 
   if (t === "column_list") {
+    const layoutClass =
+      block.layout === "outcomes"
+        ? " content-column-list--outcomes"
+        : block.layout === "gallery"
+          ? " content-column-list--gallery"
+          : block.layout === "fitness-gallery"
+            ? " content-column-list--gallery content-column-list--fitness"
+            : block.layout === "meta"
+              ? " content-column-list--meta"
+              : block.layout === "cards-2"
+                ? " content-column-list--cards content-column-list--cards-2"
+                : block.layout === "cards-3"
+                  ? " content-column-list--cards content-column-list--cards-3"
+                  : block.layout === "orbs"
+                    ? " content-column-list--orbs"
+                    : "";
     return (
-      <div className={`content-block content-column-list${block.layout === "outcomes" ? " content-column-list--outcomes" : block.layout === "gallery" || block.layout === "fitness-gallery" ? " content-column-list--gallery" : ""}${block.layout === "fitness-gallery" ? " content-column-list--fitness" : ""}`}>
+      <div className={`content-block content-column-list${layoutClass}`}>
         {block.children?.length ? <ContentBlocks blocks={block.children} /> : null}
       </div>
     );
