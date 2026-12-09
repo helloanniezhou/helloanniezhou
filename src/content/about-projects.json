@@ -10,11 +10,7 @@
           "href": "/projects/project-genie"
         },
         {
-          "text": " — Partnered with PMs to shape the direction for a platform of interactive experiences, assessing the technology’s capabilities and potential use cases to inform the product vision. "
-        },
-        {
-          "text": "Google Labs ↗",
-          "href": "https://labs.google/projectgenie"
+          "text": " — Led design to define use cases for Google DeepMind’s world model and ship Project Genie with Genie 4."
         }
       ]
     },
@@ -35,7 +31,7 @@
         },
         {
           "type": "text",
-          "text": " — Proposed, prototyped, and led design for an AI-powered personal health coach grounded in wearable biometrics. ",
+          "text": " — As Design Manager, initiated and led AI coaching grounded in wearable biometrics, scaling Ask Coach from prototype to launch across Fitbit.",
           "bold": false,
           "italic": false,
           "strikethrough": false,
@@ -43,17 +39,6 @@
           "code": false,
           "color": "default",
           "href": null
-        },
-        {
-          "type": "text",
-          "text": "Google Blog ↗",
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default",
-          "href": "https://blog.google/products-and-platforms/devices/fitbit/personal-health-coach-public-preview/"
         }
       ],
       "children": []
@@ -75,7 +60,7 @@
         },
         {
           "type": "text",
-          "text": " — Led the end-to-end fitness and recovery experience across watch and mobile, including Daily Readiness, Cardio Load, and Structured Workouts. ",
+          "text": " — Led fitness UX strategy to turn fragmented metrics into daily guidance, shipping Readiness, Cardio Load, and Structured Workouts.",
           "bold": false,
           "italic": false,
           "strikethrough": false,
@@ -83,17 +68,6 @@
           "code": false,
           "color": "default",
           "href": null
-        },
-        {
-          "type": "text",
-          "text": "Google Blog ↗",
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default",
-          "href": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-watch-3/"
         }
       ],
       "children": []
@@ -115,7 +89,7 @@
         },
         {
           "type": "text",
-          "text": " — Brought lightweight search to emerging markets with a fast, low-data Android app. ",
+          "text": " — Designed Search onboarding for first-time smartphone users, shipping a patented Karaoke mode and videos that lifted adoption.",
           "bold": false,
           "italic": false,
           "strikethrough": false,
@@ -123,17 +97,6 @@
           "code": false,
           "color": "default",
           "href": null
-        },
-        {
-          "type": "text",
-          "text": "TechCrunch ↗",
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default",
-          "href": "https://techcrunch.com/2019/08/20/googles-lightweight-search-app-google-go-launches-to-android-users-worldwide/"
         }
       ],
       "children": [],
@@ -156,7 +119,7 @@
         },
         {
           "type": "text",
-          "text": " — Launched Payment Links, enabling global, no-code payment acceptance.",
+          "text": " — As 0→1 PM, launched no-code cross-border payment links across AU, EU, and HK, reaching $160K volume in two weeks.",
           "bold": false,
           "italic": false,
           "strikethrough": false,
@@ -185,7 +148,7 @@
         },
         {
           "type": "text",
-          "text": " — Reimagine Google Pay into an all-in-one payments and money management app. ",
+          "text": " — As Senior UX Designer, helped reimagine fragmented payments into the redesigned all-in-one Google Pay app.",
           "bold": false,
           "italic": false,
           "strikethrough": false,
@@ -193,17 +156,6 @@
           "code": false,
           "color": "default",
           "href": null
-        },
-        {
-          "type": "text",
-          "text": "Google Blog ↗",
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default",
-          "href": "https://blog.google/products-and-platforms/platforms/google-pay/reimagined-pay-save-manage-expenses-and-more/"
         }
       ],
       "children": [],
@@ -226,7 +178,7 @@
         },
         {
           "type": "text",
-          "text": " — Advanced voice and multimodal experiences across mobile and smart home devices. ",
+          "text": " — As UX Designer, shaped and shipped natural voice and multimodal interactions across phones and Google Home.",
           "bold": false,
           "italic": false,
           "strikethrough": false,
@@ -234,17 +186,6 @@
           "code": false,
           "color": "default",
           "href": null
-        },
-        {
-          "type": "text",
-          "text": "Google Blog ↗",
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default",
-          "href": "https://blog.google/products-and-platforms/products/assistant/your-assistant-getting-better-on-google-home-and-your-phone/"
         }
       ],
       "children": [],

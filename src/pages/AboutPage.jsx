@@ -17,8 +17,8 @@ const PROJECT_MEDIA = {
     label: "Google Health Coach",
   },
   "/projects/pixel-watch-3": {
-    src: "/project-images/fitness-for-fitbit/readiness-watch-only.png",
-    alt: "Pixel Watch 3 Daily Readiness and Cardio Load",
+    src: "/project-images/fitness-for-fitbit/pixel-watch-3-running-features.avif",
+    alt: "Pixel Watch 3 running and fitness features",
     label: "Pixel Watch 3",
   },
   "/projects/airwallex": {

@@ -375,8 +375,10 @@
   font-weight: 600;
 }
 
+.md .content-column-list--cards .content-p:first-child,
 .md .content-column-list--cards .content-label + .content-p {
   font-size: var(--tc-m);
+  line-height: 1.45;
 }
 
 /* 3-column orb / visual showcase */
@@ -617,6 +619,7 @@ article.project-doc .md blockquote.content-quote--featured p,
   font-weight: 600;
 }
 
+.md .content-column-list--stack .content-p:first-child,
 .md .content-column-list--stack .content-label + .content-p {
   font-size: var(--tc-m);
   line-height: 1.45;
@@ -625,6 +628,19 @@ article.project-doc .md blockquote.content-quote--featured p,
 .md .content-column-list--stack .content-figure,
 .md .content-column-list--stack .content-video-figure {
   margin-top: 0.85rem;
+}
+
+.md .content-column-list--stack ul.content-list--bullet {
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.md .content-column-list--stack ul.content-list > li.content-block.content-li.content-li--bullet {
+  margin: 0;
+  padding: 0.12rem 0;
+  font-size: calc(var(--type-base) * 0.9375);
+  color: var(--tc-grey);
+  line-height: 1.45;
 }
 
 @media (min-width: 901px) {

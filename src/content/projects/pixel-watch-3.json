@@ -89,7 +89,6 @@
                   "id": "pw3-readiness",
                   "type": "column",
                   "children": [
-                    { "id": "pw3-readiness-label", "type": "label", "richText": [{ "text": "Feature 01" }] },
                     { "id": "pw3-readiness-title", "type": "paragraph", "richText": [{ "text": "Updated Daily Readiness score", "bold": true }] },
                     { "id": "pw3-readiness-body", "type": "paragraph", "richText": [{ "text": "Helps people understand how their body is recovering using heart-rate variability, resting heart rate, and recent sleep—made accessible right on the wrist." }] },
                     {
@@ -106,7 +105,6 @@
                   "id": "pw3-cardio-load",
                   "type": "column",
                   "children": [
-                    { "id": "pw3-cardio-load-label", "type": "label", "richText": [{ "text": "Feature 02" }] },
                     { "id": "pw3-cardio-load-title", "type": "paragraph", "richText": [{ "text": "Cardio Load & Target Load", "bold": true }] },
                     { "id": "pw3-cardio-load-body", "type": "paragraph", "richText": [{ "text": "Pairs recovery readiness with daily target training load so runners and everyday athletes can decide how much activity to aim for each day." }] },
                     {
@@ -158,7 +156,6 @@
                   "id": "pw3-builder",
                   "type": "column",
                   "children": [
-                    { "id": "pw3-builder-label", "type": "label", "richText": [{ "text": "Step 01" }] },
                     { "id": "pw3-builder-title", "type": "paragraph", "richText": [{ "text": "Customizable workout builder", "bold": true }] },
                     { "id": "pw3-builder-body", "type": "paragraph", "richText": [{ "text": "Build custom runs with warmups, intervals, cooldowns, and heart-rate or pace targets across mobile and watch." }] },
                     {
@@ -175,7 +172,6 @@
                   "id": "pw3-guidance",
                   "type": "column",
                   "children": [
-                    { "id": "pw3-guidance-label", "type": "label", "richText": [{ "text": "Step 02" }] },
                     { "id": "pw3-guidance-title", "type": "paragraph", "richText": [{ "text": "Live audio & haptic guidance", "bold": true }] },
                     { "id": "pw3-guidance-body", "type": "paragraph", "richText": [{ "text": "Audio and haptic cues guide runners through each interval and pace target without needing to stare at their wrist." }] },
                     {
@@ -200,7 +196,6 @@
                   "id": "pw3-form",
                   "type": "column",
                   "children": [
-                    { "id": "pw3-form-label", "type": "label", "richText": [{ "text": "Step 03" }] },
                     { "id": "pw3-form-title", "type": "paragraph", "richText": [{ "text": "Post-run form analysis", "bold": true }] },
                     { "id": "pw3-form-body", "type": "paragraph", "richText": [{ "text": "Advanced running metrics compare step cadence and form against each runner’s personal range to help them reflect and improve afterward." }] },
                     {
@@ -252,7 +247,6 @@
                   "id": "pw3-prototyping",
                   "type": "column",
                   "children": [
-                    { "id": "pw3-prototyping-label", "type": "label", "richText": [{ "text": "Team Craft" }] },
                     { "id": "pw3-prototyping-title", "type": "paragraph", "richText": [{ "text": "On-device wearable testing", "bold": true }] },
                     { "id": "pw3-prototyping-body", "type": "paragraph", "richText": [{ "text": "Enabled designers to test haptics, legibility, and glanceability on real watches during movement—producing far more realistic feedback than desktop prototypes." }] },
                     {

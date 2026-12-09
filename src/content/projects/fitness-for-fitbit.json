@@ -32,14 +32,6 @@
             { "id": "health-meta-role-label", "type": "label", "richText": [{ "text": "Role" }] },
             { "id": "health-meta-role-val", "type": "paragraph", "richText": [{ "text": "Lead Designer · managing 3 UX designers" }] }
           ]
-        },
-        {
-          "id": "health-meta-scope",
-          "type": "column",
-          "children": [
-            { "id": "health-meta-scope-label", "type": "label", "richText": [{ "text": "Launch" }] },
-            { "id": "health-meta-scope-val", "type": "paragraph", "richText": [{ "text": "Public Preview · Oct 2025" }] }
-          ]
         }
       ]
     },
@@ -92,7 +84,6 @@
                   "id": "signal-watch",
                   "type": "column",
                   "children": [
-                    { "id": "signal-watch-label", "type": "label", "richText": [{ "text": "Signal 01" }] },
                     { "id": "signal-watch-title", "type": "paragraph", "richText": [{ "text": "What the watch knows", "bold": true }] },
                     { "id": "signal-watch-body", "type": "paragraph", "richText": [{ "text": "Continuous biometrics: heart-rate variability, resting heart rate, sleep stages, and cardio activity load." }] }
                   ]
@@ -101,7 +92,6 @@
                   "id": "signal-person",
                   "type": "column",
                   "children": [
-                    { "id": "signal-person-label", "type": "label", "richText": [{ "text": "Signal 02" }] },
                     { "id": "signal-person-title", "type": "paragraph", "richText": [{ "text": "What the person knows", "bold": true }] },
                     { "id": "signal-person-body", "type": "paragraph", "richText": [{ "text": "Real-life context: personal goals, travel, available gym equipment, energy, and how much time they have today." }] }
                   ]
@@ -110,7 +100,6 @@
                   "id": "signal-gap",
                   "type": "column",
                   "children": [
-                    { "id": "signal-gap-label", "type": "label", "richText": [{ "text": "The Opportunity" }] },
                     { "id": "signal-gap-title", "type": "paragraph", "richText": [{ "text": "Turn charts into everyday decisions", "bold": true }] },
                     { "id": "signal-gap-body", "type": "paragraph", "richText": [{ "text": "Move beyond individual metrics toward personalized coaching that helps people decide how to train or recover right now." }] }
                   ]
@@ -154,7 +143,6 @@
                   "id": "pivot-step-1",
                   "type": "column",
                   "children": [
-                    { "id": "pivot-s1-label", "type": "label", "richText": [{ "text": "Step 01" }] },
                     { "id": "pivot-s1-title", "type": "paragraph", "richText": [{ "text": "Early AI fitness experiments", "bold": true }] },
                     { "id": "pivot-s1-body", "type": "paragraph", "richText": [{ "text": "Partnered with research engineers to prototype personalized AI fitness plans grounded in real wearable data, laying the groundwork for a conversational coach." }] }
                   ]
@@ -163,7 +151,6 @@
                   "id": "pivot-step-2",
                   "type": "column",
                   "children": [
-                    { "id": "pivot-s2-label", "type": "label", "richText": [{ "text": "Step 02" }] },
                     { "id": "pivot-s2-title", "type": "paragraph", "richText": [{ "text": "Leading the Health Coach pivot", "bold": true }] },
                     { "id": "pivot-s2-body", "type": "paragraph", "richText": [{ "text": "Very quickly, the entire product pivoted to focus on AI and creating Google Health Coach. I stepped in to lead Health Coach design and manage 3 UX designers." }] }
                   ]
@@ -228,12 +215,12 @@
           "type": "column",
           "children": [
             { "id": "health-coach-label", "type": "label", "richText": [{ "text": "03 · Designing the Health Coach" }] },
-            { "id": "health-coach-heading", "type": "heading_3", "richText": [{ "text": "Onboarding, response quality, and AI-native prototyping", "bold": true }] },
+            { "id": "health-coach-heading", "type": "heading_3", "richText": [{ "text": "Onboarding and testable coaching quality", "bold": true }] },
             {
               "id": "health-coach-intro",
               "type": "paragraph",
               "richText": [
-                { "text": "Designing an AI coach meant treating the advice itself as the product. We focused on capturing attention with biometric summaries, making coaching quality testable, and equipping designers to prototype directly with live models." }
+                { "text": "Designing an AI coach meant treating the advice itself as the product. We focused on capturing attention with biometric summaries upfront and making coaching quality systematically testable." }
               ]
             }
           ]
@@ -251,7 +238,6 @@
                   "id": "coach-onboarding",
                   "type": "column",
                   "children": [
-                    { "id": "coach-onboarding-label", "type": "label", "richText": [{ "text": "01 · Onboarding" }] },
                     { "id": "coach-onboarding-title", "type": "paragraph", "richText": [{ "text": "Capturing attention with biometric data", "bold": true }] },
                     { "id": "coach-onboarding-body", "type": "paragraph", "richText": [{ "text": "Summarized personal wearable data upfront to prove immediate value—experimenting with summary length and testing a fixed number of questions versus completely natural conversation." }] }
                   ]
@@ -260,18 +246,8 @@
                   "id": "coach-evals",
                   "type": "column",
                   "children": [
-                    { "id": "coach-evals-label", "type": "label", "richText": [{ "text": "02 · Core Chat & Evals" }] },
                     { "id": "coach-evals-title", "type": "paragraph", "richText": [{ "text": "Making coaching quality testable", "bold": true }] },
                     { "id": "coach-evals-body", "type": "paragraph", "richText": [{ "text": "Partnered with UX writers and research scientists on evaluation rubrics for relevance, biometric grounding, and coaching tone—paired with conversation starters to make starting a chat effortless." }] }
-                  ]
-                },
-                {
-                  "id": "coach-education",
-                  "type": "column",
-                  "children": [
-                    { "id": "coach-education-label", "type": "label", "richText": [{ "text": "03 · Prototyping Education" }] },
-                    { "id": "coach-education-title", "type": "paragraph", "richText": [{ "text": "AI-powered prototyping & output evals", "bold": true }] },
-                    { "id": "coach-education-body", "type": "paragraph", "richText": [{ "text": "Led AI education for designers—building Live mode prototypes with the Gemini Live API and training the team to systematically evaluate realistic AI outputs." }] }
                   ]
                 }
               ]
@@ -325,22 +301,13 @@
           "type": "column",
           "children": [
             { "id": "health-impact-label", "type": "label", "richText": [{ "text": "04 · Launch & Impact" }] },
-            { "id": "health-impact-heading", "type": "heading_3", "richText": [{ "text": "500,000+ users shaped the Health Coach preview", "bold": true }] },
+            { "id": "health-impact-heading", "type": "heading_3", "richText": [{ "text": "From initial preview to a growing Fitbit ecosystem", "bold": true }] },
             {
               "id": "health-impact-intro",
               "type": "paragraph",
               "richText": [
-                { "text": "The Personal Health Coach preview launched to eligible US Android Fitbit Premium users in October 2025. By May 2026, Google reported feedback from more than half a million users." }
+                { "text": "What began as an initial public preview has grown into a core part of Google Health’s AI coaching experience—expanding across more Fitbit devices like Fitbit Air and reaching a wider audience with Ask Coach." }
               ]
-            },
-            {
-              "id": "health-press-quote",
-              "type": "quote",
-              "label": "Hands-On Reaction",
-              "richText": [
-                { "text": "“I don’t need constant reminders to turn off my phone at night or take it easy on busy days.”" }
-              ],
-              "attribution": "Rita El Khoury, Android Authority · Hands-on review"
             }
           ]
         },
@@ -357,27 +324,26 @@
                   "id": "health-outcome-1",
                   "type": "column",
                   "children": [
-                    { "id": "health-o1-label", "type": "label", "richText": [{ "text": "Outcome 01" }] },
-                    { "id": "health-o1-title", "type": "paragraph", "richText": [{ "text": "Real-world coaching feedback at scale", "bold": true }] },
-                    { "id": "health-o1-body", "type": "paragraph", "richText": [{ "text": "Half a million preview users surfaced clear product priorities—more flexible plans, calmer coaching tone, and guided help performing workouts." }] }
+                    { "id": "health-o1-title", "type": "paragraph", "richText": [{ "text": "From early experiment to flagship AI coaching at scale", "bold": true }] },
+                    { "id": "health-o1-body", "type": "paragraph", "richText": [{ "text": "Took Ask Coach from an early research-engineering prototype to Google Health’s flagship AI coaching experience—expanding beyond the initial preview across more Fitbit devices, including Fitbit Air, to bring personalized biometric coaching to a rapidly growing community." }] },
+                    {
+                      "id": "health-ta-techtips-img",
+                      "type": "image",
+                      "url": "/project-images/ask-health/ta-tech-tips-ask-coach.png",
+                      "alt": "TA Tech Tips testing Fitbit Ask Coach on a smartphone to build a soccer training program",
+                      "maxWidth": 320,
+                      "caption": [
+                        { "text": "Watch TA Tech Tips’ hands-on review of Fitbit Air & Ask Coach ↗", "href": "https://www.instagram.com/reels/DZsQpkCg9gI/" }
+                      ]
+                    }
                   ]
                 },
                 {
                   "id": "health-outcome-2",
                   "type": "column",
                   "children": [
-                    { "id": "health-o2-label", "type": "label", "richText": [{ "text": "Outcome 02" }] },
-                    { "id": "health-o2-title", "type": "paragraph", "richText": [{ "text": "Durable AI design craft", "bold": true }] },
-                    { "id": "health-o2-body", "type": "paragraph", "richText": [{ "text": "Gemini Live prototyping and cross-functional AI response rubrics elevated coaching quality and became lasting practices across the design team." }] }
-                  ]
-                },
-                {
-                  "id": "health-outcome-3",
-                  "type": "column",
-                  "children": [
-                    { "id": "health-o3-label", "type": "label", "richText": [{ "text": "Outcome 03" }] },
-                    { "id": "health-o3-title", "type": "paragraph", "richText": [{ "text": "From experiment to public preview", "bold": true }] },
-                    { "id": "health-o3-body", "type": "paragraph", "richText": [{ "text": "Turned an early research-engineering prototype into Google Health’s flagship AI coaching preview across Fitbit." }] }
+                    { "id": "health-o2-title", "type": "paragraph", "richText": [{ "text": "AI-powered prototyping & output evals", "bold": true }] },
+                    { "id": "health-o2-body", "type": "paragraph", "richText": [{ "text": "Adopted AI tools firsthand—building Live mode prototypes with the Gemini Live API—and helped the design team adopt AI prototyping workflows and systematic output-evaluation methodologies." }] }
                   ]
                 }
               ]
@@ -443,18 +409,16 @@
     },
     {
       "label": "Impact",
-      "title": "500,000+ people gave preview feedback",
-      "body": "The preview began with eligible US Android Fitbit Premium users in October 2025. By May 2026, Google reported feedback from more than half a million users. People asked for more flexible plans and help performing workouts.",
-      "quote": "“I don’t need constant reminders to turn off my phone at night or take it easy on busy days.”",
-      "credit": "Rita El Khoury, Android Authority · hands-on review",
+      "title": "From initial preview to a growing Fitbit ecosystem",
+      "body": "Starting from an initial US public preview, Ask Coach expanded across newer Fitbit devices—including Fitbit Air—turning an early AI prototype into a core coaching experience while establishing AI prototyping and evaluation workflows across the design team.",
       "links": [
+        {
+          "url": "https://www.instagram.com/reels/DZsQpkCg9gI/",
+          "label": "Hands-on review: Fitbit Air & Ask Coach ↗"
+        },
         {
           "url": "https://support.google.com/googlehealth/thread/434012473/we-listened-to-your-feedback?hl=en",
           "label": "Preview feedback ↗"
-        },
-        {
-          "url": "https://www.androidauthority.com/fitbit-new-health-coach-worse-than-my-mom-3668153/",
-          "label": "Read the review ↗"
         }
       ],
       "id": "fitness-for-fitbit-5"
