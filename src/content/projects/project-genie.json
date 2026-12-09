@@ -131,13 +131,13 @@
           "id": "strategy-left",
           "type": "column",
           "children": [
-            { "id": "strategy-label", "type": "label", "richText": [{ "text": "02 · Strategize Through Prototyping" }] },
-            { "id": "strategy-heading", "type": "heading_3", "richText": [{ "text": "From open brainstorming to a creator platform", "bold": true }] },
+            { "id": "strategy-label", "type": "label", "richText": [{ "text": "02 · Product Strategy" }] },
+            { "id": "strategy-heading", "type": "heading_3", "richText": [{ "text": "Shaping product strategy through prototyping", "bold": true }] },
             {
               "id": "strategy-intro",
               "type": "paragraph",
               "richText": [
-                { "text": "Rather than betting the entire product on one unvalidated vertical, we prototyped early and chose a platform anchored around people already creating with AI." }
+                { "text": "Rather than betting on a single unvalidated vertical, I led the team through hands-on prototyping with the model to uncover our strongest product direction." }
               ]
             }
           ]
