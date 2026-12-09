@@ -144,21 +144,20 @@
 
 .home-projects-stage__sticky {
   position: sticky;
-  top: 0;
-  height: 100dvh;
+  top: max(2rem, calc(50dvh - 12rem));
+  align-self: start;
   width: 100%;
 }
 
 .home-projects-stage__frame {
   display: block;
   width: 100%;
-  height: 100%;
   text-decoration: none;
 }
 
 .home-projects-stage__img-wrap {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 10;
   border-radius: 0;
   overflow: hidden;
   animation: stage-image-swap 260ms ease-out both;
