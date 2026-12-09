@@ -131,7 +131,7 @@
           "id": "strategy-left",
           "type": "column",
           "children": [
-            { "id": "strategy-label", "type": "label", "richText": [{ "text": "02 · Early Direction Through Prototyping" }] },
+            { "id": "strategy-label", "type": "label", "richText": [{ "text": "02 · Strategize Through Prototyping" }] },
             { "id": "strategy-heading", "type": "heading_3", "richText": [{ "text": "From open brainstorming to a creator platform", "bold": true }] },
             {
               "id": "strategy-intro",
