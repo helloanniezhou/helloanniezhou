@@ -525,7 +525,7 @@
             {
               "id": "project-genie-demo",
               "type": "video",
-              "url": "/project-images/project-genie/projectGenie.mp4",
+              "url": "/project-images/project-genie/genie4demo.webm",
               "autoPlay": true,
               "muted": true,
               "loop": true,
@@ -545,7 +545,7 @@
       "title": "Project Genie",
       "body": "Shaping a creation platform around Google DeepMind’s emerging world model.",
       "role": "Lead designer, coordinating 4 designers · Jun – Nov 2026",
-      "video": "/project-images/project-genie/projectGenie.mp4",
+      "video": "/project-images/project-genie/genie4demo.webm",
       "poster": "/project-images/project-genie/clayplace.webp",
       "links": [
         {
