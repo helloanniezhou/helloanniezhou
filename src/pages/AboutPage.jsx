@@ -131,7 +131,7 @@ function AboutPage() {
   const projectBlocks = (aboutProjectsDoc?.blocks || []).filter((block) => block.type === "bulleted_list_item");
   const sections = [
     { id: "projects", title: "Projects", blocks: projectBlocks.filter((block) => !block.archived) },
-    { id: "archive", title: "Archive", blocks: projectBlocks.filter((block) => block.archived) },
+    { id: "archive", title: "Older Projects", blocks: projectBlocks.filter((block) => block.archived) },
   ];
 
   useLayoutEffect(() => {
@@ -184,7 +184,7 @@ function AboutPage() {
       {sections.filter((section) => section.blocks.length).map((section) => (
         <section key={section.id} id={section.id} className="about-projects-section" aria-labelledby={`${section.id}-heading`}>
           {section.id === "archive" ? (
-            <Disclosure id="archive-heading" label="Archive" heading className="disclosure--trailing">
+            <Disclosure id="archive-heading" label="Older Projects" heading className="disclosure--trailing">
               <ProjectList
                 blocks={section.blocks}
                 onPreviewStart={handlePreviewStart}
