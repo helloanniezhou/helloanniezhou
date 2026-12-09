@@ -101,7 +101,7 @@
 
   .home-projects-runway {
     position: relative;
-    height: calc(var(--project-count, 4) * 44vh);
+    height: calc(var(--project-count, 4) * 100vh);
   }
 
   .home-projects-stage {
