@@ -33,7 +33,7 @@ const PROJECT_MEDIA = {
   },
 };
 
-function FeaturedProjectList({ blocks }) {
+function FeaturedProjectList({ blocks, headingId, title }) {
   const items = blocks.map((block) => {
     const href = block.richText?.[0]?.href || null;
     const media = href ? PROJECT_MEDIA[href] : null;
@@ -50,7 +50,6 @@ function FeaturedProjectList({ blocks }) {
     const stage = stageRef.current;
     if (!runway || !stage || !items.length) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let rafId = 0;
 
     const update = () => {
@@ -59,12 +58,6 @@ function FeaturedProjectList({ blocks }) {
       const scrollable = Math.max(1, rect.height - window.innerHeight);
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
       const nextIndex = Math.min(items.length - 1, Math.floor(raw * items.length));
-
-      if (!reducedMotion) {
-        stage.style.setProperty("--stage-progress", raw.toFixed(3));
-      } else {
-        stage.style.setProperty("--stage-progress", "0.5");
-      }
 
       setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
     };
@@ -94,43 +87,46 @@ function FeaturedProjectList({ blocks }) {
       style={{ "--project-count": items.length }}
     >
       <div ref={stageRef} className="home-projects-stage">
-        <ul
-          className="home-projects home-projects--compact"
-          onMouseLeave={() => setHoverIndex(null)}
-        >
-          {items.map(({ block, href, media }, idx) => {
-            const isActive = idx === currentIndex;
-            return (
-              <li
-                key={block.id}
-                className={`home-project home-project--staged${href ? " home-project--linkable" : ""}${isActive ? " home-project--active" : ""}`}
-                onMouseEnter={() => setHoverIndex(idx)}
-                onFocus={() => setHoverIndex(idx)}
-                onBlur={() => setHoverIndex(null)}
-              >
-                <div className="home-project__inner">
-                  <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
-                  <p>
-                    <RichText
-                      runs={block.richText
-                        .slice(1)
-                        .map((run, index) =>
-                          index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run
-                        )}
-                    />
-                  </p>
-                </div>
-                {media && (
-                  <div className="home-project__inline-media">
-                    <Link to={href} className="home-project__media-link" tabIndex={-1} aria-hidden="true">
-                      <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
-                    </Link>
+        <div className="home-projects-stage__list-col">
+          {title && <h2 id={headingId}>{title}</h2>}
+          <ul
+            className="home-projects home-projects--compact"
+            onMouseLeave={() => setHoverIndex(null)}
+          >
+            {items.map(({ block, href, media }, idx) => {
+              const isActive = idx === currentIndex;
+              return (
+                <li
+                  key={block.id}
+                  className={`home-project home-project--staged${href ? " home-project--linkable" : ""}${isActive ? " home-project--active" : ""}`}
+                  onMouseEnter={() => setHoverIndex(idx)}
+                  onFocus={() => setHoverIndex(idx)}
+                  onBlur={() => setHoverIndex(null)}
+                >
+                  <div className="home-project__inner">
+                    <h3><RichText runs={block.richText.slice(0, 1)} /></h3>
+                    <p>
+                      <RichText
+                        runs={block.richText
+                          .slice(1)
+                          .map((run, index) =>
+                            index === 0 ? { ...run, text: run.text.replace(/^\s*—\s*/, "") } : run
+                          )}
+                      />
+                    </p>
                   </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+                  {media && (
+                    <div className="home-project__inline-media">
+                      <Link to={href} className="home-project__media-link" tabIndex={-1} aria-hidden="true">
+                        <img src={media.src} alt={media.alt} loading="lazy" decoding="async" />
+                      </Link>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
 
         {active.media && (
           <aside className="home-projects-stage__sticky" aria-live="polite">
@@ -212,10 +208,11 @@ function AboutPage() {
               <ArchiveProjectList blocks={section.blocks} />
             </Disclosure>
           ) : (
-            <>
-              <h2 id={`${section.id}-heading`}>{section.title}</h2>
-              <FeaturedProjectList blocks={section.blocks} />
-            </>
+            <FeaturedProjectList
+              blocks={section.blocks}
+              headingId={`${section.id}-heading`}
+              title={section.title}
+            />
           )}
         </section>
       ))}

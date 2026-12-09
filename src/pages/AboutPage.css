@@ -107,8 +107,16 @@
   color: var(--accent);
 }
 
+.home-projects-stage__list-col #projects-heading {
+  margin: 0 0 0.75rem;
+}
+
 .home-project--staged {
   padding: 1.15rem 0;
+}
+
+.home-project--staged:first-child {
+  padding-top: 0;
 }
 
 .home-project:last-child {
