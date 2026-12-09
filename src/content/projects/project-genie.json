@@ -2,81 +2,61 @@
   "title": "Project Genie",
   "blocks": [
     {
-      "id": "spread-overview",
+      "id": "genie4-launch-video",
+      "type": "video",
+      "url": "https://www.youtube-nocookie.com/embed/EDp4IoAUsXY",
+      "title": "Introducing the new Project Genie, powered by Genie 4",
+      "caption": [
+        { "text": "Introducing the new Project Genie, powered by Genie 4 — launched October 2026 with real-time natural-language steering, native audio, and interactive dialogue." }
+      ]
+    },
+    {
+      "id": "meta-strip",
       "type": "column_list",
-      "layout": "spread",
+      "layout": "meta",
       "children": [
         {
-          "id": "overview-left",
+          "id": "meta-timeline",
           "type": "column",
           "children": [
-            { "id": "overview-label", "type": "label", "richText": [{ "text": "Overview" }] },
-            {
-              "id": "overview",
-              "type": "paragraph",
-              "richText": [
-                { "text": "I lead design for Project Genie, turning Google DeepMind’s emerging world model into an interactive creation platform. Working across product, research, and engineering, I helped define our first audience, shape the platform architecture, and guide the product through the October 2026 Genie 4 launch." }
-              ]
-            },
-            {
-              "id": "meta-strip",
-              "type": "column_list",
-              "layout": "meta",
-              "children": [
-                {
-                  "id": "meta-timeline",
-                  "type": "column",
-                  "children": [
-                    { "id": "meta-timeline-label", "type": "label", "richText": [{ "text": "Timeline" }] },
-                    { "id": "meta-timeline-val", "type": "paragraph", "richText": [{ "text": "Jun – Nov 2026 · 5 months" }] }
-                  ]
-                },
-                {
-                  "id": "meta-role",
-                  "type": "column",
-                  "children": [
-                    { "id": "meta-role-label", "type": "label", "richText": [{ "text": "Role" }] },
-                    { "id": "meta-role-val", "type": "paragraph", "richText": [{ "text": "Lead Designer · coordinating 4 designers" }] }
-                  ]
-                },
-                {
-                  "id": "meta-launch",
-                  "type": "column",
-                  "children": [
-                    { "id": "meta-launch-label", "type": "label", "richText": [{ "text": "Launch" }] },
-                    { "id": "meta-launch-val", "type": "paragraph", "richText": [{ "text": "Genie 4 · Google DeepMind & Labs" }] }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "launch-links",
-              "type": "paragraph",
-              "richText": [
-                { "text": "Try Project Genie ↗", "href": "https://labs.google/projectgenie" },
-                { "text": "   ·   " },
-                { "text": "Genie 4 blog ↗", "href": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" },
-                { "text": "   ·   " },
-                { "text": "Creator film ↗", "href": "https://www.youtube.com/watch?v=5lm5c4-alm4" }
-              ]
-            }
+            { "id": "meta-timeline-label", "type": "label", "richText": [{ "text": "Timeline" }] },
+            { "id": "meta-timeline-val", "type": "paragraph", "richText": [{ "text": "Jun – Nov 2026 · 5 months" }] }
           ]
         },
         {
-          "id": "overview-right",
+          "id": "meta-role",
           "type": "column",
           "children": [
-            {
-              "id": "genie4-launch-video",
-              "type": "video",
-              "url": "https://www.youtube-nocookie.com/embed/EDp4IoAUsXY",
-              "title": "Introducing the new Project Genie, powered by Genie 4",
-              "caption": [
-                { "text": "Introducing the new Project Genie, powered by Genie 4 — launched October 2026 with real-time natural-language steering, native audio, and interactive dialogue." }
-              ]
-            }
+            { "id": "meta-role-label", "type": "label", "richText": [{ "text": "Role" }] },
+            { "id": "meta-role-val", "type": "paragraph", "richText": [{ "text": "Lead Designer · coordinating 4 designers" }] }
+          ]
+        },
+        {
+          "id": "meta-launch",
+          "type": "column",
+          "children": [
+            { "id": "meta-launch-label", "type": "label", "richText": [{ "text": "Launch" }] },
+            { "id": "meta-launch-val", "type": "paragraph", "richText": [{ "text": "Genie 4 · Google DeepMind & Labs" }] }
           ]
         }
+      ]
+    },
+    {
+      "id": "overview",
+      "type": "paragraph",
+      "richText": [
+        { "text": "I lead design for Project Genie, turning Google DeepMind’s emerging world model into an interactive creation platform. Working across product, research, and engineering, I helped define our first audience, shape the platform architecture, and guide the product through the October 2026 Genie 4 launch." }
+      ]
+    },
+    {
+      "id": "launch-links",
+      "type": "paragraph",
+      "richText": [
+        { "text": "Try Project Genie ↗", "href": "https://labs.google/projectgenie" },
+        { "text": "   ·   " },
+        { "text": "Read the Genie 4 blog ↗", "href": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" },
+        { "text": "   ·   " },
+        { "text": "Watch creator behind-the-scenes ↗", "href": "https://www.youtube.com/watch?v=5lm5c4-alm4" }
       ]
     },
     {
