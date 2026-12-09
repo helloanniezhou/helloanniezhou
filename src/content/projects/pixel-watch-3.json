@@ -4,11 +4,11 @@
     {
       "id": "pw3-overview-hero",
       "type": "image",
-      "url": "/project-images/fitness-for-fitbit/readiness-watch-only.png",
-      "alt": "Daily Readiness and Cardio Load on Pixel Watch 3",
+      "url": "/project-images/fitness-for-fitbit/341bef17e035807d9f31f70bce361369.webp",
+      "alt": "Pixel Watch 3 lineup showcasing fitness and watch face experiences",
       "maxWidth": "100%",
       "caption": [
-        { "text": "Daily Readiness and Cardio Load on Pixel Watch 3." }
+        { "text": "Pixel Watch 3: end-to-end fitness, recovery, and training guidance across watch and mobile." }
       ]
     },
     {
@@ -91,7 +91,15 @@
                   "children": [
                     { "id": "pw3-readiness-label", "type": "label", "richText": [{ "text": "Feature 01" }] },
                     { "id": "pw3-readiness-title", "type": "paragraph", "richText": [{ "text": "Updated Daily Readiness score", "bold": true }] },
-                    { "id": "pw3-readiness-body", "type": "paragraph", "richText": [{ "text": "Helps people understand how their body is recovering using heart-rate variability, resting heart rate, and recent sleep—made accessible right on the wrist." }] }
+                    { "id": "pw3-readiness-body", "type": "paragraph", "richText": [{ "text": "Helps people understand how their body is recovering using heart-rate variability, resting heart rate, and recent sleep—made accessible right on the wrist." }] },
+                    {
+                      "id": "pw3-readiness-img",
+                      "type": "image",
+                      "url": "/project-images/fitness-for-fitbit/readiness-watch-only.png",
+                      "alt": "Daily Readiness and Cardio Load on Pixel Watch 3",
+                      "caption": [{ "text": "Daily Readiness and Cardio Load on your wrist." }],
+                      "maxWidth": "100%"
+                    }
                   ]
                 },
                 {
@@ -100,7 +108,15 @@
                   "children": [
                     { "id": "pw3-cardio-load-label", "type": "label", "richText": [{ "text": "Feature 02" }] },
                     { "id": "pw3-cardio-load-title", "type": "paragraph", "richText": [{ "text": "Cardio Load & Target Load", "bold": true }] },
-                    { "id": "pw3-cardio-load-body", "type": "paragraph", "richText": [{ "text": "Pairs recovery readiness with daily target training load so runners and everyday athletes can decide how much activity to aim for each day." }] }
+                    { "id": "pw3-cardio-load-body", "type": "paragraph", "richText": [{ "text": "Pairs recovery readiness with daily target training load so runners and everyday athletes can decide how much activity to aim for each day." }] },
+                    {
+                      "id": "pw3-cardio-load-img",
+                      "type": "image",
+                      "url": "/project-images/fitness-for-fitbit/340bef17e03580b49d55ed541d9d441e.webp",
+                      "alt": "Cardio Load and Daily Readiness across Pixel Watch 3 and the Fitbit mobile app",
+                      "caption": [{ "text": "Cardio Load and 7-day training trends across watch and mobile." }],
+                      "maxWidth": "100%"
+                    }
                   ]
                 }
               ]
@@ -162,6 +178,14 @@
                     { "id": "pw3-guidance-label", "type": "label", "richText": [{ "text": "Step 02" }] },
                     { "id": "pw3-guidance-title", "type": "paragraph", "richText": [{ "text": "Live audio & haptic guidance", "bold": true }] },
                     { "id": "pw3-guidance-body", "type": "paragraph", "richText": [{ "text": "Audio and haptic cues guide runners through each interval and pace target without needing to stare at their wrist." }] },
+                    {
+                      "id": "pw3-guidance-gif",
+                      "type": "image",
+                      "url": "/project-images/fitness-for-fitbit/341bef17e035804baed2f4d2e51a48d3.gif",
+                      "alt": "Animated Pixel Watch 3 live workout screen showing warmup timer, pace, and heart rate zone",
+                      "caption": [{ "text": "Real-time workout tracking on Pixel Watch 3." }],
+                      "maxWidth": "100%"
+                    },
                     {
                       "id": "pw3-guidance-img",
                       "type": "image",
@@ -230,7 +254,15 @@
                   "children": [
                     { "id": "pw3-prototyping-label", "type": "label", "richText": [{ "text": "Team Craft" }] },
                     { "id": "pw3-prototyping-title", "type": "paragraph", "richText": [{ "text": "On-device wearable testing", "bold": true }] },
-                    { "id": "pw3-prototyping-body", "type": "paragraph", "richText": [{ "text": "Enabled designers to test haptics, legibility, and glanceability on real watches during movement—producing far more realistic feedback than desktop prototypes." }] }
+                    { "id": "pw3-prototyping-body", "type": "paragraph", "richText": [{ "text": "Enabled designers to test haptics, legibility, and glanceability on real watches during movement—producing far more realistic feedback than desktop prototypes." }] },
+                    {
+                      "id": "pw3-runner-img",
+                      "type": "image",
+                      "url": "/project-images/fitness-for-fitbit/341bef17e035801d8ca6f66936b9a02a.webp",
+                      "alt": "Runner wearing Pixel Watch 3 in motion outdoors",
+                      "caption": [{ "text": "Designing for glanceability and haptics in real motion." }],
+                      "maxWidth": "100%"
+                    }
                   ]
                 }
               ]
@@ -246,8 +278,8 @@
       "title": "Pixel Watch 3",
       "body": "Connecting recovery insights with actionable training guidance across watch and mobile.",
       "role": "Lead designer · Fitness strategy & UX",
-      "image": "/project-images/fitness-for-fitbit/readiness-watch-only.png",
-      "alt": "Daily Readiness and Cardio Load on Pixel Watch 3",
+      "image": "/project-images/fitness-for-fitbit/341bef17e035807d9f31f70bce361369.webp",
+      "alt": "Pixel Watch 3 lineup",
       "links": [
         {
           "url": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-watch-3/",
@@ -260,16 +292,16 @@
       "label": "Recovery",
       "title": "Daily Readiness & Cardio Load",
       "body": "Helps people understand how their body is recovering using HRV, resting heart rate, and sleep—paired with Target Load to guide daily effort.",
-      "image": "/project-images/fitness-for-fitbit/readiness-watch-only.png",
-      "alt": "Daily Readiness on Pixel Watch 3",
+      "image": "/project-images/fitness-for-fitbit/340bef17e03580b49d55ed541d9d441e.webp",
+      "alt": "Cardio Load and Daily Readiness across Pixel Watch 3 and Fitbit mobile",
       "id": "pixel-watch-3-2"
     },
     {
       "label": "Training",
       "title": "Structured Workouts across watch & mobile",
       "body": "Build custom runs with warmups, intervals, cooldowns, and pace targets—guided by live audio and haptic cues on the wrist.",
-      "image": "/project-images/fitness-for-fitbit/340bef17e0358043a062ca8ec62b52d3.webp",
-      "alt": "Structured interval run builder on mobile and Pixel Watch",
+      "image": "/project-images/fitness-for-fitbit/341bef17e035804baed2f4d2e51a48d3.gif",
+      "alt": "Animated Pixel Watch 3 live workout tracking",
       "id": "pixel-watch-3-3"
     },
     {
