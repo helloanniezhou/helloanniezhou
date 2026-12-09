@@ -131,10 +131,8 @@
 
 .home-projects-stage__sticky {
   position: sticky;
-  top: 0;
-  height: 100dvh;
-  display: flex;
-  align-items: center;
+  top: max(2rem, calc(50dvh - 12rem));
+  align-self: start;
   width: 100%;
 }
 
