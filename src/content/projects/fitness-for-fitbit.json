@@ -2,464 +2,120 @@
   "title": "Google Health & Pixel Watch",
   "blocks": [
     {
-      "id": "health-project-summary",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "Turning wearable insights into everyday guidance—from fitness tracking to AI-powered coaching."
-        }
-      ]
-    },
-    {
-      "id": "health-overview-heading",
-      "type": "heading_3",
-      "richText": [
-        {
-          "type": "text",
-          "text": "Overview",
-          "bold": true
-        }
-      ]
-    },
-    {
       "id": "health-overview-hero",
       "type": "image",
       "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/HealthApp-2-Onboarding_Hero_1.width-1200.format-webp.webp",
       "alt": "Google Health Coach onboarding and personalized coaching screens",
       "maxWidth": "100%",
       "caption": [
-        {
-          "type": "text",
-          "text": "Google Health Coach: personalized guidance informed by your goals and health data. · "
-        },
-        {
-          "type": "text",
-          "text": "Source: Google",
-          "href": "https://blog.google/products-and-platforms/products/google-health/google-health-coach/"
-        }
+        { "text": "Google Health Coach: personalized guidance informed by your goals and biometric data. · " },
+        { "text": "Source: Google", "href": "https://blog.google/products-and-platforms/products/google-health/google-health-coach/" }
       ]
     },
     {
-      "id": "health-2",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "I led design across Google Health Coach and Pixel Watch 3 fitness",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": ", helping people turn wearable data into useful guidance.",
-          "bold": false
-        }
-      ]
-    },
-    {
-      "id": "health-3",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "I led Google Health Coach, managing 3 designers",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": " on an AI-powered coaching experience informed by biometric data from Pixel Watch and Fitbit wearables. My work included ",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "early AI fitness exploration",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": ", ",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "internal prototyping and evaluation of coaching responses",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": ", and ",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "AI education for designers",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": ".",
-          "bold": false
-        }
-      ]
-    },
-    {
-      "id": "health-4",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "I partnered with product managers to define fitness strategy for Pixel Watch 3 and led the end-to-end experience across watch and mobile through launch. My team ",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "defined the updated Daily Readiness score experience and the structured workout experience",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": ", connecting recovery insights with actionable training guidance.",
-          "bold": false
-        }
-      ]
-    },
-    {
-      "id": "health-7-divider",
-      "type": "divider"
-    },
-    {
-      "id": "health-7",
-      "type": "heading_3",
-      "richText": [
-        {
-          "type": "text",
-          "text": "The experiences we delivered",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "health-8",
-      "type": "heading_3",
-      "richText": [
-        {
-          "type": "text",
-          "text": "Google Health Coach: making wearable data actionable",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "health-9",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "I led design for Google Health Coach",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": ", helping people connect their biometric data with their goals and everyday questions.",
-          "bold": false
-        }
-      ]
-    },
-    {
-      "id": "health-10",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "The opportunity was to move beyond understanding individual metrics toward ",
-          "bold": false
-        },
-        {
-          "type": "text",
-          "text": "personalized guidance",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": ": helping people decide what to do next based on signals from their Pixel Watch and Fitbit wearables.",
-          "bold": false
-        }
-      ]
-    },
-    {
-      "id": "coach-public-preview",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "Explore Fitbit’s AI-powered personal health coach ↗",
-          "href": "https://blog.google/products-and-platforms/devices/fitbit/personal-health-coach-public-preview/"
-        }
-      ]
-    },
-    {
-      "id": "ask-health-gallery",
+      "id": "health-meta-strip",
       "type": "column_list",
-      "layout": "gallery",
+      "layout": "meta",
       "children": [
         {
-          "id": "ask-health-column-0",
+          "id": "health-meta-timeline",
           "type": "column",
           "children": [
-            {
-              "id": "health-11",
-              "type": "image",
-              "url": "/project-images/ask-health/HealthCoach_Inline.width-2000.format-webp.webp",
-              "alt": "Fitbit dashboard with personalized sleep insights and an Ask Coach entry point",
-              "caption": [
-                {
-                  "text": "Connecting sleep and recovery metrics with personalized coaching."
-                }
-              ],
-              "presentation": "phone-dashboard"
-            }
+            { "id": "health-meta-timeline-label", "type": "label", "richText": [{ "text": "Timeline" }] },
+            { "id": "health-meta-timeline-val", "type": "paragraph", "richText": [{ "text": "Jun 2024 – Sep 2025" }] }
           ]
         },
         {
-          "id": "ask-health-column-1",
+          "id": "health-meta-role",
           "type": "column",
           "children": [
-            {
-              "id": "health-29",
-              "type": "image",
-              "url": "/project-images/ask-health/Ask_Coach.width-1000.format-webp.webp",
-              "alt": "Ask Coach conversation starters for fitness plans, activity highlights, and sleep recovery",
-              "caption": [
-                {
-                  "text": "Ask Coach: a conversational entry point to explore data and update fitness plans."
-                }
-              ],
-              "presentation": "phone-chat"
-            }
+            { "id": "health-meta-role-label", "type": "label", "richText": [{ "text": "Role" }] },
+            { "id": "health-meta-role-val", "type": "paragraph", "richText": [{ "text": "Lead Designer · managing 3 UX designers" }] }
+          ]
+        },
+        {
+          "id": "health-meta-scope",
+          "type": "column",
+          "children": [
+            { "id": "health-meta-scope-label", "type": "label", "richText": [{ "text": "Scope" }] },
+            { "id": "health-meta-scope-val", "type": "paragraph", "richText": [{ "text": "Google Health Coach & Pixel Watch 3" }] }
           ]
         }
       ]
     },
     {
-      "id": "health-12",
-      "type": "heading_3",
-      "richText": [
-        {
-          "type": "text",
-          "text": "Pixel Watch 3: balancing training and recovery",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "fitness-intro",
+      "id": "health-overview-body",
       "type": "paragraph",
       "richText": [
-        {
-          "type": "text",
-          "text": "I led the end-to-end fitness experience for Pixel Watch 3 through launch.",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": " My team defined the updated Daily Readiness score experience and Structured Workouts, connecting recovery insights with actionable training guidance.",
-          "bold": false
-        }
+        { "text": "I led design across Google Health Coach and Pixel Watch 3 fitness, turning wearable data into everyday guidance. Starting from early AI fitness experiments in 2024, I managed 3 UX designers through AI prototyping, coaching evaluation, and public preview—alongside launching Daily Readiness and Structured Workouts on Pixel Watch 3." }
       ]
     },
     {
-      "id": "readiness-equal",
+      "id": "health-launch-links",
       "type": "paragraph",
       "richText": [
-        {
-          "type": "text",
-          "text": "Daily Readiness score. ",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": "Help people understand how their body is recovering using heart-rate variability, resting heart rate, and recent sleep. Alongside Cardio Load and Target Load, the experience helps people decide how much activity to aim for each day.",
-          "bold": false
-        }
+        { "text": "Explore Personal Health Coach preview ↗", "href": "https://blog.google/products-and-platforms/devices/fitbit/personal-health-coach-public-preview/" },
+        { "text": "   ·   " },
+        { "text": "Read Google Health Coach blog ↗", "href": "https://blog.google/products-and-platforms/products/google-health/google-health-coach/" },
+        { "text": "   ·   " },
+        { "text": "Pixel Watch 3 fitness ↗", "href": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-watch-3/" }
       ]
     },
     {
-      "id": "workouts-equal",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "Structured Workouts. ",
-          "bold": true
-        },
-        {
-          "type": "text",
-          "text": "Help people build custom runs with warmups, intervals, cooldowns, and heart-rate or pace targets. Audio and haptic cues guide them through each segment, while advanced running metrics help them reflect on performance afterward.",
-          "bold": false
-        }
-      ]
-    },
-    {
-      "id": "pixel-watch-launch",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "Explore Pixel Watch 3’s fitness and recovery features ↗",
-          "href": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-watch-3/"
-        }
-      ]
-    },
-    {
-      "id": "fitness-gallery",
+      "id": "spread-health-problem",
       "type": "column_list",
-      "layout": "fitness-gallery",
+      "layout": "spread",
       "children": [
         {
-          "id": "fitness-gallery-0",
+          "id": "health-problem-left",
           "type": "column",
           "children": [
+            { "id": "health-problem-label", "type": "label", "richText": [{ "text": "01 · The Problem" }] },
+            { "id": "health-problem-heading", "type": "heading_3", "richText": [{ "text": "Data-rich wearables still left users asking: what should I do today?", "bold": true }] },
             {
-              "id": "health-16",
-              "type": "image",
-              "url": "/project-images/fitness-for-fitbit/readiness-watch-only.png",
-              "alt": "Daily Readiness and Cardio Load on Pixel Watch with its grey band",
-              "caption": [
-                {
-                  "text": "Daily Readiness: recovery insights on your wrist."
-                }
-              ],
-              "maxWidth": "100%"
-            }
-          ]
-        },
-        {
-          "id": "fitness-gallery-1",
-          "type": "column",
-          "children": [
-            {
-              "id": "fitness-workout-overview",
-              "type": "image",
-              "url": "/project-images/fitness-for-fitbit/340bef17e0358043a062ca8ec62b52d3.webp",
-              "alt": "A structured interval run on mobile and the Pixel Watch workout builder",
-              "caption": [
-                {
-                  "type": "text",
-                  "text": "Structured workouts: customizable segments across mobile and watch."
-                }
-              ],
-              "maxWidth": "100%"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "health-17-divider",
-      "type": "divider"
-    },
-    {
-      "id": "health-17",
-      "type": "heading_3",
-      "richText": [
-        {
-          "type": "text",
-          "text": "Three decisions that shaped the work",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "health-18",
-      "type": "heading_3",
-      "richText": [
-        {
-          "type": "text",
-          "text": "1. Initiated AI fitness coaching",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "health-19",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "I kicked off exploration into personalized AI fitness guidance, helping lay the groundwork for the later coach effort. I subsequently led design for Google Health Coach, an AI-powered chat experience that can guide the users on their fitness, sleep, and recovery.",
-          "bold": false
-        }
-      ]
-    },
-    {
-      "id": "health-23-divider",
-      "type": "divider"
-    },
-    {
-      "id": "health-23",
-      "type": "heading_3",
-      "richText": [
-        {
-          "type": "text",
-          "text": "2. Made coaching quality testable",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "health-24",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "I initiated an effort to prototype coaching responses across scenarios and worked with UX writers and research scientists to define evaluation criteria. This work collected feedback from testing realistic AI outputs, informed product improvements, and built the team’s confidence in the AI’s quality.",
-          "bold": false
-        }
-      ]
-    },
-    {
-      "id": "coach-response-gallery",
-      "type": "column_list",
-      "layout": "gallery",
-      "children": [
-        {
-          "id": "response-column-0",
-          "type": "column",
-          "children": [
-            {
-              "id": "response-image-0",
-              "type": "image",
-              "url": "/project-images/ask-health/hands_on_PHA_inline_a.width-2000.format-webp.webp",
-              "alt": "Ask Coach conversation about a high-protein recipe",
-              "presentation": "phone-chat",
-              "caption": [
-                {
-                  "type": "text",
-                  "text": "A conversation that builds on a person’s interests and goals."
-                }
+              "id": "health-problem-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "Fitbit and Pixel Watch captured rich signals—HRV, resting heart rate, sleep stages, and activity load—but users had to interpret isolated charts themselves instead of receiving clear, personalized guidance on how to train or recover." }
               ]
             }
           ]
         },
         {
-          "id": "response-column-1",
+          "id": "health-problem-right",
           "type": "column",
           "children": [
             {
-              "id": "response-image-1",
-              "type": "image",
-              "url": "/project-images/ask-health/hands_on_PHA_inline_c.width-2000.format-webp.webp",
-              "alt": "Ask Coach explaining sleep schedule patterns and energy",
-              "presentation": "phone-chat",
-              "caption": [
+              "id": "health-problem-stack",
+              "type": "column_list",
+              "layout": "stack",
+              "children": [
                 {
-                  "type": "text",
-                  "text": "Sleep insights become a starting point for deeper conversation."
+                  "id": "signal-watch",
+                  "type": "column",
+                  "children": [
+                    { "id": "signal-watch-label", "type": "label", "richText": [{ "text": "Signal 01" }] },
+                    { "id": "signal-watch-title", "type": "paragraph", "richText": [{ "text": "What the watch knows", "bold": true }] },
+                    { "id": "signal-watch-body", "type": "paragraph", "richText": [{ "text": "Continuous biometrics: heart-rate variability, resting heart rate, sleep stages, and cardio activity load." }] }
+                  ]
+                },
+                {
+                  "id": "signal-person",
+                  "type": "column",
+                  "children": [
+                    { "id": "signal-person-label", "type": "label", "richText": [{ "text": "Signal 02" }] },
+                    { "id": "signal-person-title", "type": "paragraph", "richText": [{ "text": "What the person knows", "bold": true }] },
+                    { "id": "signal-person-body", "type": "paragraph", "richText": [{ "text": "Real-life context: personal goals, travel, available gym equipment, energy, and how much time they have today." }] }
+                  ]
+                },
+                {
+                  "id": "signal-gap",
+                  "type": "column",
+                  "children": [
+                    { "id": "signal-gap-label", "type": "label", "richText": [{ "text": "The Opportunity" }] },
+                    { "id": "signal-gap-title", "type": "paragraph", "richText": [{ "text": "Turn charts into everyday decisions", "bold": true }] },
+                    { "id": "signal-gap-body", "type": "paragraph", "richText": [{ "text": "Move beyond individual metrics toward personalized coaching that helps people decide how to train or recover right now." }] }
+                  ]
                 }
               ]
             }
@@ -468,135 +124,378 @@
       ]
     },
     {
-      "id": "health-30-divider",
-      "type": "divider"
-    },
-    {
-      "id": "health-30",
-      "type": "heading_3",
-      "richText": [
-        {
-          "type": "text",
-          "text": "3. Connected recovery to training",
-          "bold": true
-        }
-      ]
-    },
-    {
-      "id": "health-31",
-      "type": "paragraph",
-      "richText": [
-        {
-          "type": "text",
-          "text": "For Pixel Watch 3, I shaped a shared long-term fitness vision across watch and mobile. My team designed recovery insights, and proposed customizable structured workouts to support different training methods. I helped up-skill the team to prototype and test directly on wearable devices, enabling more realistic user feedback than computer-based testing and improving the quality of our design.",
-          "bold": false
-        }
-      ]
-    },
-    {
-      "id": "workout-gallery",
+      "id": "spread-health-pivot",
       "type": "column_list",
-      "layout": "fitness-gallery",
+      "layout": "spread",
       "children": [
         {
-          "id": "workout-gallery-0",
+          "id": "health-pivot-left",
           "type": "column",
           "children": [
+            { "id": "health-pivot-label", "type": "label", "richText": [{ "text": "02 · Initiating AI Coaching" }] },
+            { "id": "health-pivot-heading", "type": "heading_3", "richText": [{ "text": "From early fitness experiments to a product-wide AI pivot", "bold": true }] },
             {
-              "id": "health-35",
-              "type": "image",
-              "url": "/project-images/fitness-for-fitbit/340bef17e0358043a062ca8ec62b52d3.webp",
-              "alt": "A structured interval run on mobile and the Pixel Watch workout builder",
-              "caption": [
-                {
-                  "type": "text",
-                  "text": "Structured workouts: customizable segments across mobile and watch."
-                }
-              ],
-              "maxWidth": "100%"
+              "id": "health-pivot-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "In 2024, while leading Fitness strategy on Pixel Watch 3, I initiated a new effort to bring AI to Google Health. Partnering with research engineers, we started with small experiments helping people generate fitness plans with AI." }
+              ]
             }
           ]
         },
         {
-          "id": "workout-gallery-1",
+          "id": "health-pivot-right",
           "type": "column",
           "children": [
             {
-              "id": "health-38",
-              "type": "image",
-              "url": "/project-images/fitness-for-fitbit/341bef17e03580508f66c440a93874dd.png",
-              "alt": "Post-run form analysis comparing step cadence against the user’s personal range",
-              "caption": [
+              "id": "health-pivot-stack",
+              "type": "column_list",
+              "layout": "stack",
+              "children": [
                 {
-                  "type": "text",
-                  "text": "Post-run analysis helps people reflect on their running performance."
+                  "id": "pivot-step-1",
+                  "type": "column",
+                  "children": [
+                    { "id": "pivot-s1-label", "type": "label", "richText": [{ "text": "Step 01" }] },
+                    { "id": "pivot-s1-title", "type": "paragraph", "richText": [{ "text": "Early AI fitness experiments", "bold": true }] },
+                    { "id": "pivot-s1-body", "type": "paragraph", "richText": [{ "text": "Partnered with research engineers to prototype personalized AI fitness plans grounded in real wearable data, laying the groundwork for a conversational coach." }] }
+                  ]
+                },
+                {
+                  "id": "pivot-step-2",
+                  "type": "column",
+                  "children": [
+                    { "id": "pivot-s2-label", "type": "label", "richText": [{ "text": "Step 02" }] },
+                    { "id": "pivot-s2-title", "type": "paragraph", "richText": [{ "text": "Leading the Health Coach pivot", "bold": true }] },
+                    { "id": "pivot-s2-body", "type": "paragraph", "richText": [{ "text": "Very quickly, the entire product pivoted to focus on AI and creating Google Health Coach. I stepped in to lead Health Coach design and manage 3 UX designers." }] }
+                  ]
                 }
-              ],
-              "maxWidth": "100%"
+              ]
+            },
+            {
+              "id": "ask-health-gallery",
+              "type": "column_list",
+              "layout": "gallery",
+              "children": [
+                {
+                  "id": "ask-health-column-0",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "health-11",
+                      "type": "image",
+                      "url": "/project-images/ask-health/HealthCoach_Inline.width-2000.format-webp.webp",
+                      "alt": "Fitbit dashboard with personalized sleep insights and an Ask Coach entry point",
+                      "caption": [{ "text": "Connecting sleep and recovery metrics with personalized coaching." }],
+                      "presentation": "phone-dashboard"
+                    }
+                  ]
+                },
+                {
+                  "id": "ask-health-column-1",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "health-29",
+                      "type": "image",
+                      "url": "/project-images/ask-health/Ask_Coach.width-1000.format-webp.webp",
+                      "alt": "Ask Coach conversation starters for fitness plans, activity highlights, and sleep recovery",
+                      "caption": [{ "text": "Ask Coach: a conversational entry point to explore data and update plans." }],
+                      "presentation": "phone-chat"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
       ]
     },
     {
-      "id": "detail-gallery-divider",
-      "type": "divider"
-    },
-    {
-      "id": "detail-gallery-title",
-      "type": "heading_3",
+      "id": "health-thesis-quote",
+      "type": "quote",
+      "label": "Design Thesis",
       "richText": [
+        { "text": "“A workout can fit someone’s activity history and still be wrong for today. Good coaching leaves room to explain what changed, adjust the plan, and leave knowing what to do.”" }
+      ],
+      "attribution": "Core coaching principle · Google Health Coach"
+    },
+    {
+      "id": "spread-health-coach",
+      "type": "column_list",
+      "layout": "spread",
+      "children": [
         {
-          "text": "A closer look at Pixel Watch 3",
-          "bold": true
+          "id": "health-coach-left",
+          "type": "column",
+          "children": [
+            { "id": "health-coach-label", "type": "label", "richText": [{ "text": "03 · Designing the Health Coach" }] },
+            { "id": "health-coach-heading", "type": "heading_3", "richText": [{ "text": "Onboarding, response quality, and AI-native prototyping", "bold": true }] },
+            {
+              "id": "health-coach-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "Designing an AI coach meant treating the advice itself as the product. We focused on capturing attention with biometric summaries, making coaching quality testable, and equipping designers to prototype directly with live models." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "health-coach-right",
+          "type": "column",
+          "children": [
+            {
+              "id": "health-coach-stack",
+              "type": "column_list",
+              "layout": "stack",
+              "children": [
+                {
+                  "id": "coach-onboarding",
+                  "type": "column",
+                  "children": [
+                    { "id": "coach-onboarding-label", "type": "label", "richText": [{ "text": "01 · Onboarding" }] },
+                    { "id": "coach-onboarding-title", "type": "paragraph", "richText": [{ "text": "Capturing attention with biometric data", "bold": true }] },
+                    { "id": "coach-onboarding-body", "type": "paragraph", "richText": [{ "text": "Summarized personal wearable data upfront to prove immediate value—experimenting with summary length and testing a fixed number of questions versus completely natural conversation." }] }
+                  ]
+                },
+                {
+                  "id": "coach-evals",
+                  "type": "column",
+                  "children": [
+                    { "id": "coach-evals-label", "type": "label", "richText": [{ "text": "02 · Core Chat & Evals" }] },
+                    { "id": "coach-evals-title", "type": "paragraph", "richText": [{ "text": "Making coaching quality testable", "bold": true }] },
+                    { "id": "coach-evals-body", "type": "paragraph", "richText": [{ "text": "Partnered with UX writers and research scientists on evaluation rubrics for relevance, biometric grounding, and coaching tone—paired with conversation starters to make starting a chat effortless." }] }
+                  ]
+                },
+                {
+                  "id": "coach-education",
+                  "type": "column",
+                  "children": [
+                    { "id": "coach-education-label", "type": "label", "richText": [{ "text": "03 · Prototyping Education" }] },
+                    { "id": "coach-education-title", "type": "paragraph", "richText": [{ "text": "AI-powered prototyping & output evals", "bold": true }] },
+                    { "id": "coach-education-body", "type": "paragraph", "richText": [{ "text": "Led AI education for designers—building Live mode prototypes with the Gemini Live API and training the team to systematically evaluate realistic AI outputs." }] }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "coach-response-gallery",
+              "type": "column_list",
+              "layout": "gallery",
+              "children": [
+                {
+                  "id": "response-column-0",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "response-image-0",
+                      "type": "image",
+                      "url": "/project-images/ask-health/hands_on_PHA_inline_a.width-2000.format-webp.webp",
+                      "alt": "Ask Coach conversation about a high-protein recipe",
+                      "presentation": "phone-chat",
+                      "caption": [{ "text": "A conversation that builds on a person’s interests and goals." }]
+                    }
+                  ]
+                },
+                {
+                  "id": "response-column-1",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "response-image-1",
+                      "type": "image",
+                      "url": "/project-images/ask-health/hands_on_PHA_inline_c.width-2000.format-webp.webp",
+                      "alt": "Ask Coach explaining sleep schedule patterns and energy",
+                      "presentation": "phone-chat",
+                      "caption": [{ "text": "Sleep insights become a starting point for deeper conversation." }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     {
-      "id": "detail-gallery-0",
-      "type": "image",
-      "url": "/project-images/fitness-for-fitbit/readiness-watch-only.png",
-      "alt": "Pixel Watch showing recovery and training insights.",
-      "maxWidth": "100%",
-      "caption": [
+      "id": "spread-pixel-watch",
+      "type": "column_list",
+      "layout": "spread",
+      "children": [
         {
-          "text": "Daily Readiness and Cardio Load"
+          "id": "pixel-watch-left",
+          "type": "column",
+          "children": [
+            { "id": "pixel-watch-label", "type": "label", "richText": [{ "text": "04 · Pixel Watch 3" }] },
+            { "id": "pixel-watch-heading", "type": "heading_3", "richText": [{ "text": "Connecting recovery insights to structured training", "bold": true }] },
+            {
+              "id": "pixel-watch-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "I partnered with PMs to define a shared long-term fitness vision across watch and mobile for Pixel Watch 3—and upskilled the team to prototype and test directly on wearable devices for realistic user feedback." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pixel-watch-right",
+          "type": "column",
+          "children": [
+            {
+              "id": "pixel-watch-stack",
+              "type": "column_list",
+              "layout": "stack",
+              "children": [
+                {
+                  "id": "pw-readiness",
+                  "type": "column",
+                  "children": [
+                    { "id": "pw-readiness-label", "type": "label", "richText": [{ "text": "Feature 01" }] },
+                    { "id": "pw-readiness-title", "type": "paragraph", "richText": [{ "text": "Daily Readiness & Cardio Load", "bold": true }] },
+                    { "id": "pw-readiness-body", "type": "paragraph", "richText": [{ "text": "Helps people understand how their body is recovering using HRV, resting heart rate, and recent sleep—alongside Cardio Load and Target Load to decide how much activity to aim for each day." }] },
+                    {
+                      "id": "pw-readiness-img",
+                      "type": "image",
+                      "url": "/project-images/fitness-for-fitbit/readiness-watch-only.png",
+                      "alt": "Daily Readiness and Cardio Load on Pixel Watch with its grey band",
+                      "caption": [{ "text": "Daily Readiness and Cardio Load on Pixel Watch 3." }]
+                    }
+                  ]
+                },
+                {
+                  "id": "pw-workouts",
+                  "type": "column",
+                  "children": [
+                    { "id": "pw-workouts-label", "type": "label", "richText": [{ "text": "Feature 02" }] },
+                    { "id": "pw-workouts-title", "type": "paragraph", "richText": [{ "text": "Structured Workouts", "bold": true }] },
+                    { "id": "pw-workouts-body", "type": "paragraph", "richText": [{ "text": "Build custom runs with warmups, intervals, cooldowns, and heart-rate or pace targets—with live audio and haptic cues guiding every segment." }] },
+                    {
+                      "id": "pw-workouts-img",
+                      "type": "image",
+                      "url": "/project-images/fitness-for-fitbit/340bef17e0358043a062ca8ec62b52d3.webp",
+                      "alt": "A structured interval run on mobile and the Pixel Watch workout builder",
+                      "caption": [{ "text": "Structured workouts: customizable segments across mobile and watch." }]
+                    }
+                  ]
+                },
+                {
+                  "id": "pw-analysis",
+                  "type": "column",
+                  "children": [
+                    { "id": "pw-analysis-label", "type": "label", "richText": [{ "text": "Feature 03" }] },
+                    { "id": "pw-analysis-title", "type": "paragraph", "richText": [{ "text": "In-workout guidance & post-run analysis", "bold": true }] },
+                    { "id": "pw-analysis-body", "type": "paragraph", "richText": [{ "text": "Live pacing cues during workouts followed by post-run form analysis comparing step cadence against each runner’s personal range." }] }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "workout-gallery",
+              "type": "column_list",
+              "layout": "fitness-gallery",
+              "children": [
+                {
+                  "id": "workout-gallery-0",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "detail-gallery-2",
+                      "type": "image",
+                      "url": "/project-images/fitness-for-fitbit/341bef17e0358094807cd0561565890e.png",
+                      "alt": "Warmups, intervals, and cooldowns with live workout metrics.",
+                      "caption": [{ "text": "In-workout guidance" }],
+                      "maxWidth": "100%"
+                    }
+                  ]
+                },
+                {
+                  "id": "workout-gallery-1",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "health-38",
+                      "type": "image",
+                      "url": "/project-images/fitness-for-fitbit/341bef17e03580508f66c440a93874dd.png",
+                      "alt": "Post-run form analysis comparing step cadence against the user’s personal range",
+                      "caption": [{ "text": "Post-run running form analysis" }],
+                      "maxWidth": "100%"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     {
-      "id": "detail-gallery-1",
-      "type": "image",
-      "url": "/project-images/fitness-for-fitbit/340bef17e0358043a062ca8ec62b52d3.webp",
-      "alt": "Custom run setup across mobile and Pixel Watch.",
-      "maxWidth": "100%",
-      "caption": [
+      "id": "spread-health-impact",
+      "type": "column_list",
+      "layout": "spread",
+      "children": [
         {
-          "text": "Build a structured workout"
-        }
-      ]
-    },
-    {
-      "id": "detail-gallery-2",
-      "type": "image",
-      "url": "/project-images/fitness-for-fitbit/341bef17e0358094807cd0561565890e.png",
-      "alt": "Warmups, intervals, and cooldowns with live workout metrics.",
-      "maxWidth": "100%",
-      "caption": [
+          "id": "health-impact-left",
+          "type": "column",
+          "children": [
+            { "id": "health-impact-label", "type": "label", "richText": [{ "text": "05 · Launch & Impact" }] },
+            { "id": "health-impact-heading", "type": "heading_3", "richText": [{ "text": "500,000+ users shaped the Health Coach preview", "bold": true }] },
+            {
+              "id": "health-impact-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "The Personal Health Coach preview launched to eligible US Android Fitbit Premium users in October 2025. By May 2026, Google reported feedback from more than half a million users—alongside the global Pixel Watch 3 rollout." }
+              ]
+            },
+            {
+              "id": "health-press-quote",
+              "type": "quote",
+              "label": "Hands-On Reaction",
+              "richText": [
+                { "text": "“I don’t need constant reminders to turn off my phone at night or take it easy on busy days.”" }
+              ],
+              "attribution": "Rita El Khoury, Android Authority · Hands-on review"
+            }
+          ]
+        },
         {
-          "text": "In-workout guidance"
-        }
-      ]
-    },
-    {
-      "id": "detail-gallery-3",
-      "type": "image",
-      "url": "/project-images/fitness-for-fitbit/341bef17e03580508f66c440a93874dd.png",
-      "alt": "Running form analysis and personal performance ranges.",
-      "maxWidth": "100%",
-      "caption": [
-        {
-          "text": "Post-run analysis"
+          "id": "health-impact-right",
+          "type": "column",
+          "children": [
+            {
+              "id": "health-impact-stack",
+              "type": "column_list",
+              "layout": "stack",
+              "children": [
+                {
+                  "id": "health-outcome-1",
+                  "type": "column",
+                  "children": [
+                    { "id": "health-o1-label", "type": "label", "richText": [{ "text": "Outcome 01" }] },
+                    { "id": "health-o1-title", "type": "paragraph", "richText": [{ "text": "Real-world coaching feedback at scale", "bold": true }] },
+                    { "id": "health-o1-body", "type": "paragraph", "richText": [{ "text": "Half a million preview users surfaced clear product priorities—more flexible plans, calmer coaching tone, and guided help performing workouts." }] }
+                  ]
+                },
+                {
+                  "id": "health-outcome-2",
+                  "type": "column",
+                  "children": [
+                    { "id": "health-o2-label", "type": "label", "richText": [{ "text": "Outcome 02" }] },
+                    { "id": "health-o2-title", "type": "paragraph", "richText": [{ "text": "Durable AI & wearable craft", "bold": true }] },
+                    { "id": "health-o2-body", "type": "paragraph", "richText": [{ "text": "Gemini Live prototyping, cross-functional AI response rubrics, and on-device watch testing elevated quality across the design team." }] }
+                  ]
+                },
+                {
+                  "id": "health-outcome-3",
+                  "type": "column",
+                  "children": [
+                    { "id": "health-o3-label", "type": "label", "richText": [{ "text": "Outcome 03" }] },
+                    { "id": "health-o3-title", "type": "paragraph", "richText": [{ "text": "Shipped across watch & mobile", "bold": true }] },
+                    { "id": "health-o3-body", "type": "paragraph", "richText": [{ "text": "Delivered Daily Readiness, Cardio Load, Structured Workouts, and Google Health Coach public preview end to end." }] }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -605,8 +504,8 @@
     {
       "label": "Overview",
       "title": "Google Health Coach",
-      "body": "How could an early AI chatbot coach someone through an everyday health decision?",
-      "role": "Design lead, managing three designers",
+      "body": "Turning wearable insights into everyday guidance—from fitness tracking to AI-powered coaching.",
+      "role": "Lead designer, managing 3 UX designers · Jun 2024 – Sep 2025",
       "image": "/project-images/ask-health/HealthCoach_Inline.width-2000.format-webp.webp",
       "alt": "Google Health Coach public product visual",
       "links": [

@@ -569,7 +569,8 @@ article.project-doc .md blockquote.content-quote--featured p,
   margin: 1rem 0 0;
 }
 
-.md .content-column-list--spread .content-column-list--orbs {
+.md .content-column-list--spread .content-column-list--orbs,
+.md .content-column-list--spread .content-column-list--gallery {
   margin: 1.75rem 0 0;
 }
 
