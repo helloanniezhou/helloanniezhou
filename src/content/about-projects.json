@@ -116,7 +116,7 @@
         },
         {
           "type": "text",
-          "text": " — Launched Payment Links, enabling global, no-code payment acceptance. ",
+          "text": " — Launched Payment Links, enabling global, no-code payment acceptance.",
           "bold": false,
           "italic": false,
           "strikethrough": false,
@@ -124,17 +124,6 @@
           "code": false,
           "color": "default",
           "href": null
-        },
-        {
-          "type": "text",
-          "text": "Read more ↗",
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default",
-          "href": "https://www.airwallex.com/us/payments/payment-links?utm_source=google&utm_medium=paid_search_nb&utm_campaign=v01_amer_us_ib_dg_cust_bofu_peb_ao-pd_pa&utm_term=payment%20link_b&campaign_id=22895075649&adgroup_id=180858754541&ad_id=769668638369&device=c&placement=&gad_source=1&gad_campaignid=22895075649&gbraid=0AAAAAoMioLwaZLJVmXw6RTsUZJ541c8XD&gclid=CjwKCAjwhe3OBhABEiwA6392zNz6VbhPOEntXL27B1Z3O9fuk9rim0n18DVisBUmXXRILYETXa_sxRoCqsMQAvD_BwE"
         }
       ],
       "children": []

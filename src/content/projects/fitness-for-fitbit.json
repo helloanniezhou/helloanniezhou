@@ -384,20 +384,7 @@
                   "children": [
                     { "id": "pw-analysis-label", "type": "label", "richText": [{ "text": "Feature 03" }] },
                     { "id": "pw-analysis-title", "type": "paragraph", "richText": [{ "text": "In-workout guidance & post-run analysis", "bold": true }] },
-                    { "id": "pw-analysis-body", "type": "paragraph", "richText": [{ "text": "Live pacing cues during workouts followed by post-run form analysis comparing step cadence against each runner’s personal range." }] }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "workout-gallery",
-              "type": "column_list",
-              "layout": "fitness-gallery",
-              "children": [
-                {
-                  "id": "workout-gallery-0",
-                  "type": "column",
-                  "children": [
+                    { "id": "pw-analysis-body", "type": "paragraph", "richText": [{ "text": "Live pacing cues during workouts followed by post-run form analysis comparing step cadence against each runner’s personal range." }] },
                     {
                       "id": "detail-gallery-2",
                       "type": "image",
@@ -405,13 +392,7 @@
                       "alt": "Warmups, intervals, and cooldowns with live workout metrics.",
                       "caption": [{ "text": "In-workout guidance" }],
                       "maxWidth": "100%"
-                    }
-                  ]
-                },
-                {
-                  "id": "workout-gallery-1",
-                  "type": "column",
-                  "children": [
+                    },
                     {
                       "id": "health-38",
                       "type": "image",
