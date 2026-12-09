@@ -226,7 +226,6 @@ export default function ProjectSlides() {
       </section>
 
       <footer className="project-slides__footer">
-        <span className="project-slides__hint">← → navigate · Esc back</span>
         <nav className="project-slides__nav" aria-label="Slide navigation">
           <button
             type="button"
