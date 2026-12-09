@@ -11,8 +11,8 @@ export const THEMES = [
   },
   {
     id: "pink",
-    label: "Baby pink theme",
-    ink: "#d62f73",
+    label: "Cream, vermilion, and baby pink theme",
+    ink: "#ed4832",
     favicon: "/cursors/pen-small-pink.svg",
   },
   {

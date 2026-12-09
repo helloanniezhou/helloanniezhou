@@ -48,9 +48,9 @@
 }
 
 .theme-swatch__btn--pink {
-  --swatch-fill: #f6b3cb;
-  --swatch-edge: rgb(146 42 84 / 22%);
-  --swatch-ripple: #d62f73;
+  --swatch-fill: linear-gradient(135deg, #ffbed2 50%, #ed4832 50%);
+  --swatch-edge: rgb(237 72 50 / 22%);
+  --swatch-ripple: #ed4832;
 }
 
 .theme-swatch__btn--red {

@@ -27,13 +27,14 @@
 :root[data-theme="pink"] {
   --cursor-pen: url("/cursors/pen-small-pink.svg") 0 20, auto;
 
-  --surface-card: #fce9ef;
-  --tc-black: #361623;
-  --tc-grey: #76485a;
-  --accent: #d62f73;
-  --illustration: #d62f73;
-  --tc-border: rgb(54 22 35 / 11%);
-  --selection-bg: rgb(214 47 115 / 22%);
+  --surface-card: #f1f1e9;
+  --tc-black: #ed4832;
+  --tc-grey: #b86c5e;
+  --accent: #ed4832;
+  --illustration: #ed4832;
+  --tc-border: rgb(237 72 50 / 16%);
+  --selection-bg: #ffbed2;
+  --selection-ink: #ffffff;
 }
 
 :root[data-theme="red"] {
