@@ -94,7 +94,17 @@
                   "children": [
                     { "id": "goal-demo-label", "type": "label", "richText": [{ "text": "Goal 01" }] },
                     { "id": "goal-demo-title", "type": "paragraph", "richText": [{ "text": "Demo the tech", "bold": true }] },
-                    { "id": "goal-demo-body", "type": "paragraph", "richText": [{ "text": "Make Genie 4’s real-time simulation, physical realism, and native audio immediately tangible in the browser." }] }
+                    { "id": "goal-demo-body", "type": "paragraph", "richText": [{ "text": "Make Genie 4’s real-time simulation, physical realism, and native audio immediately tangible in the browser." }] },
+                    {
+                      "id": "genie4-tech-demo",
+                      "type": "video",
+                      "url": "/project-images/project-genie/genie4demo.webm",
+                      "autoPlay": true,
+                      "muted": true,
+                      "loop": true,
+                      "title": "Genie 4 real-time world simulation demo",
+                      "caption": [{ "text": "Real-time Genie 4 world simulation in Project Genie." }]
+                    }
                   ]
                 },
                 {
@@ -520,18 +530,6 @@
                     { "id": "final-l2-body", "type": "paragraph", "richText": [{ "text": "Steering a live world model posed a real usability hurdle—many everyday users didn’t know how to use WASD keyboard controls to move through a scene." }] }
                   ]
                 }
-              ]
-            },
-            {
-              "id": "project-genie-demo",
-              "type": "video",
-              "url": "/project-images/project-genie/genie4demo.webm",
-              "autoPlay": true,
-              "muted": true,
-              "loop": true,
-              "title": "Project Genie interactive world exploration demo",
-              "caption": [
-                { "text": "Real-time in-browser world exploration in Project Genie." }
               ]
             }
           ]

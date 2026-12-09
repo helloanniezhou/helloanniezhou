@@ -612,7 +612,8 @@ article.project-doc .md blockquote.content-quote--featured p,
   font-weight: 600;
 }
 
-.md .content-column-list--stack .content-figure {
+.md .content-column-list--stack .content-figure,
+.md .content-column-list--stack .content-video-figure {
   margin-top: 0.85rem;
 }
 
