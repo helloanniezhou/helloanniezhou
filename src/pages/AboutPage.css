@@ -72,6 +72,13 @@
     gap: 0 3.5rem;
     align-items: center;
   }
+
+  .home-projects-stage #projects-heading {
+    position: absolute;
+    top: 1.73077rem;
+    left: 0;
+    margin: 0;
+  }
 }
 
 .home-projects {
