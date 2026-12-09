@@ -5,10 +5,7 @@
       "id": "genie4-launch-video",
       "type": "video",
       "url": "https://www.youtube-nocookie.com/embed/EDp4IoAUsXY?autoplay=1&mute=1&playsinline=1&rel=0",
-      "title": "Introducing the new Project Genie, powered by Genie 4",
-      "caption": [
-        { "text": "Introducing the new Project Genie, powered by Genie 4 — launched October 2026 with real-time natural-language steering, native audio, and interactive dialogue." }
-      ]
+      "title": "Introducing the new Project Genie, powered by Genie 4"
     },
     {
       "id": "meta-strip",
@@ -29,14 +26,6 @@
           "children": [
             { "id": "meta-role-label", "type": "label", "richText": [{ "text": "Role" }] },
             { "id": "meta-role-val", "type": "paragraph", "richText": [{ "text": "Lead Designer · coordinating 4 designers" }] }
-          ]
-        },
-        {
-          "id": "meta-launch",
-          "type": "column",
-          "children": [
-            { "id": "meta-launch-label", "type": "label", "richText": [{ "text": "Launch" }] },
-            { "id": "meta-launch-val", "type": "paragraph", "richText": [{ "text": "Genie 4 · Google DeepMind & Labs" }] }
           ]
         }
       ]
