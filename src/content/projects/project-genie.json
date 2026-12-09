@@ -156,8 +156,8 @@
                   "type": "column",
                   "children": [
                     { "id": "step-1-label", "type": "label", "richText": [{ "text": "Step 01" }] },
-                    { "id": "step-1-title", "type": "paragraph", "richText": [{ "text": "Broad ideation", "bold": true }] },
-                    { "id": "step-1-body", "type": "paragraph", "richText": [{ "text": "Held a cross-functional DeepMind + Labs brainstorm before touching the model—exploring games, interactive storytelling, storefronts, and online exhibitions." }] }
+                    { "id": "step-1-title", "type": "paragraph", "richText": [{ "text": "Led cross-functional ideation", "bold": true }] },
+                    { "id": "step-1-body", "type": "paragraph", "richText": [{ "text": "I planned and led a cross-functional DeepMind + Labs brainstorm before touching the model—exploring games, interactive storytelling, storefronts, and online exhibitions." }] }
                   ]
                 },
                 {
@@ -165,8 +165,8 @@
                   "type": "column",
                   "children": [
                     { "id": "step-2-label", "type": "label", "richText": [{ "text": "Step 02" }] },
-                    { "id": "step-2-title", "type": "paragraph", "richText": [{ "text": "Internal prototyping tool", "bold": true }] },
-                    { "id": "step-2-body", "type": "paragraph", "richText": [{ "text": "Worked closely with engineers to use and shape an early internal prototyping tool on the latest model checkpoint—testing concepts firsthand and seeing we had too little evidence to bet the whole product on one vertical." }] }
+                    { "id": "step-2-title", "type": "paragraph", "richText": [{ "text": "Shaped internal prototyping", "bold": true }] },
+                    { "id": "step-2-body", "type": "paragraph", "richText": [{ "text": "I worked closely with engineers to use and shape an early internal prototyping tool on the latest model checkpoint—testing concepts firsthand and seeing we had too little evidence to bet the whole product on one vertical." }] }
                   ]
                 },
                 {
@@ -174,8 +174,8 @@
                   "type": "column",
                   "children": [
                     { "id": "step-3-label", "type": "label", "richText": [{ "text": "Step 03" }] },
-                    { "id": "step-3-title", "type": "paragraph", "richText": [{ "text": "Platform + first audience", "bold": true }] },
-                    { "id": "step-3-body", "type": "paragraph", "richText": [{ "text": "Chose an open creation platform focused on game developers and filmmakers—people already creating with AI who want to step inside their ideas." }] }
+                    { "id": "step-3-title", "type": "paragraph", "richText": [{ "text": "Defined platform & audience", "bold": true }] },
+                    { "id": "step-3-body", "type": "paragraph", "richText": [{ "text": "I helped steer the decision toward an open creation platform focused on game developers and filmmakers—people already creating with AI who want to step inside their ideas." }] }
                   ]
                 }
               ]
