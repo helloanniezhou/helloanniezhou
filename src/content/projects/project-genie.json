@@ -488,7 +488,7 @@
           "id": "impact-left",
           "type": "column",
           "children": [
-            { "id": "impact-label", "type": "label", "richText": [{ "text": "07 · Feedback, Launch & What’s Next" }] },
+            { "id": "impact-label", "type": "label", "richText": [{ "text": "07 · Launch & Impact" }] },
             { "id": "impact-heading", "type": "heading_3", "richText": [{ "text": "From Trusted Testers to the Genie 4 rollout", "bold": true }] },
             {
               "id": "impact-intro",
@@ -498,7 +498,13 @@
                 { "text": "Google DeepMind Genie 4 announcement ↗", "href": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/" },
                 { "text": "." }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "id": "impact-right",
+          "type": "column",
+          "children": [
             {
               "id": "press-quote",
               "type": "quote",
@@ -509,9 +515,31 @@
               "attribution": "Jay Peters, The Verge · Hands-on review of Project Genie"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "spread-learnings",
+      "type": "column_list",
+      "layout": "spread",
+      "children": [
+        {
+          "id": "learnings-left",
+          "type": "column",
+          "children": [
+            { "id": "learnings-label", "type": "label", "richText": [{ "text": "08 · Learnings" }] },
+            { "id": "learnings-heading", "type": "heading_3", "richText": [{ "text": "Two barriers still ahead: creation and real-time control", "bold": true }] },
+            {
+              "id": "learnings-intro",
+              "type": "paragraph",
+              "richText": [
+                { "text": "Even with templates, people still default to one-shot prompting—and many everyday users don’t know how to steer with WASD controls. Lowering both barriers is the next frontier." }
+              ]
+            }
+          ]
         },
         {
-          "id": "impact-right",
+          "id": "learnings-right",
           "type": "column",
           "children": [
             {
@@ -523,18 +551,18 @@
                   "id": "final-learning-1",
                   "type": "column",
                   "children": [
-                    { "id": "final-l1-label", "type": "label", "richText": [{ "text": "Key Learning 01" }] },
-                    { "id": "final-l1-title", "type": "paragraph", "richText": [{ "text": "Creation is still too hard", "bold": true }] },
-                    { "id": "final-l1-body", "type": "paragraph", "richText": [{ "text": "Even with starter templates, most people still default to one-shot prompting. The next frontier is lowering friction so creators feel invited to iterate and remix." }] }
+                    { "id": "final-l1-label", "type": "label", "richText": [{ "text": "Learning 01" }] },
+                    { "id": "final-l1-title", "type": "paragraph", "richText": [{ "text": "Iterative creation", "bold": true }] },
+                    { "id": "final-l1-body", "type": "paragraph", "richText": [{ "text": "Move users beyond one-shot prompts into remixing and iteration." }] }
                   ]
                 },
                 {
                   "id": "final-learning-2",
                   "type": "column",
                   "children": [
-                    { "id": "final-l2-label", "type": "label", "richText": [{ "text": "Key Learning 02" }] },
-                    { "id": "final-l2-title", "type": "paragraph", "richText": [{ "text": "Real-time navigation needs new patterns", "bold": true }] },
-                    { "id": "final-l2-body", "type": "paragraph", "richText": [{ "text": "Steering a live world model posed a real usability hurdle—many everyday users didn’t know how to use WASD keyboard controls to move through a scene." }] }
+                    { "id": "final-l2-label", "type": "label", "richText": [{ "text": "Learning 02" }] },
+                    { "id": "final-l2-title", "type": "paragraph", "richText": [{ "text": "Intuitive controls", "bold": true }] },
+                    { "id": "final-l2-body", "type": "paragraph", "richText": [{ "text": "Make navigating a live world model natural without requiring WASD fluency." }] }
                   ]
                 }
               ]
