@@ -1,137 +1,254 @@
-import React, { useEffect, useRef, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
-import { getProjectDoc } from "../content/projects";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import ContentBlocks from "../components/content/ContentBlocks";
+import { getProjectDoc, projects } from "../content/projects";
 import "./ProjectSlides.css";
-import { publishSlideFields } from "./slidePublishing";
+
+function isNonEmptyBlock(block) {
+  if (!block || block.unsupported) return false;
+  if (block.type === "paragraph" && !block.richText?.length) return false;
+  if (block.type === "heading_3" && !block.richText?.length) return false;
+  return true;
+}
+
+function buildSlidesFromDoc(doc, project) {
+  const blocks = (doc?.blocks || []).filter(isNonEmptyBlock);
+  if (!blocks.length) return [];
+
+  const title = doc.title || project?.title || "";
+  const subtitle = doc.slides?.[0]?.body || "";
+  const hasSpreads = blocks.some((b) => b.type === "column_list" && b.layout === "spread");
+
+  const slides = [];
+
+  if (hasSpreads) {
+    const isSectionStart = (b) =>
+      (b.type === "column_list" && (b.layout === "spread" || b.layout === "cards-2" || b.layout === "cards-3")) ||
+      b.type === "quote" ||
+      b.type === "label";
+
+    let i = 0;
+    const introBlocks = [];
+    while (i < blocks.length && !isSectionStart(blocks[i])) {
+      introBlocks.push(blocks[i]);
+      i += 1;
+    }
+
+    const heroIdx = introBlocks.findIndex((b) => b.type === "video" || b.type === "image");
+    const heroBlock = heroIdx >= 0 ? introBlocks[heroIdx] : null;
+    const introCopyBlocks = introBlocks.filter((_, idx) => idx !== heroIdx);
+
+    slides.push({
+      id: "cover",
+      kind: "cover",
+      title,
+      subtitle,
+      heroBlock,
+      blocks: introCopyBlocks,
+    });
+
+    while (i < blocks.length) {
+      const current = blocks[i];
+      if (current.type === "column_list" && current.layout === "spread") {
+        slides.push({ id: current.id, kind: "spread", blocks: [current] });
+        i += 1;
+      } else if (current.type === "quote") {
+        slides.push({ id: current.id, kind: "quote", blocks: [current] });
+        i += 1;
+      } else if (current.type === "label" && blocks[i + 1]?.type === "column_list") {
+        slides.push({ id: current.id, kind: "section", blocks: [current, blocks[i + 1]] });
+        i += 2;
+      } else {
+        const group = [current];
+        i += 1;
+        while (i < blocks.length && !isSectionStart(blocks[i])) {
+          group.push(blocks[i]);
+          i += 1;
+        }
+        slides.push({ id: group[0].id, kind: "section", blocks: group });
+      }
+    }
+    return slides;
+  }
+
+  // Fallback for projects without `spread` blocks: split into cover + heading sections.
+  let i = 0;
+  const introBlocks = [];
+  while (i < blocks.length && blocks[i].type !== "divider" && blocks[i].type !== "heading_3") {
+    introBlocks.push(blocks[i]);
+    i += 1;
+  }
+  const heroIdx = introBlocks.findIndex((b) => b.type === "video" || b.type === "image");
+  const heroBlock = heroIdx >= 0 ? introBlocks[heroIdx] : null;
+  const introCopyBlocks = introBlocks.filter((_, idx) => idx !== heroIdx);
+  slides.push({
+    id: "cover",
+    kind: "cover",
+    title,
+    subtitle,
+    heroBlock,
+    blocks: introCopyBlocks,
+  });
+
+  while (i < blocks.length) {
+    if (blocks[i].type === "divider") {
+      i += 1;
+      continue;
+    }
+    const group = [blocks[i]];
+    i += 1;
+    while (i < blocks.length && blocks[i].type !== "divider" && blocks[i].type !== "heading_3") {
+      group.push(blocks[i]);
+      i += 1;
+    }
+    slides.push({ id: group[0].id, kind: "section", blocks: group });
+  }
+
+  return slides;
+}
 
 export default function ProjectSlides() {
   const { slug } = useParams();
-  const slides = getProjectDoc(slug)?.slides;
+  const navigate = useNavigate();
+  const project = projects.find((item) => item.slug === slug && item.published);
+  const doc = getProjectDoc(slug);
+  const slides = useMemo(() => buildSlidesFromDoc(doc, project), [doc, project]);
   const [index, setIndex] = useState(0);
-  const [editing, setEditing] = useState(false);
-  const draftKey = 'slide-edits/' + slug;
-  const [revisions, setRevisions] = useState({});
-  const [status, setStatus] = useState('');
-  const [credentialOpen, setCredentialOpen] = useState(false);
-  const [selected, setSelected] = useState({ index: 0, key: 'title' });
-  const token = useRef('');
-  const pending = useRef({});
-  const timer = useRef();
-  const busy = useRef(false);
-  function storeDraft() {
-    try {
-      if (Object.keys(pending.current).length) localStorage.setItem(draftKey, JSON.stringify(pending.current));
-      else localStorage.removeItem(draftKey);
-    } catch { /* In-memory changes can still publish. */ }
-  }
-  async function save() {
-    clearTimeout(timer.current);
-    if (busy.current || !Object.keys(pending.current).length) return;
-    busy.current = true;
-    try {
-      while (Object.keys(pending.current).length) {
-        const batch = pending.current;
-        setStatus('Saving…');
-        await publishSlideFields(slug, batch, token.current);
-        const remaining = {};
-        for (const [id, fields] of Object.entries(pending.current)) {
-          for (const [key, value] of Object.entries(fields)) {
-            if (batch[id]?.[key] !== value) (remaining[id] ??= {})[key] = value;
-          }
-        }
-        pending.current = remaining;
-        storeDraft();
-      }
-      setStatus('Saved · deployment queued');
-    } catch (error) { setStatus(error.message + ' · edits pending'); }
-    finally { busy.current = false; }
-  }
-  function startEditing() {
-    if (!token.current) { setCredentialOpen(true); return; }
-    try { pending.current = JSON.parse(localStorage.getItem(draftKey)) || pending.current; } catch {}
-    setRevisions(previous => ({ ...previous, ...pending.current }));
-    setEditing(true);
-    setCredentialOpen(false);
-    save();
-  }
-  const count = slides?.length ?? 0;
+  const stageRef = useRef(null);
+
+  const count = slides.length;
+  const safeIndex = Math.min(index, Math.max(0, count - 1));
+
   useEffect(() => {
-    const navigate = (event) => {
-      if (event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
-      if (!step) return;
-      event.preventDefault();
-      setIndex(i => Math.max(0, Math.min(count - 1, i + step)));
+    setIndex(0);
+  }, [slug]);
+
+  useEffect(() => {
+    stageRef.current?.scrollTo({ top: 0, behavior: "auto" });
+  }, [safeIndex]);
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (
+        event.target instanceof HTMLTextAreaElement ||
+        event.target instanceof HTMLInputElement ||
+        event.target instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        navigate(`/projects/${slug}`);
+        return;
+      }
+
+      if (event.shiftKey) return;
+
+      const step = {
+        ArrowLeft: -1,
+        ArrowUp: -1,
+        PageUp: -1,
+        ArrowRight: 1,
+        ArrowDown: 1,
+        PageDown: 1,
+      }[event.key];
+
+      if (step) {
+        event.preventDefault();
+        setIndex((i) => Math.max(0, Math.min(count - 1, i + step)));
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        setIndex(0);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        setIndex(count - 1);
+      }
     };
-    window.addEventListener("keydown", navigate);
-    return () => window.removeEventListener("keydown", navigate);
-  }, [count]);
-  if (!count) return <Navigate to={`/projects/${slug}`} replace />;
-  const slide = slides[index];
-  const activeKey = selected.index === index ? selected.key : 'title';
-  function setting(key, fallback) {
-    return revisions[slide.id]?.[key] ?? slide.appearance?.[key] ?? fallback;
-  }
-  function change(key, value) {
-    setRevisions(prev => ({ ...prev, [slide.id]: { ...prev[slide.id], [key]: value } }));
-    pending.current = { ...pending.current, [slide.id]: { ...pending.current[slide.id], [key]: value } };
-    storeDraft();
-    setStatus('Changes pending…');
-    clearTimeout(timer.current);
-    timer.current = setTimeout(save, 1500);
-  }
-  function field(key, original, label) {
-    const value = revisions[slide.id]?.[key] ?? original;
-    const style = { color: setting('color/' + key, undefined) };
-    const level = setting('level/' + key, '');
-    if (!editing) return <span data-level={level} style={style}>{value}</span>;
-    return <textarea aria-label={label} data-level={level} style={style} value={value} rows={1}
-      onFocus={() => setSelected({ index, key })} onChange={event => change(key, event.target.value)} />;
-  }
-  const mediaStyle = { width: setting('mediaWidth', 100) + '%', justifySelf: 'center' };
-  function onSlideClick(event) {
-    if (editing || event.target.closest("a, button, details") || window.getSelection()?.toString()) return;
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [count, navigate, slug]);
+
+  if (!project || !count) return <Navigate to={`/projects/${slug}`} replace />;
+
+  const slide = slides[safeIndex];
+  const projectTitle = doc?.title || project.title;
+
+  function onStageClick(event) {
+    if (
+      event.target.closest("a, button, details, summary, video, iframe, input, textarea, select") ||
+      window.getSelection()?.toString()
+    ) {
+      return;
+    }
     const step = event.clientX < window.innerWidth / 2 ? -1 : 1;
-    setIndex(i => Math.max(0, Math.min(count - 1, i + step)));
+    setIndex((i) => Math.max(0, Math.min(count - 1, i + step)));
   }
+
   return (
-    <main className="project-slides" aria-label="Project presentation">
-      {editing && <div className="slide-editor-bar" aria-label="Slide editor">
-        <span>Editing</span>
-        <select aria-label="Selected text hierarchy" value={setting('level/' + activeKey, '')} onChange={e => change('level/' + activeKey, e.target.value)}>
-          <option value="">Default hierarchy</option>{['Title', 'Heading', 'Body', 'Caption'].map(level => <option key={level}>{level}</option>)}
-        </select>
-        <label>Color <input type="color" value={setting('color/' + activeKey, activeKey === 'label' ? '#0000ff' : '#202026')} onChange={e => change('color/' + activeKey, e.target.value)} /></label>
-        {(slide.video || slide.image) && <label>Image size <input type="range" min="30" max="100" value={setting('mediaWidth', 100)} onChange={e => change('mediaWidth', Number(e.target.value))} /> {setting('mediaWidth', 100)}%</label>}
-        <small role="status">{status}</small>
-        <button onClick={() => { save(); setEditing(false); }}>Done</button>
-      </div>}
-      <header><span>Annie Zhou</span><Link to={`/projects/${slug}`}>{revisions[slides[0].id]?.title ?? slides[0].title}</Link></header>
-      <section key={index} className={'slide-stage' + (index === 0 ? ' slide-cover' : '')} onClick={onSlideClick} aria-label={`Slide ${index + 1} of ${count}`}>
-        <div className="slide-copy">
-          <span className="slide-label">{field('label', slide.label, 'Label')}</span>
-          <h1>{field('title', slide.title, 'Title')}</h1>
-          {slide.body && <p>{field('body', slide.body, 'Body')}</p>}
-          {slide.role && <strong>{field('role', slide.role, 'Role')}</strong>}
-          {slide.links?.map((link, i) => editing ? <div key={link.url}>{field('link-' + i, link.label, 'Link text')}</div> : <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{field('link-' + i, link.label, 'Link text')}</a>)}
-        </div>
-        {slide.video ? <video style={mediaStyle} src={slide.video} poster={slide.poster} autoPlay muted loop playsInline /> :
-          slide.image && <img style={mediaStyle} src={slide.image} alt={slide.alt} />}
-        {slide.choices && <div>{slide.choices.map((choice, i) => <div key={i}><h2>{field('choice-' + i + '-title', choice.title, 'Option title')}</h2><p>{field('choice-' + i + '-body', choice.body, 'Option body')}</p></div>)}</div>}
-        {slide.quote && <figure><blockquote>{field('quote', slide.quote, 'Quote')}</blockquote><figcaption>{field('credit', slide.credit, 'Credit')}</figcaption></figure>}
+    <main className="project-slides" aria-label={`${projectTitle} presentation`}>
+      <header className="project-slides__header">
+        <Link className="project-slides__back" to={`/projects/${slug}`}>
+          <span aria-hidden="true">←</span> Back <kbd>Esc</kbd>
+        </Link>
+        <span className="project-slides__title">{projectTitle}</span>
+      </header>
+
+      <section
+        ref={stageRef}
+        key={slide.id}
+        className={`slide-stage slide-stage--${slide.kind}`}
+        onClick={onStageClick}
+        aria-label={`Slide ${safeIndex + 1} of ${count}`}
+      >
+        <article className="project-doc slide-doc">
+          {slide.kind === "cover" ? (
+            <div className={`slide-cover-grid${slide.heroBlock ? "" : " slide-cover-grid--single"}`}>
+              <div className="slide-cover-copy">
+                <header>
+                  <h1>{slide.title}</h1>
+                  {slide.subtitle ? <p>{slide.subtitle}</p> : null}
+                </header>
+                {slide.blocks.length ? <ContentBlocks blocks={slide.blocks} /> : null}
+              </div>
+              {slide.heroBlock ? (
+                <div className="slide-cover-media">
+                  <ContentBlocks blocks={[slide.heroBlock]} />
+                </div>
+              ) : null}
+            </div>
+          ) : (
+            <ContentBlocks blocks={slide.blocks} />
+          )}
+        </article>
       </section>
-      <footer><Link to={`/projects/${slug}`}>Back to project</Link><div className="slide-edit-controls">{!editing && status && <small role="status">{status}</small>}
-        {status.endsWith('edits pending') && <button onClick={() => setCredentialOpen(true)}>Reconnect</button>}
-        {credentialOpen && <form className="slide-publish-login" onSubmit={event => {
-          event.preventDefault(); token.current = event.currentTarget.elements.token.value.trim(); startEditing();
-        }}><label>GitHub token for publishing<input required name="token" type="password" autoComplete="off" autoFocus /></label>
-        <small>Use a fine-grained token with Contents write access to helloanniezhou/helloanniezhou. Edits publish automatically.</small>
-        <button>Start editing</button><button type="button" onClick={() => setCredentialOpen(false)}>Cancel</button></form>}{!editing && <button aria-pressed={editing} onClick={() => { if (editing) { save(); setEditing(false); } else startEditing(); }}>{editing ? 'Done' : 'Edit slides'}</button>}</div><nav aria-label="Slide navigation">
-        <button aria-label="Previous slide" disabled={index === 0} onClick={() => setIndex(index - 1)}>←</button>
-        <span aria-live="polite">{index + 1} / {count}</span>
-        <button aria-label="Next slide" disabled={index === count - 1} onClick={() => setIndex(index + 1)}>→</button>
-      </nav></footer>
+
+      <footer className="project-slides__footer">
+        <span className="project-slides__hint">← → navigate · Esc back</span>
+        <nav className="project-slides__nav" aria-label="Slide navigation">
+          <button
+            type="button"
+            aria-label="Previous slide"
+            disabled={safeIndex === 0}
+            onClick={() => setIndex((i) => Math.max(0, i - 1))}
+          >
+            ←
+          </button>
+          <span className="project-slides__counter" aria-live="polite">
+            {safeIndex + 1} / {count}
+          </span>
+          <button
+            type="button"
+            aria-label="Next slide"
+            disabled={safeIndex === count - 1}
+            onClick={() => setIndex((i) => Math.min(count - 1, i + 1))}
+          >
+            →
+          </button>
+        </nav>
+      </footer>
     </main>
   );
 }
