@@ -129,15 +129,6 @@
               "richText": [
                 { "text": "Rather than betting the entire product on one unvalidated vertical, we prototyped early and chose a platform anchored around people already creating with AI." }
               ]
-            },
-            {
-              "id": "thesis-quote",
-              "type": "quote",
-              "label": "Design Thesis",
-              "richText": [
-                { "text": "“A filmmaker might want to walk through a scene before shooting it. A developer might want to try out an idea for a game. Bring an idea, use the agent to build it, then step inside and try it.”" }
-              ],
-              "attribution": "Product direction for Project Genie’s first audience"
             }
           ]
         },
@@ -182,6 +173,15 @@
           ]
         }
       ]
+    },
+    {
+      "id": "thesis-quote",
+      "type": "quote",
+      "label": "Design Thesis",
+      "richText": [
+        { "text": "“A filmmaker might want to walk through a scene before shooting it. A developer might want to try out an idea for a game. Bring an idea, use the agent to build it, then step inside and try it.”" }
+      ],
+      "attribution": "Product direction for Project Genie’s first audience"
     },
     {
       "id": "spread-platform",
