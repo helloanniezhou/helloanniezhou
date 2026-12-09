@@ -19,7 +19,8 @@
 }
 
 .about-page h1.about-title,
-.about-page #projects-heading {
+.about-page #projects-heading,
+.about-page #archive-heading {
   font-family: inherit;
   font-size: var(--type-label);
   font-weight: 500;
