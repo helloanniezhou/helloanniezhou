@@ -42,6 +42,7 @@ function FeaturedProjectList({ blocks, headingId, title }) {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoverIndex, setHoverIndex] = useState(null);
+  const [isPinned, setIsPinned] = useState(false);
   const runwayRef = useRef(null);
   const stageRef = useRef(null);
 
@@ -51,27 +52,38 @@ function FeaturedProjectList({ blocks, headingId, title }) {
     if (!runway || !stage || !items.length) return;
 
     let rafId = 0;
+    let lastScrollY = window.scrollY;
 
     const update = () => {
       rafId = 0;
       const rect = runway.getBoundingClientRect();
+      const pinned = rect.top <= 1;
       const scrollable = Math.max(1, rect.height - window.innerHeight);
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
       const nextIndex = Math.min(items.length - 1, Math.floor(raw * items.length));
 
+      setIsPinned((prev) => (prev === pinned ? prev : pinned));
       setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex));
     };
 
-    const onScroll = () => {
+    const scheduleUpdate = () => {
       if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    const onScroll = () => {
+      if (window.scrollY !== lastScrollY) {
+        lastScrollY = window.scrollY;
+        setHoverIndex(null);
+      }
+      scheduleUpdate();
     };
 
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", scheduleUpdate);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [items.length]);
@@ -86,7 +98,7 @@ function FeaturedProjectList({ blocks, headingId, title }) {
       className="home-projects-runway"
       style={{ "--project-count": items.length }}
     >
-      <div ref={stageRef} className="home-projects-stage">
+      <div ref={stageRef} className={`home-projects-stage${isPinned ? " home-projects-stage--pinned" : ""}`}>
         <div className="home-projects-stage__list-col">
           {title && <h2 id={headingId}>{title}</h2>}
           <ul
