@@ -165,8 +165,8 @@
                   "type": "column",
                   "children": [
                     { "id": "step-2-label", "type": "label", "richText": [{ "text": "Step 02" }] },
-                    { "id": "step-2-title", "type": "paragraph", "richText": [{ "text": "Early-checkpoint prototyping", "bold": true }] },
-                    { "id": "step-2-body", "type": "paragraph", "richText": [{ "text": "Partnered with engineering to build an internal prototyping tool on an early research checkpoint. Testing concepts showed we had too little evidence to bet the whole product on one vertical." }] }
+                    { "id": "step-2-title", "type": "paragraph", "richText": [{ "text": "Internal prototyping tool", "bold": true }] },
+                    { "id": "step-2-body", "type": "paragraph", "richText": [{ "text": "Worked closely with engineers to use and shape an early internal prototyping tool on the latest model checkpoint—testing concepts firsthand and seeing we had too little evidence to bet the whole product on one vertical." }] }
                   ]
                 },
                 {
