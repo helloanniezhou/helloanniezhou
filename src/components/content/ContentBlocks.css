@@ -375,6 +375,10 @@
   font-weight: 600;
 }
 
+.md .content-column-list--cards .content-label + .content-p {
+  font-size: var(--tc-m);
+}
+
 /* 3-column orb / visual showcase */
 .md .content-column-list--orbs {
   display: grid;
@@ -610,6 +614,11 @@ article.project-doc .md blockquote.content-quote--featured p,
 .md .content-column-list--stack .content-p strong {
   color: var(--tc-black);
   font-weight: 600;
+}
+
+.md .content-column-list--stack .content-label + .content-p {
+  font-size: var(--tc-m);
+  line-height: 1.45;
 }
 
 .md .content-column-list--stack .content-figure,
