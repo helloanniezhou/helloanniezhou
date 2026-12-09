@@ -12,7 +12,11 @@ const PROJECT_PREVIEWS = {
   },
   "/projects/fitness-for-fitbit": {
     src: "/project-images/ask-health/HealthCoach_Inline.width-2000.format-webp.webp",
-    alt: "Fitbit & Pixel Watch Health Coach preview",
+    alt: "Google Health Coach preview",
+  },
+  "/projects/pixel-watch-3": {
+    src: "/project-images/fitness-for-fitbit/readiness-watch-only.png",
+    alt: "Pixel Watch 3 Daily Readiness preview",
   },
   "/projects/airwallex": {
     src: "/project-images/airwallex/341bef17e0358057b64ee383adc7093d.png",

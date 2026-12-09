@@ -24,7 +24,7 @@
       "richText": [
         {
           "type": "text",
-          "text": "Fitbit & Pixel Watch",
+          "text": "Google Health Coach",
           "bold": true,
           "italic": false,
           "strikethrough": false,
@@ -35,7 +35,47 @@
         },
         {
           "type": "text",
-          "text": " — Proposed and prototyped how AI could support fitness coaching within Fitbit’s health coach. Led the design of personalized fitness experiences on Pixel Watch 3. ",
+          "text": " — Proposed, prototyped, and led design for an AI-powered personal health coach grounded in wearable biometrics. ",
+          "bold": false,
+          "italic": false,
+          "strikethrough": false,
+          "underline": false,
+          "code": false,
+          "color": "default",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": "Read more ↗",
+          "bold": false,
+          "italic": false,
+          "strikethrough": false,
+          "underline": false,
+          "code": false,
+          "color": "default",
+          "href": "https://blog.google/products-and-platforms/devices/fitbit/personal-health-coach-public-preview/"
+        }
+      ],
+      "children": []
+    },
+    {
+      "id": "pixel-watch-3-home",
+      "type": "bulleted_list_item",
+      "richText": [
+        {
+          "type": "text",
+          "text": "Pixel Watch 3",
+          "bold": true,
+          "italic": false,
+          "strikethrough": false,
+          "underline": false,
+          "code": false,
+          "color": "default",
+          "href": "/projects/pixel-watch-3"
+        },
+        {
+          "type": "text",
+          "text": " — Led the end-to-end fitness and recovery experience across watch and mobile, including Daily Readiness, Cardio Load, and Structured Workouts. ",
           "bold": false,
           "italic": false,
           "strikethrough": false,

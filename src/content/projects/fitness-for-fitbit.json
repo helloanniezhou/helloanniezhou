@@ -1,5 +1,5 @@
 {
-  "title": "Google Health & Pixel Watch",
+  "title": "Google Health Coach",
   "blocks": [
     {
       "id": "health-overview-hero",
@@ -37,8 +37,8 @@
           "id": "health-meta-scope",
           "type": "column",
           "children": [
-            { "id": "health-meta-scope-label", "type": "label", "richText": [{ "text": "Scope" }] },
-            { "id": "health-meta-scope-val", "type": "paragraph", "richText": [{ "text": "Google Health Coach & Pixel Watch 3" }] }
+            { "id": "health-meta-scope-label", "type": "label", "richText": [{ "text": "Launch" }] },
+            { "id": "health-meta-scope-val", "type": "paragraph", "richText": [{ "text": "Public Preview · Oct 2025" }] }
           ]
         }
       ]
@@ -47,7 +47,7 @@
       "id": "health-overview-body",
       "type": "paragraph",
       "richText": [
-        { "text": "I led design across Google Health Coach and Pixel Watch 3 fitness, turning wearable data into everyday guidance. Starting from early AI fitness experiments in 2024, I managed 3 UX designers through AI prototyping, coaching evaluation, and public preview—alongside launching Daily Readiness and Structured Workouts on Pixel Watch 3." }
+        { "text": "I initiated and led design for Google Health Coach, managing 3 UX designers on an AI-powered personal coaching experience informed by wearable biometrics from Pixel Watch and Fitbit. My work spanned early AI fitness exploration, onboarding and chat design, coaching response evaluation, and AI prototyping education for designers." }
       ]
     },
     {
@@ -56,9 +56,7 @@
       "richText": [
         { "text": "Explore Personal Health Coach preview ↗", "href": "https://blog.google/products-and-platforms/devices/fitbit/personal-health-coach-public-preview/" },
         { "text": "   ·   " },
-        { "text": "Read Google Health Coach blog ↗", "href": "https://blog.google/products-and-platforms/products/google-health/google-health-coach/" },
-        { "text": "   ·   " },
-        { "text": "Pixel Watch 3 fitness ↗", "href": "https://blog.google/products-and-platforms/devices/pixel/google-pixel-watch-3/" }
+        { "text": "Read Google Health Coach blog ↗", "href": "https://blog.google/products-and-platforms/products/google-health/google-health-coach/" }
       ]
     },
     {
@@ -318,98 +316,6 @@
       ]
     },
     {
-      "id": "spread-pixel-watch",
-      "type": "column_list",
-      "layout": "spread",
-      "children": [
-        {
-          "id": "pixel-watch-left",
-          "type": "column",
-          "children": [
-            { "id": "pixel-watch-label", "type": "label", "richText": [{ "text": "04 · Pixel Watch 3" }] },
-            { "id": "pixel-watch-heading", "type": "heading_3", "richText": [{ "text": "Connecting recovery insights to structured training", "bold": true }] },
-            {
-              "id": "pixel-watch-intro",
-              "type": "paragraph",
-              "richText": [
-                { "text": "I partnered with PMs to define a shared long-term fitness vision across watch and mobile for Pixel Watch 3—and upskilled the team to prototype and test directly on wearable devices for realistic user feedback." }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "pixel-watch-right",
-          "type": "column",
-          "children": [
-            {
-              "id": "pixel-watch-stack",
-              "type": "column_list",
-              "layout": "stack",
-              "children": [
-                {
-                  "id": "pw-readiness",
-                  "type": "column",
-                  "children": [
-                    { "id": "pw-readiness-label", "type": "label", "richText": [{ "text": "Feature 01" }] },
-                    { "id": "pw-readiness-title", "type": "paragraph", "richText": [{ "text": "Daily Readiness & Cardio Load", "bold": true }] },
-                    { "id": "pw-readiness-body", "type": "paragraph", "richText": [{ "text": "Helps people understand how their body is recovering using HRV, resting heart rate, and recent sleep—alongside Cardio Load and Target Load to decide how much activity to aim for each day." }] },
-                    {
-                      "id": "pw-readiness-img",
-                      "type": "image",
-                      "url": "/project-images/fitness-for-fitbit/readiness-watch-only.png",
-                      "alt": "Daily Readiness and Cardio Load on Pixel Watch with its grey band",
-                      "caption": [{ "text": "Daily Readiness and Cardio Load on Pixel Watch 3." }]
-                    }
-                  ]
-                },
-                {
-                  "id": "pw-workouts",
-                  "type": "column",
-                  "children": [
-                    { "id": "pw-workouts-label", "type": "label", "richText": [{ "text": "Feature 02" }] },
-                    { "id": "pw-workouts-title", "type": "paragraph", "richText": [{ "text": "Structured Workouts", "bold": true }] },
-                    { "id": "pw-workouts-body", "type": "paragraph", "richText": [{ "text": "Build custom runs with warmups, intervals, cooldowns, and heart-rate or pace targets—with live audio and haptic cues guiding every segment." }] },
-                    {
-                      "id": "pw-workouts-img",
-                      "type": "image",
-                      "url": "/project-images/fitness-for-fitbit/340bef17e0358043a062ca8ec62b52d3.webp",
-                      "alt": "A structured interval run on mobile and the Pixel Watch workout builder",
-                      "caption": [{ "text": "Structured workouts: customizable segments across mobile and watch." }]
-                    }
-                  ]
-                },
-                {
-                  "id": "pw-analysis",
-                  "type": "column",
-                  "children": [
-                    { "id": "pw-analysis-label", "type": "label", "richText": [{ "text": "Feature 03" }] },
-                    { "id": "pw-analysis-title", "type": "paragraph", "richText": [{ "text": "In-workout guidance & post-run analysis", "bold": true }] },
-                    { "id": "pw-analysis-body", "type": "paragraph", "richText": [{ "text": "Live pacing cues during workouts followed by post-run form analysis comparing step cadence against each runner’s personal range." }] },
-                    {
-                      "id": "detail-gallery-2",
-                      "type": "image",
-                      "url": "/project-images/fitness-for-fitbit/341bef17e0358094807cd0561565890e.png",
-                      "alt": "Warmups, intervals, and cooldowns with live workout metrics.",
-                      "caption": [{ "text": "In-workout guidance" }],
-                      "maxWidth": "100%"
-                    },
-                    {
-                      "id": "health-38",
-                      "type": "image",
-                      "url": "/project-images/fitness-for-fitbit/341bef17e03580508f66c440a93874dd.png",
-                      "alt": "Post-run form analysis comparing step cadence against the user’s personal range",
-                      "caption": [{ "text": "Post-run running form analysis" }],
-                      "maxWidth": "100%"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "spread-health-impact",
       "type": "column_list",
       "layout": "spread",
@@ -418,13 +324,13 @@
           "id": "health-impact-left",
           "type": "column",
           "children": [
-            { "id": "health-impact-label", "type": "label", "richText": [{ "text": "05 · Launch & Impact" }] },
+            { "id": "health-impact-label", "type": "label", "richText": [{ "text": "04 · Launch & Impact" }] },
             { "id": "health-impact-heading", "type": "heading_3", "richText": [{ "text": "500,000+ users shaped the Health Coach preview", "bold": true }] },
             {
               "id": "health-impact-intro",
               "type": "paragraph",
               "richText": [
-                { "text": "The Personal Health Coach preview launched to eligible US Android Fitbit Premium users in October 2025. By May 2026, Google reported feedback from more than half a million users—alongside the global Pixel Watch 3 rollout." }
+                { "text": "The Personal Health Coach preview launched to eligible US Android Fitbit Premium users in October 2025. By May 2026, Google reported feedback from more than half a million users." }
               ]
             },
             {
@@ -461,8 +367,8 @@
                   "type": "column",
                   "children": [
                     { "id": "health-o2-label", "type": "label", "richText": [{ "text": "Outcome 02" }] },
-                    { "id": "health-o2-title", "type": "paragraph", "richText": [{ "text": "Durable AI & wearable craft", "bold": true }] },
-                    { "id": "health-o2-body", "type": "paragraph", "richText": [{ "text": "Gemini Live prototyping, cross-functional AI response rubrics, and on-device watch testing elevated quality across the design team." }] }
+                    { "id": "health-o2-title", "type": "paragraph", "richText": [{ "text": "Durable AI design craft", "bold": true }] },
+                    { "id": "health-o2-body", "type": "paragraph", "richText": [{ "text": "Gemini Live prototyping and cross-functional AI response rubrics elevated coaching quality and became lasting practices across the design team." }] }
                   ]
                 },
                 {
@@ -470,8 +376,8 @@
                   "type": "column",
                   "children": [
                     { "id": "health-o3-label", "type": "label", "richText": [{ "text": "Outcome 03" }] },
-                    { "id": "health-o3-title", "type": "paragraph", "richText": [{ "text": "Shipped across watch & mobile", "bold": true }] },
-                    { "id": "health-o3-body", "type": "paragraph", "richText": [{ "text": "Delivered Daily Readiness, Cardio Load, Structured Workouts, and Google Health Coach public preview end to end." }] }
+                    { "id": "health-o3-title", "type": "paragraph", "richText": [{ "text": "From experiment to public preview", "bold": true }] },
+                    { "id": "health-o3-body", "type": "paragraph", "richText": [{ "text": "Turned an early research-engineering prototype into Google Health’s flagship AI coaching preview across Fitbit." }] }
                   ]
                 }
               ]
