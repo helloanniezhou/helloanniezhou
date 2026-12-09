@@ -260,7 +260,7 @@
 
 /* Section eyebrow labels */
 .md .content-block.content-label {
-  margin: 2rem 0 0.1rem;
+  margin: 4rem 0 0.2rem;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -271,20 +271,25 @@
 
 .md .content-label + h3 {
   margin-top: 0;
+  margin-bottom: 0.5rem;
 }
 
 /* Video figure with caption */
 .md .content-video-wrap {
   width: 100%;
-  margin: 0.5rem 0 1rem;
+  margin: 1.25rem 0 2rem;
 }
 
 .md .content-video-figure {
   width: 100%;
-  margin: 0.65rem 0 1.25rem;
+  margin: 1.25rem 0 2.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.6rem;
+}
+
+.md .content-video-figure + .content-figure {
+  margin-top: 1.5rem;
 }
 
 .md .content-video-figure figcaption {
@@ -298,15 +303,15 @@
 .md .content-column-list--meta {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 0.5rem 0 0.75rem;
-  padding: 0.9rem 0;
+  gap: 1.25rem;
+  margin: 1.25rem 0 1.75rem;
+  padding: 1.25rem 0;
   border-top: 1px solid var(--tc-border);
   border-bottom: 1px solid var(--tc-border);
 }
 
 .md .content-column-list--meta .content-column > .content-blocks {
-  gap: 0.2rem;
+  gap: 0.25rem;
 }
 
 .md .content-column-list--meta .content-label {
@@ -326,8 +331,8 @@
 /* 2-column and 3-column editorial layouts */
 .md .content-column-list--cards {
   display: grid;
-  gap: 1.25rem 1.5rem;
-  margin: 0.85rem 0 1.35rem;
+  gap: 1.75rem 2rem;
+  margin: 1.5rem 0 2rem;
   align-items: start;
 }
 
@@ -348,11 +353,11 @@
 }
 
 .md .content-column-list--cards .content-column > .content-blocks {
-  gap: 0.35rem;
+  gap: 0.45rem;
 }
 
 .md .content-column-list--cards .content-label {
-  margin: 0 0 0.1rem;
+  margin: 0 0 0.15rem;
   font-size: 0.7rem;
 }
 
@@ -360,7 +365,7 @@
   margin: 0;
   font-size: 0.875rem;
   color: var(--tc-grey);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .md .content-column-list--cards .content-p:first-child strong,
@@ -373,15 +378,15 @@
 .md .content-column-list--orbs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin: 1rem 0 1.25rem;
+  gap: 1.5rem;
+  margin: 2rem 0 2.25rem;
   align-items: start;
 }
 
 .md .content-column-list--orbs .content-figure {
   margin: 0;
   text-align: center;
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .md .content-column-list--orbs .content-figure img {
@@ -395,15 +400,15 @@
 
 .md .content-column-list--orbs .content-figure figcaption {
   font-size: 0.825rem;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 /* Inline principle labels */
 .md .content-tags {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin: 0.75rem 0 1.15rem;
+  gap: 0.5rem;
+  margin: 1.5rem 0 1.75rem;
 }
 
 .md .content-tags__label {
@@ -420,7 +425,7 @@ article.project-doc .md ul.content-tags__list,
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 0.35rem 0.65rem;
+  gap: 0.45rem 0.65rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -451,9 +456,9 @@ article.project-doc .md blockquote.content-quote--featured,
 .md blockquote.content-quote--featured {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  margin: 1.15rem 0 1.35rem;
-  padding: 0.2rem 0 0.2rem 1.1rem;
+  gap: 0.55rem;
+  margin: 2rem 0 2.25rem;
+  padding: 0.35rem 0 0.35rem 1.25rem;
   border: 0;
   border-left: 2px solid var(--accent);
   background: transparent;
