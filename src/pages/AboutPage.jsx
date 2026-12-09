@@ -176,7 +176,7 @@ function AboutPage() {
   return (
     <article className="md about-page">
       <h1 className="about-title">
-        About Annie
+        About Annie Ye Zhou
         <svg className="about-title__look" viewBox="0 0 39 38" aria-hidden="true" focusable="false">
           <g className="look-open">
             <use href="/cursors/look.svg#left-outline" />
@@ -199,6 +199,11 @@ function AboutPage() {
       </p>
       <p className="intro-text intro-text--body" style={{ marginTop: "1rem" }}>
         I currently lead design for Project Genie at Google Labs, drawing on a background in human-centered design and a Harvard MBA.
+      </p>
+      <p className="intro-text intro-text--body" style={{ marginTop: "1rem" }}>
+        Feel free to reach out at{" "}
+        <a href="mailto:anniezhou.red@gmail.com">anniezhou.red@gmail.com</a> or connect with me on{" "}
+        <a href="https://www.linkedin.com/in/annieyezhou/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>.
       </p>
 
       {sections.filter((section) => section.blocks.length).map((section) => (

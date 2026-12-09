@@ -320,7 +320,7 @@ article.project-doc .md {
 .page.page--twocol {
   max-width: 92rem;
   margin: 0 auto;
-  padding: 1.73077rem 2.25rem clamp(5rem, 10vw, 8rem);
+  padding: 3.5rem 2.25rem clamp(5rem, 10vw, 8rem);
   align-items: stretch;
   box-sizing: border-box;
 }
@@ -336,10 +336,10 @@ article.project-doc .md {
 
   .tc-side {
     position: fixed;
-    top: 1.73077rem;
+    top: 3.5rem;
     width: calc(var(--sidebar-width) + 12px);
     box-sizing: border-box;
-    height: calc(100dvh - 3rem);
+    height: calc(100dvh - 5rem);
     padding: 4px 12px 12px 12px;
     margin: -4px 0 0 -12px;
   }
