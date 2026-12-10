@@ -50,7 +50,7 @@ function FeaturedProjectList({ blocks }) {
     return { block, href, media };
   });
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(null);
   const [hoverIndex, setHoverIndex] = useState(null);
   const runwayRef = useRef(null);
   const stageRef = useRef(null);
@@ -77,7 +77,9 @@ function FeaturedProjectList({ blocks }) {
       const rect = runway.getBoundingClientRect();
       const scrollable = Math.max(1, rect.height - window.innerHeight);
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
-      const nextIndex = Math.min(items.length - 1, Math.floor(raw * items.length));
+      const nextIndex = rect.top <= 1
+        ? Math.min(items.length - 1, Math.floor(raw * items.length))
+        : null;
 
       const viewport = listViewportRef.current;
       if (viewport) {
@@ -112,7 +114,7 @@ function FeaturedProjectList({ blocks }) {
   }, [items.length]);
 
   const currentIndex = hoverIndex ?? activeIndex;
-  const active = items[currentIndex] || items[0];
+  const active = items[currentIndex ?? 0] || items[0];
   if (!active) return null;
 
   return (

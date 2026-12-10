@@ -277,8 +277,8 @@
                       "autoPlay": true,
                       "muted": true,
                       "loop": true,
-                      "title": "Villa Giallo interactive world in Project Genie",
-                      "caption": [{ "text": "Villa Giallo", "bold": true }, { "text": " — an art-directed interactive mystery world." }]
+                      "controls": false,
+                      "title": "Villa Giallo interactive world in Project Genie"
                     }
                   ]
                 },

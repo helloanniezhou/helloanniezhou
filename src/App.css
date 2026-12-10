@@ -1,6 +1,8 @@
 :root {
   /* Align the pointer and canvas ink with the nib at the bottom-left tip. */
   --cursor-pen: url("/cursors/pen-small.svg") 0 20, auto;
+  --cursor-grab: url("/cursors/hand-grab.svg") 12 12, grab;
+  --cursor-grabbing: url("/cursors/hand-grabbing.svg") 12 12, grabbing;
 
   --surface-card: hsl(0 0% 100%);
   --tc-black: hsl(240 10% 12%);
@@ -26,6 +28,8 @@
 
 :root[data-theme="pink"] {
   --cursor-pen: url("/cursors/pen-small-pink.svg") 0 20, auto;
+  --cursor-grab: url("/cursors/hand-grab-pink.svg") 12 12, grab;
+  --cursor-grabbing: url("/cursors/hand-grabbing-pink.svg") 12 12, grabbing;
 
   --surface-card: #f1f1e9;
   --tc-black: #ed4832;

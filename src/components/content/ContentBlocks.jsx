@@ -124,7 +124,7 @@ function ContentBlock({ block }) {
           muted={block.muted === true}
           loop={block.loop === true}
           playsInline
-          controls
+          controls={block.controls !== false}
           aria-label={block.title || "Project video"}
         />
       </div>
