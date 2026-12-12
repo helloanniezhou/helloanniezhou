@@ -72,21 +72,30 @@
               "id": "health-problem-stack",
               "type": "column_list",
               "layout": "stack",
+              "align": "center",
               "children": [
                 {
-                  "id": "signal-watch",
-                  "type": "column",
+                  "id": "health-problem-signals",
+                  "type": "column_list",
+                  "layout": "cards-2",
+                  "align": "center",
                   "children": [
-                    { "id": "signal-watch-title", "type": "paragraph", "richText": [{ "text": "What the watch knows", "bold": true }] },
-                    { "id": "signal-watch-body", "type": "paragraph", "richText": [{ "text": "Continuous biometrics: HRV, resting heart rate, sleep stages, and cardio load." }] }
-                  ]
-                },
-                {
-                  "id": "signal-person",
-                  "type": "column",
-                  "children": [
-                    { "id": "signal-person-title", "type": "paragraph", "richText": [{ "text": "What the person knows", "bold": true }] },
-                    { "id": "signal-person-body", "type": "paragraph", "richText": [{ "text": "Real-life context: goals, travel, available equipment, energy, and time." }] }
+                    {
+                      "id": "signal-watch",
+                      "type": "column",
+                      "children": [
+                        { "id": "signal-watch-title", "type": "paragraph", "richText": [{ "text": "What the watch knows", "bold": true }] },
+                        { "id": "signal-watch-body", "type": "paragraph", "richText": [{ "text": "Continuous biometrics: HRV, resting heart rate, sleep stages, and cardio load." }] }
+                      ]
+                    },
+                    {
+                      "id": "signal-person",
+                      "type": "column",
+                      "children": [
+                        { "id": "signal-person-title", "type": "paragraph", "richText": [{ "text": "What the person knows", "bold": true }] },
+                        { "id": "signal-person-body", "type": "paragraph", "richText": [{ "text": "Real-life context: goals, travel, available equipment, energy, and time." }] }
+                      ]
+                    }
                   ]
                 },
                 {
@@ -130,7 +139,31 @@
                   "type": "column",
                   "children": [
                     { "id": "pivot-s1-title", "type": "paragraph", "richText": [{ "text": "Early AI fitness experiments", "bold": true }] },
-                    { "id": "pivot-s1-body", "type": "paragraph", "richText": [{ "text": "In 2024, while leading Pixel Watch 3 fitness strategy, I partnered with research engineers to prototype AI fitness plans grounded in real wearable data." }] }
+                    { "id": "pivot-s1-body", "type": "paragraph", "richText": [{ "text": "In 2024, while leading Pixel Watch 3 fitness strategy, I partnered with research engineers to prototype AI fitness experiences grounded in real wearable data—many of which became the backbone of the new AI coach:" }] },
+                    {
+                      "id": "pivot-s1-exp-running",
+                      "type": "bulleted_list_item",
+                      "richText": [
+                        { "text": "Running coaching: ", "bold": true },
+                        { "text": "Analyzes your running session metrics to help you improve pace, heart rate–based training, and form, while asking questions to collect qualitative feedback." }
+                      ]
+                    },
+                    {
+                      "id": "pivot-s1-exp-goals",
+                      "type": "bulleted_list_item",
+                      "richText": [
+                        { "text": "Goal setting: ", "bold": true },
+                        { "text": "A conversational flow to set your goal and get a tailored workout plan based on that goal and your recent biometrics." }
+                      ]
+                    },
+                    {
+                      "id": "pivot-s1-exp-feedback",
+                      "type": "bulleted_list_item",
+                      "richText": [
+                        { "text": "Subjective post-workout feedback: ", "bold": true },
+                        { "text": "A slider to log your effort after a workout, feeding back into goal setting to tailor your next advice." }
+                      ]
+                    }
                   ]
                 },
                 {

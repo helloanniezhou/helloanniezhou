@@ -381,6 +381,11 @@
   line-height: 1.45;
 }
 
+.md .content-column-list--center .content-column {
+  text-align: center;
+  align-items: center;
+}
+
 /* 3-column orb / visual showcase */
 .md .content-column-list--orbs {
   display: grid;
@@ -575,6 +580,10 @@ article.project-doc .md blockquote.content-quote--featured p,
 .md .content-column-list--spread .content-column-list--orbs,
 .md .content-column-list--spread .content-column-list--gallery {
   margin: 1.75rem 0 0;
+}
+
+.md .content-column-list--spread .content-column-list--cards {
+  margin: 0;
 }
 
 .md .content-column-list--spread .content-column-list--meta {

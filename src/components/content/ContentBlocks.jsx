@@ -246,8 +246,9 @@ function ContentBlock({ block }) {
                       : block.layout === "stack"
                         ? " content-column-list--stack"
                         : "";
+    const alignClass = block.align === "center" ? " content-column-list--center" : "";
     return (
-      <div className={`content-block content-column-list${layoutClass}`}>
+      <div className={`content-block content-column-list${layoutClass}${alignClass}`}>
         {block.children?.length ? <ContentBlocks blocks={block.children} /> : null}
       </div>
     );
