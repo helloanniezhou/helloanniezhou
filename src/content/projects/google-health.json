@@ -175,41 +175,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "id": "ask-health-gallery",
-              "type": "column_list",
-              "layout": "gallery",
-              "children": [
-                {
-                  "id": "ask-health-column-0",
-                  "type": "column",
-                  "children": [
-                    {
-                      "id": "health-11",
-                      "type": "image",
-                      "url": "/project-images/ask-health/HealthCoach_Inline.width-2000.format-webp.webp",
-                      "alt": "Fitbit dashboard with personalized sleep insights and an Ask Coach entry point",
-                      "caption": [{ "text": "Connecting sleep and recovery metrics with personalized coaching." }],
-                      "presentation": "phone-dashboard"
-                    }
-                  ]
-                },
-                {
-                  "id": "ask-health-column-1",
-                  "type": "column",
-                  "children": [
-                    {
-                      "id": "health-29",
-                      "type": "image",
-                      "url": "/project-images/ask-health/Ask_Coach.width-1000.format-webp.webp",
-                      "alt": "Ask Coach conversation starters for fitness plans, activity highlights, and sleep recovery",
-                      "caption": [{ "text": "Ask Coach: a conversational entry point to explore data and update plans." }],
-                      "presentation": "phone-chat"
-                    }
-                  ]
-                }
-              ]
             }
           ]
         }
@@ -257,7 +222,16 @@
                   "type": "column",
                   "children": [
                     { "id": "coach-onboarding-title", "type": "paragraph", "richText": [{ "text": "Designing the onboarding experience", "bold": true }] },
-                    { "id": "coach-onboarding-body", "type": "paragraph", "richText": [{ "text": "Designed onboarding so the coach summarizes your health snapshot upfront, asks a series of questions based on your interests, and builds a personalized plan for you." }] }
+                    { "id": "coach-onboarding-body", "type": "paragraph", "richText": [{ "text": "Designed onboarding so the coach summarizes your health snapshot upfront, asks a series of questions based on your interests, and builds a personalized plan for you." }] },
+                    {
+                      "id": "coach-onboarding-video",
+                      "type": "video",
+                      "url": "/project-images/ask-health/coachOnboarding.webm",
+                      "autoPlay": true,
+                      "muted": true,
+                      "loop": true,
+                      "title": "Google Health Coach onboarding experience"
+                    }
                   ]
                 },
                 {
@@ -265,7 +239,42 @@
                   "type": "column",
                   "children": [
                     { "id": "coach-evals-title", "type": "paragraph", "richText": [{ "text": "Designing the coach", "bold": true }] },
-                    { "id": "coach-evals-body", "type": "paragraph", "richText": [{ "text": "Authored the CUJs with our UX writer, advocated for a human eval program, and co-led golden response standards to deliver readable, useful coaching responses." }] }
+                    { "id": "coach-evals-body", "type": "paragraph", "richText": [{ "text": "Authored the CUJs with our UX writer, advocated for a human eval program, and co-led golden response standards to deliver readable, useful coaching responses." }] },
+                    {
+                      "id": "ask-health-gallery",
+                      "type": "column_list",
+                      "layout": "gallery",
+                      "children": [
+                        {
+                          "id": "ask-health-column-0",
+                          "type": "column",
+                          "children": [
+                            {
+                              "id": "health-11",
+                              "type": "image",
+                              "url": "/project-images/ask-health/HealthCoach_Inline.width-2000.format-webp.webp",
+                              "alt": "Fitbit dashboard with personalized sleep insights and an Ask Coach entry point",
+                              "caption": [{ "text": "Connecting sleep and recovery metrics with personalized coaching." }],
+                              "presentation": "phone-dashboard"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "ask-health-column-1",
+                          "type": "column",
+                          "children": [
+                            {
+                              "id": "health-29",
+                              "type": "image",
+                              "url": "/project-images/ask-health/Ask_Coach.width-1000.format-webp.webp",
+                              "alt": "Ask Coach conversation starters for fitness plans, activity highlights, and sleep recovery",
+                              "caption": [{ "text": "Ask Coach: a conversational entry point to explore data and update plans." }],
+                              "presentation": "phone-chat"
+                            }
+                          ]
+                        }
+                      ]
+                    }
                   ]
                 },
                 {
