@@ -21,7 +21,7 @@ export function PersonalProjectList({ heading: Heading = "h2" }) {
 export default function PersonalProjectsPage() {
   return (
     <article className="md personal-page">
-      <h1>Personal projects</h1>
+      <h1>Side projects</h1>
       <PersonalProjectList />
     </article>
   );

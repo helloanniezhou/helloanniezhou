@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/side-projects", "destination": "/index.html" },
     {
       "source": "/((?!calendar[.]html|api/|assets/|cursors/|project-images/|side-projects/|@vite|@id|@fs|src/|node_modules/).*)",
       "destination": "/index.html"

@@ -25,6 +25,8 @@
   display: grid;
   grid-template-columns: min(48%, 440px) minmax(0, 1fr);
   align-items: center;
+  position: relative;
+  isolation: isolate;
   width: min(100%, 860px);
   gap: clamp(24px, 3vw, 48px);
   color: inherit;
@@ -63,22 +65,27 @@
   text-wrap: pretty;
 }
 
-.md .personal-project:is(:hover, :focus-visible) img {
-  border-color: #c7c7c7;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+.md a.personal-project::before {
+  content: "";
+  position: absolute;
+  inset: clamp(-20px, -2vw, -12px);
+  z-index: -1;
+  border-radius: 20px;
+  background: var(--accent);
+  opacity: 0;
+}
+
+.md a.personal-project:is(:hover, :focus-visible)::before {
+  opacity: 0.07;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .personal-project img {
-    transition: transform 220ms ease-out, box-shadow 220ms ease-out, border-color 220ms ease-out;
+  .md a.personal-project::before {
+    transition: opacity 180ms ease;
   }
 
   .md .personal-project :is(h2, h3) {
     transition: color 180ms ease;
-  }
-
-  .md .personal-project:is(:hover, :focus-visible) img {
-    transform: translateY(-4px);
   }
 }
 

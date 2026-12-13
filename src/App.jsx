@@ -110,7 +110,8 @@ function App() {
           <Route element={<TwoColumnLayout />}>
             <Route path="/" element={<AboutPage />} />
             <Route path="/about" element={<Navigate to="/" replace />} />
-            <Route path="/personal-projects" element={<PersonalProjectsPage />} />
+            <Route path="/side-projects" element={<PersonalProjectsPage />} />
+            <Route path="/personal-projects" element={<Navigate to="/side-projects" replace />} />
             <Route path="/resume" element={<ResumePage />} />
             <Route path="/artwork" element={<ArtworkPage />} />
             <Route path="/design-system" element={<DesignSystemPage />} />

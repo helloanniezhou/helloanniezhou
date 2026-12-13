@@ -259,7 +259,7 @@ function AboutPage() {
         </section>
       )}
       <section id="side-projects" className="about-projects-section" aria-labelledby="side-projects-heading">
-        <h2 id="side-projects-heading">Personal projects</h2>
+        <h2 id="side-projects-heading">Side projects</h2>
         <PersonalProjectList heading="h3" />
       </section>
     </article>
