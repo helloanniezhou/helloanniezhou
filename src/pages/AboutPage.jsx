@@ -1,4 +1,3 @@
-import { PersonalProjectList } from "./PersonalProjectsPage";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import RichText from "../components/content/RichText";
@@ -206,8 +205,8 @@ function AboutPage() {
 
   useLayoutEffect(() => {
     const sectionId = location.hash.slice(1);
-    if (!["projects", "archive", "side-projects"].includes(sectionId)) return;
-    document.getElementById(sectionId === "archive" ? "projects" : sectionId)?.scrollIntoView({ behavior: "auto", block: "start" });
+    if (!["projects", "archive"].includes(sectionId)) return;
+    document.getElementById("projects")?.scrollIntoView({ behavior: "auto", block: "start" });
   }, [location.pathname, location.hash]);
 
   return (
@@ -258,10 +257,6 @@ function AboutPage() {
           <FeaturedProjectList blocks={projectBlocks} />
         </section>
       )}
-      <section id="side-projects" className="about-projects-section" aria-labelledby="side-projects-heading">
-        <h2 id="side-projects-heading">Side projects</h2>
-        <PersonalProjectList heading="h3" />
-      </section>
     </article>
   );
 }
