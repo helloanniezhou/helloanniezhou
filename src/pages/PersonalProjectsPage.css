@@ -23,8 +23,10 @@
 
 .md a.personal-project {
   display: grid;
-  width: min(100%, 440px);
-  gap: 1rem;
+  grid-template-columns: min(48%, 440px) minmax(0, 1fr);
+  align-items: center;
+  width: min(100%, 860px);
+  gap: clamp(24px, 3vw, 48px);
   color: inherit;
   text-decoration: none;
 }
@@ -49,7 +51,7 @@
   text-wrap: balance;
 }
 
-.personal-project:is(:hover, :focus-visible) :is(h2, h3) {
+.md .personal-project:is(:hover, :focus-visible) :is(h2, h3) {
   color: var(--accent);
 }
 
@@ -59,4 +61,31 @@
   line-height: 1.5;
   margin: 0;
   text-wrap: pretty;
+}
+
+.md .personal-project:is(:hover, :focus-visible) img {
+  border-color: #c7c7c7;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .personal-project img {
+    transition: transform 220ms ease-out, box-shadow 220ms ease-out, border-color 220ms ease-out;
+  }
+
+  .md .personal-project :is(h2, h3) {
+    transition: color 180ms ease;
+  }
+
+  .md .personal-project:is(:hover, :focus-visible) img {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .md a.personal-project {
+    grid-template-columns: 1fr;
+    width: min(100%, 440px);
+    gap: 1rem;
+  }
 }
