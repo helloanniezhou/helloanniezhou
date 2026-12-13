@@ -23,9 +23,8 @@
 
 .md a.personal-project {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 1.25rem clamp(2rem, 4vw, 4rem);
-  align-items: center;
+  width: min(100%, 440px);
+  gap: 1rem;
   color: inherit;
   text-decoration: none;
 }
@@ -34,17 +33,19 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 2px;
+  box-sizing: border-box;
+  border: 1px solid #dedede;
+  border-radius: 12px;
 }
 
 .md .personal-project :is(h2, h3) {
   font-family: inherit;
   text-transform: none;
-  font-size: var(--tc-l);
+  font-size: var(--type-project);
   line-height: 1.22;
   font-weight: 500;
   letter-spacing: -0.02em;
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.35rem;
   text-wrap: balance;
 }
 
@@ -58,8 +59,4 @@
   line-height: 1.5;
   margin: 0;
   text-wrap: pretty;
-}
-
-@media (max-width: 760px) {
-  .md a.personal-project { grid-template-columns: 1fr; }
 }

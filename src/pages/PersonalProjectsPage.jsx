@@ -5,12 +5,12 @@ export function PersonalProjectList({ heading: Heading = "h2" }) {
   return (
     <ul className="personal-projects">
       <li>
-        <a href="/calendar.html" className="personal-project">
-          <img src="/side-projects/ai-2026.webp" width="492" height="420"
-            alt="A man naps in the garden while his shadow keeps typing." />
+        <a href="/calendar.html" className="personal-project" target="_blank" rel="noopener" aria-label="AI yearbook (opens in a new tab)">
+          <img src="/side-projects/ai-yearbook.jpg" width="960" height="640"
+            alt="The yearbook open to January 29, the day Project Genie launched." />
           <div>
             <Heading>AI yearbook</Heading>
-            <p>I paired 79 AI releases with surreal images to ask whether doing more made life better in 2026.</p>
+            <p>Scroll through 2026, one AI release at a time.</p>
           </div>
         </a>
       </li>
