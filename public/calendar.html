@@ -466,7 +466,7 @@ body {
   #calendar-scroll { width: 100%; }
 }
 
-.finale {
+.question-page {
   position: relative;
   min-height: 100dvh;
   display: grid;
@@ -475,7 +475,8 @@ body {
   outline: none;
 }
 
-.finale p {
+.question-page p {
+  text-wrap: balance;
   font-size: clamp(18px, min(6.6vw, 6svh), 48px);
   line-height: 1.14;
   font-weight: 500;
@@ -561,7 +562,33 @@ body {
   padding-block: clamp(8px, 2svh, 24px);
 }
 
-.release-story.is-current { visibility: visible; }
+.release-story.is-current, .question-page.reflection.is-current { visibility: visible; }
+
+.question-page.reflection {
+  visibility: hidden;
+  position: absolute;
+  inset: 0 auto auto 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 1200px);
+  pointer-events: none;
+}
+
+.day-content.reflecting .day-header { visibility: hidden; }
+.day-content.reflecting .day-footer { position: relative; }
+.opening button { cursor: pointer; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reflection.is-current { animation: settle 260ms ease-out; }
+  .finale.in-view .finale-actions {
+    animation: settle 350ms 900ms both;
+  }
+  .finale .finale-actions:focus-within { animation: none; }
+}
+
+@keyframes settle {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
 .release-story .print {
   width: 100%;
@@ -1057,6 +1084,12 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
 <body>
   <main>
+    <section class="opening question-page" aria-label="Introduction">
+      <p>What did AI change<br>in an ordinary day?</p>
+      <div class="finale-actions">
+        <button id="begin-year" type="button">Scroll to begin ↓</button>
+      </div>
+    </section>
     <section id="calendar-scroll" aria-label="AI releases in 2026" tabindex="-1">
       <div class="calendar-page">
         <div class="day-content">
@@ -1073,15 +1106,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
           <div id="impact"></div>
           <div class="day-footer">
             <div class="date-controls" aria-label="Browse the year" role="group">
-              <button id="previous-date" aria-label="Previous release">←</button>
-              <button id="next-date" aria-label="Next release">→</button>
+              <button id="previous-date" aria-label="Previous page">←</button>
+              <button id="next-date" aria-label="Next page">→</button>
             </div>
             <button id="skip-to-end">Skip to the end ↓</button>
           </div>
         </div>
       </div>
     </section>
-    <section class="finale" aria-label="What we do next" tabindex="-1">
+    <section class="finale question-page" aria-label="What we do next" tabindex="-1">
           <p>With all you could do this year,<br>did life get better?</p>
           <div class="finale-actions">
             <button type="button" id="return-from-finale">↑ Return to calendar</button>
@@ -1120,7 +1153,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 9,
     "snippet": "Claude could sort files and draft documents in a folder you shared.",
     "headline": "Give Claude a folder to organize",
-    "humanImpact": "Hand off the first draft."
+    "humanImpact": "Turn a folder of notes into a first draft."
   },
   {
     "date": "2026-01-14",
@@ -1135,7 +1168,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 2,
     "snippet": "Gemini could draw on your Gmail and Google Photos in a single answer.",
     "headline": "Get one answer from Gmail and Google Photos",
-    "humanImpact": "Find that detail you half remember."
+    "humanImpact": "Find the flight number buried in your inbox."
   },
   {
     "date": "2026-01-15",
@@ -1360,7 +1393,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 15,
     "snippet": "Music generation came to Gemini, complete with lyrics.",
     "headline": "Make a song with lyrics in Gemini",
-    "humanImpact": "Turn a memory into a song."
+    "humanImpact": "Turn a family photo into a song."
   },
   {
     "date": "2026-02-19",
@@ -1828,7 +1861,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 35,
     "snippet": "A new flagship for research and programming across multiple tools.",
     "headline": "Research and write code across several tools",
-    "humanImpact": "Hand off the paperwork."
+    "humanImpact": "Let AI fill out the forms."
   },
   {
     "date": "2026-09-08",
@@ -2231,7 +2264,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 47,
     "snippet": "OpenAI added native audio and video understanding to its flagship model.",
     "headline": "GPT gains native audio and video understanding",
-    "humanImpact": "Ask a recording a question."
+    "humanImpact": "Ask a recording what you missed."
   }
 ];
 </script><script>"use strict";
@@ -2357,8 +2390,22 @@ function adjacentReleaseSlide(dir) {
   return slides[selection.index + dir];
 }
 
+// Fade the previous print over the new one. Copy switches immediately.
+let printFade;
+function crossfadePrint(previous, next) {
+  printFade?.cancel();
+  if (!previous?.release || !next.release || reduceMotion.matches || navigating) return;
+  const print = previous.story.querySelector(".print");
+  printFade = print.animate([
+    { opacity: 1, visibility: "visible", zIndex: 1 },
+    { opacity: 0, visibility: "visible", zIndex: 1 },
+  ], { duration: 180, easing: "ease-out" });
+}
+
 function selectSlide(slide) {
   if (selection === slide) return;
+  crossfadePrint(selection, slide);
+  calendarContent.classList.toggle("reflecting", !slide.release);
   selection?.story.classList.remove("is-current");
   slide.story.classList.add("is-current");
   const previousDay = selection?.day;
@@ -2383,8 +2430,26 @@ function selectSlide(slide) {
   previousDate.disabled = !adjacentReleaseSlide(-1);
   nextDate.disabled = !adjacentReleaseSlide(1);
 
-  const hash = "#" + slide.release.id;
-  if (location.hash !== hash) history.replaceState(null, "", hash);
+  const hash = "#" + slide.id;
+  if (calendar.getBoundingClientRect().top <= 0.5 && location.hash !== hash) history.replaceState(null, "", hash);
+}
+
+const reflections = [
+  ["January – March", "You could walk inside a photo.", "Whose face would you look for?"],
+  ["April – June", "A first draft could be ready by morning.", "What would you still write by hand?"],
+  ["July – September", "You could hand off the paperwork.", "Who got the time you saved?"],
+];
+
+function addReflection(quarter) {
+  const [period, memory, question] = reflections[quarter];
+  const story = document.createElement("article");
+  story.className = "reflection question-page";
+  story.setAttribute("aria-label", period);
+  const line = document.createElement("p");
+  line.append(memory, document.createElement("br"), question);
+  story.append(line);
+  impact.append(story);
+  slides.push({ id: "reflection-" + (quarter + 1), story, day: slides.at(-1).day, index: slides.length });
 }
 
 function renderCalendar() {
@@ -2396,6 +2461,7 @@ function renderCalendar() {
 
   const calendarFragment = document.createDocumentFragment();
   for (let month = 0; month < 12; month++) {
+    if (month > 0 && month % 3 === 0) addReflection(month / 3 - 1);
     const row = document.createElement("div");
     const initial = document.createElement("b");
     initial.textContent = monthFormat.format(new Date(2026, month, 1))[0];
@@ -2429,7 +2495,7 @@ function renderCalendar() {
       for (const release of releases) {
         const story = releaseStory(release);
         impact.append(story);
-        slides.push({ day: entry, release, story, index: slides.length });
+        slides.push({ id: release.id, day: entry, release, story, index: slides.length });
       }
       const inks = [...new Set(releases.map(release => categoryColors[releaseCategory(release)]))];
       const segments = inks.map((ink, i) =>
@@ -2446,18 +2512,36 @@ function renderCalendar() {
 // Native scroll momentum can carry a gesture across multiple releases.
 const calendar = document.getElementById("calendar-scroll");
 const pixelsPerRelease = 240;
+const pixelsPerReflection = 1080;
+const opening = document.querySelector(".opening");
+
+function layoutStops() {
+  let distance = 0;
+  for (const slide of slides) {
+    slide.offset = distance;
+    distance += slide.release ? pixelsPerRelease : pixelsPerReflection;
+  }
+  calendar.style.setProperty("--scroll-distance", distance + "px");
+}
 
 function followScroll() {
-  const distance = Math.max(0, -calendar.getBoundingClientRect().top);
-  const index = Math.min(slides.length - 1, Math.floor(distance / pixelsPerRelease));
-  selectSlide(slides[index]);
+  const distance = Math.round(-calendar.getBoundingClientRect().top);
+  if (distance < 0) {
+    if (location.hash) history.replaceState(null, "", location.href.split("#")[0]);
+    if (selection) return;
+  }
+  const slide = slides.findLast(item => item.offset <= distance) ?? slides[0];
+  if (selection === slide && distance >= 0 && !location.hash) {
+    history.replaceState(null, "", "#" + slide.id);
+  }
+  selectSlide(slide);
 }
 
 function goToSlide(index) {
   const slide = slides[index];
   if (!slide) return;
   const top = window.scrollY + calendar.getBoundingClientRect().top;
-  window.scrollTo(0, top + index * pixelsPerRelease);
+  window.scrollTo(0, Math.round(top + slide.offset));
   selectSlide(slide);
 }
 
@@ -2509,6 +2593,11 @@ nextDate.addEventListener("click", () => {
 document.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
   if (miniCalendar.contains(event.target)) return;
+  if (event.key === "ArrowRight" && calendar.getBoundingClientRect().top > 1) {
+    event.preventDefault();
+    beginYear();
+    return;
+  }
   if (event.key === "ArrowLeft") {
     const prev = adjacentReleaseSlide(-1);
     if (prev) { event.preventDefault(); goToSlide(prev.index); }
@@ -2532,7 +2621,7 @@ async function transitionTo(destination, navigate) {
   }
 
   const forward = destination === finale;
-  const origin = forward ? calendarContent : finale;
+  const origin = forward ? calendarContent : (opening.getBoundingClientRect().bottom > 1 ? opening : finale);
   const distance = forward ? 18 : -18;
   const resting = { opacity: 1, transform: "translateY(0)" };
   navigating = true;
@@ -2576,14 +2665,26 @@ function returnToCalendar(index) {
 returnFromFinale.addEventListener("click", () => returnToCalendar(returnIndex ?? slides.length - 1));
 restartYear.addEventListener("click", () => returnToCalendar(0));
 
+function beginYear() {
+  transitionTo(calendarContent, () => {
+    goToSlide(0);
+    calendar.focus({ preventScroll: true });
+  });
+}
+document.getElementById("begin-year").addEventListener("click", beginYear);
+
 function openHashRelease() {
-  const match = slides.find(s => s.release.id === location.hash.slice(1));
+  const match = slides.find(s => s.id === location.hash.slice(1));
   if (match) goToSlide(match.index);
   else followScroll();
 }
 
+new IntersectionObserver(([entry]) => {
+  finale.classList.toggle("in-view", entry.isIntersecting && entry.intersectionRatio >= 0.6);
+}, { threshold: 0.6 }).observe(finale);
+
 renderCalendar();
-calendar.style.setProperty("--scroll-distance", slides.length * pixelsPerRelease + "px");
+layoutStops();
 openHashRelease();
 window.addEventListener("hashchange", openHashRelease);
 window.addEventListener("scroll", () => {
