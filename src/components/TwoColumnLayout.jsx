@@ -17,6 +17,11 @@ export default function TwoColumnLayout() {
           </NavLink>
         </div>
         <div className="tc-stack">
+          <NavLink to="/personal-projects" className={linkClass}>
+            Personal projects
+          </NavLink>
+        </div>
+        <div className="tc-stack">
           <NavLink to="/resume" className={linkClass}>
             Resume
           </NavLink>

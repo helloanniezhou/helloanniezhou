@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation, useParams } from "react-router-do
 import { Analytics } from "@vercel/analytics/react";
 import TwoColumnLayout from "./components/TwoColumnLayout";
 import AboutPage from "./pages/AboutPage";
+import PersonalProjectsPage from "./pages/PersonalProjectsPage";
 import ArtworkPage from "./pages/ArtworkPage";
 import ResumePage from "./pages/ResumePage";
 import CrmPage from "./pages/CrmPage";
@@ -109,6 +110,7 @@ function App() {
           <Route element={<TwoColumnLayout />}>
             <Route path="/" element={<AboutPage />} />
             <Route path="/about" element={<Navigate to="/" replace />} />
+            <Route path="/personal-projects" element={<PersonalProjectsPage />} />
             <Route path="/resume" element={<ResumePage />} />
             <Route path="/artwork" element={<ArtworkPage />} />
             <Route path="/design-system" element={<DesignSystemPage />} />

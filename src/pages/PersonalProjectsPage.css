@@ -1,0 +1,65 @@
+.md.personal-page {
+  width: 100%;
+  max-width: none;
+}
+
+.md.personal-page h1 {
+  margin: 0 0 2.5rem;
+  line-height: 1.2;
+  font-family: inherit;
+  text-transform: none;
+  font-size: var(--type-label);
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.md .personal-projects {
+  display: grid;
+  gap: 4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.md a.personal-project {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.25rem clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.personal-project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.md .personal-project :is(h2, h3) {
+  font-family: inherit;
+  text-transform: none;
+  font-size: var(--tc-l);
+  line-height: 1.22;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+
+.personal-project:is(:hover, :focus-visible) :is(h2, h3) {
+  color: var(--accent);
+}
+
+.md .personal-project p {
+  color: var(--tc-grey);
+  font-size: var(--tc-m);
+  line-height: 1.5;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .md a.personal-project { grid-template-columns: 1fr; }
+}

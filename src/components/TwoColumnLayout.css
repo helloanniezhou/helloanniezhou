@@ -327,7 +327,7 @@ article.project-doc .md {
 
 @media (min-width: 1025px) {
   .tc {
-    --sidebar-width: 7rem;
+    --sidebar-width: 9.5rem;
   }
 
   .tc-body {
@@ -337,7 +337,7 @@ article.project-doc .md {
   .tc-side {
     position: fixed;
     top: 3.5rem;
-    width: calc(var(--sidebar-width) + 12px);
+    width: calc(var(--sidebar-width) + 1.5rem + 12px);
     box-sizing: border-box;
     height: calc(100dvh - 5rem);
     padding: 4px 12px 12px 12px;

@@ -1,3 +1,4 @@
+import { PersonalProjectList } from "./PersonalProjectsPage";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import RichText from "../components/content/RichText";
@@ -258,20 +259,8 @@ function AboutPage() {
         </section>
       )}
       <section id="side-projects" className="about-projects-section" aria-labelledby="side-projects-heading">
-        <h2 id="side-projects-heading">Side projects</h2>
-        <div className="home-project calendar-project">
-          <div>
-            <div className="home-project__header">
-              <h3>
-                <a href="/side-projects/ai-2026.html">A year in what people could do with AI</a>
-              </h3>
-              <span className="home-project__year">2026</span>
-            </div>
-            <p>I paired 69 AI releases with surreal images and a sentence about what each one let people do. Scroll through the year, one day at a time.</p>
-          </div>
-          <img src="/side-projects/ai-2026.webp" width="492" height="420" loading="lazy"
-            alt="A man naps in the garden while his shadow keeps typing." />
-        </div>
+        <h2 id="side-projects-heading">Personal projects</h2>
+        <PersonalProjectList heading="h3" />
       </section>
     </article>
   );
