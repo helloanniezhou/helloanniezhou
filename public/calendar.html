@@ -2363,6 +2363,11 @@ function selectSlide(slide) {
   slide.story.classList.add("is-current");
   const previousDay = selection?.day;
   selection = slide;
+  // Schedule once per arrival, so returning from the question stays on the release.
+  clearTimeout(finaleTimer);
+  if (slide === slides.at(-1) && !navigating) {
+    finaleTimer = setTimeout(showFinale, finalReadingTime);
+  }
   const { day } = slide;
   if (previousDay !== day) {
     if (previousDay) {
@@ -2515,6 +2520,9 @@ document.addEventListener("keydown", event => {
 
 const calendarContent = document.querySelector(".day-content");
 let navigating = false;
+const finalReadingTime = 3000;
+let finaleTimer;
+let previousScrollY = window.scrollY;
 
 async function transitionTo(destination, navigate) {
   if (navigating) return;
@@ -2545,16 +2553,20 @@ async function transitionTo(destination, navigate) {
   }
 }
 
-skipToEnd.addEventListener("click", () => {
+function showFinale() {
+  clearTimeout(finaleTimer);
   const index = selection.index;
   transitionTo(finale, () => {
     returnIndex = index;
     finale.scrollIntoView();
     finale.focus({ preventScroll: true });
   });
-});
+}
+
+skipToEnd.addEventListener("click", showFinale);
 
 function returnToCalendar(index) {
+  clearTimeout(finaleTimer);
   transitionTo(calendarContent, () => {
     goToSlide(index);
     selection.day.button.focus({ preventScroll: true });
@@ -2575,7 +2587,10 @@ calendar.style.setProperty("--scroll-distance", slides.length * pixelsPerRelease
 openHashRelease();
 window.addEventListener("hashchange", openHashRelease);
 window.addEventListener("scroll", () => {
-  if (finale.getBoundingClientRect().top >= innerHeight) returnIndex = undefined;
+  const questionTop = finale.getBoundingClientRect().top;
+  if (questionTop >= innerHeight) returnIndex = undefined;
+  if (window.scrollY < previousScrollY || questionTop <= 1) clearTimeout(finaleTimer);
+  previousScrollY = window.scrollY;
   followScroll();
 }, { passive: true });
 </script></body>
