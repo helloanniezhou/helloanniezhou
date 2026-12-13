@@ -65,6 +65,7 @@
 
 .about-page h1.about-title,
 .about-page #projects-heading,
+.about-page #side-projects-heading,
 .about-page #archive-heading {
   font-family: inherit;
   font-size: var(--type-label);
@@ -370,3 +371,27 @@
   }
 }
 
+
+.calendar-project {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 1.5rem 3.5rem;
+}
+
+.calendar-project a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.calendar-project img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .calendar-project { grid-template-columns: 1fr; }
+}
