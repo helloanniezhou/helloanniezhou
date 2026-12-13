@@ -116,8 +116,16 @@ function ContentBlock({ block }) {
   if (t === "video") {
     if (!block.url) return null;
     const isFile = /\.(mp4|webm|ogg|mov)(?:[?#]|$)/i.test(block.url);
+    const hasMaxWidth = block.maxWidth != null;
+    const wrapperStyle = hasMaxWidth ? { maxWidth: cssDimension(block.maxWidth) } : undefined;
+    const videoContainerStyle =
+      block.aspectRatio != null ? { aspectRatio: String(block.aspectRatio) } : undefined;
+    const isNatural = isFile && (block.aspectRatio === "auto" || hasMaxWidth);
     const media = isFile ? (
-      <div className="content-video">
+      <div
+        className={`content-video${isNatural ? " content-video--natural" : ""}`}
+        style={videoContainerStyle}
+      >
         <video
           src={block.url}
           autoPlay={block.autoPlay === true}
@@ -129,7 +137,7 @@ function ContentBlock({ block }) {
         />
       </div>
     ) : (
-      <div className="content-video">
+      <div className="content-video" style={videoContainerStyle}>
         <iframe
           src={block.url}
           title={block.title || "Project video"}
@@ -141,7 +149,10 @@ function ContentBlock({ block }) {
     );
     if (block.caption?.length) {
       return (
-        <figure className="content-block content-video-figure">
+        <figure
+          className={`content-block content-video-figure${hasMaxWidth ? " content-video-figure--constrained" : ""}`}
+          style={wrapperStyle}
+        >
           {media}
           <figcaption>
             <RichText runs={block.caption} />
@@ -149,7 +160,14 @@ function ContentBlock({ block }) {
         </figure>
       );
     }
-    return <div className="content-block content-video-wrap">{media}</div>;
+    return (
+      <div
+        className={`content-block content-video-wrap${hasMaxWidth ? " content-video-wrap--constrained" : ""}`}
+        style={wrapperStyle}
+      >
+        {media}
+      </div>
+    );
   }
 
   if (t === "image") {

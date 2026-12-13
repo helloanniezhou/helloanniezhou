@@ -145,7 +145,7 @@
                       "type": "bulleted_list_item",
                       "richText": [
                         { "text": "Running coaching: ", "bold": true },
-                        { "text": "Analyzes your running session metrics to help you improve pace, heart rate–based training, and form, while asking questions to collect qualitative feedback." }
+                        { "text": "Coached on pace, heart rate, and form from session metrics, paired with quick follow-up questions." }
                       ]
                     },
                     {
@@ -153,15 +153,15 @@
                       "type": "bulleted_list_item",
                       "richText": [
                         { "text": "Goal setting: ", "bold": true },
-                        { "text": "A conversational flow to set your goal and get a tailored workout plan based on that goal and your recent biometrics." }
+                        { "text": "Conversational flow to turn your goals and biometrics into a tailored workout plan." }
                       ]
                     },
                     {
                       "id": "pivot-s1-exp-feedback",
                       "type": "bulleted_list_item",
                       "richText": [
-                        { "text": "Subjective post-workout feedback: ", "bold": true },
-                        { "text": "A slider to log your effort after a workout, feeding back into goal setting to tailor your next advice." }
+                        { "text": "Post-workout feedback: ", "bold": true },
+                        { "text": "A quick effort slider that fed back into future coaching advice." }
                       ]
                     }
                   ]

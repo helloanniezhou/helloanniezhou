@@ -8,6 +8,7 @@ import ResumePage from "./pages/ResumePage";
 import CrmPage from "./pages/CrmPage";
 import ProjectSlides from "./pages/ProjectSlides";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
+import DesignSystemPage from "./pages/DesignSystemPage";
 import SketchbookPage from "./pages/SketchbookPage";
 import ScrollReveal from "./components/ScrollReveal";
 import InkTrail from "./components/InkTrail";
@@ -110,6 +111,7 @@ function App() {
             <Route path="/about" element={<Navigate to="/" replace />} />
             <Route path="/resume" element={<ResumePage />} />
             <Route path="/artwork" element={<ArtworkPage />} />
+            <Route path="/design-system" element={<DesignSystemPage />} />
             <Route path="/projects/:slug" element={<LegacyProjectRedirect />} />
             <Route path="/fitness-for-fitbit" element={<Navigate to="/google-health" replace />} />
             <Route path="/:slug" element={<ProjectDetailPage />} />
