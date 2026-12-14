@@ -562,29 +562,72 @@ body {
   padding-block: clamp(8px, 2svh, 24px);
 }
 
-.release-story.is-current, .question-page.reflection.is-current { visibility: visible; }
-
-.question-page.reflection {
-  visibility: hidden;
-  position: absolute;
-  inset: 0 auto auto 50%;
-  transform: translateX(-50%);
-  width: min(92vw, 1200px);
-  pointer-events: none;
+.release-story.is-current { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .day-content.montage .is-current .release-sentence {
+    animation: captionShift 220ms cubic-bezier(.22,.8,.32,1) both;
+  }
+  @keyframes captionShift {
+    from { transform: translateY(3px); filter: blur(2px); }
+    to { transform: translateY(0); filter: blur(0); }
+  }
+  .day-content:has(.watch.playing):not(.montage) .is-current .release-copy {
+    animation: read-in 300ms ease-out both;
+  }
+  @keyframes read-in { from { opacity: 0; } to { opacity: 1; } }
+}
+.opening button { cursor: pointer; }
+.watch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 6px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.watch::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-right: 0;
+  border-left: 8px solid currentColor;
+}
+.watch.playing::before {
+  box-sizing: border-box;
+  width: 8px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 3px;
+}
+.watch:hover, .watch:focus-visible { color: var(--accent); }
+@media (max-width: 380px) {
+  .day-footer { font-size: 12px; }
+  .day-footer .watch { padding: 0; gap: 5px; }
 }
 
-.day-content.reflecting .day-header { visibility: hidden; }
-.day-content.reflecting .day-footer { position: relative; }
-.opening button { cursor: pointer; }
+.opening-copy { position: relative; }
+#watch-year {
+  position: absolute;
+  top: calc(100% + clamp(22px, 4svh, 40px));
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  padding: 0 22px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+#watch-year:hover { background: #252525; }
+#watch-year:focus-visible { outline-offset: 5px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reflection.is-current { animation: settle 260ms ease-out; }
-  .finale.in-view .finale-actions {
-    animation: settle 350ms 900ms both;
-  }
-  .finale .finale-actions:focus-within { animation: none; }
+  .opening:not(.typed) #watch-year { visibility: hidden; }
+  .opening:not(.typed) .letter:not(.shown), #questions p:not(.typed) .letter:not(.shown) { opacity: 0; }
+  .opening.typed #watch-year { animation: settle 280ms ease-out; }
 }
-
 @keyframes settle {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -606,33 +649,21 @@ body {
   line-height: 1.065;
   letter-spacing: -0.045em;
   text-wrap: balance;
+  min-height: var(--caption-height, 0px);
 }
 
 .release-credit {
+  min-height: var(--credit-height, 0px);
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
   margin-top: clamp(22px, 4svh, 50px);
-  border-top: 1px solid #ddd;
 }
 
 .release-label {
-  position: relative;
-  padding-left: 16px;
   color: #666;
   text-wrap: pretty;
-}
-
-.release-label::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.4em;
-  width: 8px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--release-ink);
 }
 
 .release-label strong {
@@ -1085,7 +1116,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
 <body>
   <main>
     <section class="opening question-page" aria-label="Introduction">
-      <p>What did AI change<br>in an ordinary day?</p>
+      <div class="opening-copy">
+        <p>What did AI change<br>in an ordinary day?</p>
+        <button id="watch-year" hidden type="button" class="watch">Watch the year</button>
+      </div>
       <div class="finale-actions">
         <button id="begin-year" type="button">Scroll to begin ↓</button>
       </div>
@@ -1109,16 +1143,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
               <button id="previous-date" aria-label="Previous page">←</button>
               <button id="next-date" aria-label="Next page">→</button>
             </div>
+            <button id="playback" class="watch" type="button">Watch</button>
             <button id="skip-to-end">Skip to the end ↓</button>
           </div>
         </div>
       </div>
     </section>
-    <section class="finale question-page" aria-label="What we do next" tabindex="-1">
-          <p>With all you could do this year,<br>did life get better?</p>
+    <section id="end" class="finale question-page" aria-label="What we do next" tabindex="-1">
+          <div id="questions" aria-live="polite" aria-atomic="true">
+            <p>You could walk inside a photo.<br>Whose face would you look for?</p>
+            <p hidden>Your notes could become a first draft.<br>What would you still write by hand?</p>
+            <p hidden>You could hand off the paperwork.<br>Who got the time you saved?</p>
+            <p hidden>With all you could do this year,<br>did life get better?</p>
+          </div>
           <div class="finale-actions">
             <button type="button" id="return-from-finale">↑ Return to calendar</button>
-            <button type="button" id="restart-year">Back to the first release</button>
+            <button type="button" id="end-playback">Pause</button>
+            <button type="button" id="restart-year" hidden>Back to the first release</button>
             <a href="https://anniezhou.me/" target="_blank" rel="noopener">Annie Zhou</a>
           </div>
     </section>
@@ -1168,7 +1209,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 2,
     "snippet": "Gemini could draw on your Gmail and Google Photos in a single answer.",
     "headline": "Get one answer from Gmail and Google Photos",
-    "humanImpact": "Find the flight number buried in your inbox."
+    "humanImpact": "Ask one question across your emails and photos."
   },
   {
     "date": "2026-01-15",
@@ -1183,7 +1224,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 8,
     "snippet": "Smaller models brought fast image editing to consumer graphics cards.",
     "headline": "Edit images on a home graphics card",
-    "humanImpact": "Edit images on your own computer."
+    "humanImpact": "Generate images quickly on your own computer."
   },
   {
     "date": "2026-01-22",
@@ -1528,7 +1569,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 20,
     "snippet": "Three larger, open models for making music on a local computer.",
     "headline": "Generate music on your own computer",
-    "humanImpact": "Try another take on your computer."
+    "humanImpact": "Generate songs with clearer sound on your computer."
   },
   {
     "date": "2026-04-07",
@@ -1543,7 +1584,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "summary": "Anthropic introduced Mythos Preview through Project Glasswing. Access was limited to selected partners working on software security.",
     "url": "https://www.anthropic.com/glasswing",
     "art": 58,
-    "humanImpact": "Find flaws in everyday software."
+    "humanImpact": "Help security teams find and fix software flaws."
   },
   {
     "date": "2026-04-08",
@@ -1558,7 +1599,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 21,
     "snippet": "The first model in Meta’s Muse family combined visual and verbal reasoning.",
     "headline": "Meta’s first Muse model reads words and images",
-    "humanImpact": "Ask about something you can’t name."
+    "humanImpact": "Ask about something you see but can’t name."
   },
   {
     "date": "2026-04-16",
@@ -1588,7 +1629,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "summary": "Tencent published its world model report, partial code and WorldMirror 2.0 weights. The remaining world generation code followed in May.",
     "url": "https://3d-models.hunyuan.tencent.com/world/",
     "art": 60,
-    "humanImpact": "Rebuild a place from photos."
+    "humanImpact": "Rebuild a place in 3D from photos."
   },
   {
     "date": "2026-04-17",
@@ -1779,7 +1820,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 31,
     "snippet": "Presenters could put themselves into AI videos without a new shoot.",
     "headline": "Appear in a video without filming again",
-    "humanImpact": "Cast your avatar in a video."
+    "humanImpact": "Cast your own avatar in a video."
   },
   {
     "date": "2026-07-24",
@@ -1794,7 +1835,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 32,
     "snippet": "Anthropic made its new coding and research model the default on Claude Max.",
     "headline": "Claude Max gets a new default model",
-    "humanImpact": "Ask Claude to check its work."
+    "humanImpact": "Ask Claude to double-check its own work."
   },
   {
     "date": "2026-07-24",
@@ -1805,7 +1846,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "phase": "Announcement",
     "url": "https://about.fb.com/news/2026/07/meta-ai-muse-spark-doesnt-just-think-it-acts/",
     "art": 74,
-    "humanImpact": "Wake up to your day’s agenda."
+    "humanImpact": "Ask Meta AI to check your calendar."
   },
   {
     "date": "2026-08-12",
@@ -1820,7 +1861,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 33,
     "snippet": "An open model that could revise its plan as tools returned new information.",
     "headline": "An open model that revises its plan as it works",
-    "humanImpact": "Build an agent that changes course."
+    "humanImpact": "Build an assistant that adjusts its plan."
   },
   {
     "date": "2026-08-27",
@@ -1835,7 +1876,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 34,
     "snippet": "Filmmakers gained finer control over how reference footage shaped a shot.",
     "headline": "Control how reference footage shapes a shot",
-    "humanImpact": "Extend a scene to 40 seconds."
+    "humanImpact": "Extend a generated scene to 40 seconds."
   },
   {
     "date": "2026-09-01",
@@ -2003,7 +2044,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "phase": "Announcement",
     "url": "https://mistral.ai/news/mistral-large-4/",
     "art": 77,
-    "humanImpact": "Run an open-weight coding model."
+    "humanImpact": "Give a coding assistant a multistep task."
   },
   {
     "date": "2026-10-07",
@@ -2014,7 +2055,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "phase": "Announcement",
     "url": "https://www.anthropic.com/claude-haiku-5-5",
     "art": 78,
-    "humanImpact": "Split reading among several agents."
+    "humanImpact": "Summarize stacks of documents for less."
   },
   {
     "date": "2026-10-12",
@@ -2029,7 +2070,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 40,
     "snippet": "Two new models for agents that recall context across conversations.",
     "headline": "Agents can recall past conversations",
-    "humanImpact": "Build agents that remember and retry."
+    "humanImpact": "Build an assistant that remembers important details."
   },
   {
     "date": "2026-10-27",
@@ -2059,7 +2100,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.--></head>
     "art": 42,
     "snippet": "Omni could generate 15-second shots and refine them in conversation.",
     "headline": "Make a 15-second shot and refine it in conversation",
-    "humanImpact": "Refine a fifteen-second clip."
+    "humanImpact": "Create and revise a 15-second clip."
   },
   {
     "date": "2026-11-05",
@@ -2352,7 +2393,6 @@ function releaseStory(release) {
 
   const credit = document.createElement("div");
   credit.className = "release-credit";
-  credit.style.setProperty("--release-ink", categoryColors[releaseCategory(release)]);
   credit.append(label, source);
   copy.append(sentence, credit);
   story.append(art, copy);
@@ -2368,13 +2408,13 @@ function showDate(day, previous) {
 
   const outgoing = dateNumber.lastElementChild;
   dateNumber.replaceChildren(next);
-  if (navigating || reduceMotion.matches || !outgoing || outgoing.textContent === next.textContent) return;
+  if (navigating || (playing && selection.montage) || reduceMotion.matches || !outgoing || outgoing.textContent === next.textContent) return;
 
   outgoing.getAnimations().forEach((animation) => animation.cancel());
   outgoing.classList.add("outgoing");
   dateNumber.prepend(outgoing);
   const direction = previous && day.index < previous.index ? -1 : 1;
-  const duration = { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" };
+  const duration = { duration: playing ? Math.min(240, selection.watchMs * 0.4) : 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" };
   next.animate(
     [{ transform: `translateY(${direction * 75}%)`, opacity: 0 }, { transform: "translateY(0)", opacity: 1 }],
     duration,
@@ -2394,25 +2434,25 @@ function adjacentReleaseSlide(dir) {
 let printFade;
 function crossfadePrint(previous, next) {
   printFade?.cancel();
-  if (!previous?.release || !next.release || reduceMotion.matches || navigating) return;
+  if ((playing && (previous?.montage || next.montage)) || !previous?.release || !next.release || reduceMotion.matches || navigating) return;
   const print = previous.story.querySelector(".print");
   printFade = print.animate([
     { opacity: 1, visibility: "visible", zIndex: 1 },
     { opacity: 0, visibility: "visible", zIndex: 1 },
-  ], { duration: 180, easing: "ease-out" });
+  ], { duration: playing ? Math.min(340, next.watchMs * 0.3) : 180, easing: "ease-out" });
 }
 
 function selectSlide(slide) {
   if (selection === slide) return;
   crossfadePrint(selection, slide);
-  calendarContent.classList.toggle("reflecting", !slide.release);
   selection?.story.classList.remove("is-current");
   slide.story.classList.add("is-current");
   const previousDay = selection?.day;
   selection = slide;
-  // Schedule once per arrival, so returning from the question stays on the release.
+  syncCut();
+  // Manual viewing also leads into the closing sequence unless playback was paused.
   clearTimeout(finaleTimer);
-  if (slide === slides.at(-1) && !navigating) {
+  if (slide === slides.at(-1) && !navigating && !playing && !watched) {
     finaleTimer = setTimeout(showFinale, finalReadingTime);
   }
   const { day } = slide;
@@ -2434,24 +2474,6 @@ function selectSlide(slide) {
   if (calendar.getBoundingClientRect().top <= 0.5 && location.hash !== hash) history.replaceState(null, "", hash);
 }
 
-const reflections = [
-  ["January – March", "You could walk inside a photo.", "Whose face would you look for?"],
-  ["April – June", "A first draft could be ready by morning.", "What would you still write by hand?"],
-  ["July – September", "You could hand off the paperwork.", "Who got the time you saved?"],
-];
-
-function addReflection(quarter) {
-  const [period, memory, question] = reflections[quarter];
-  const story = document.createElement("article");
-  story.className = "reflection question-page";
-  story.setAttribute("aria-label", period);
-  const line = document.createElement("p");
-  line.append(memory, document.createElement("br"), question);
-  story.append(line);
-  impact.append(story);
-  slides.push({ id: "reflection-" + (quarter + 1), story, day: slides.at(-1).day, index: slides.length });
-}
-
 function renderCalendar() {
   const releasesByDate = new Map();
   for (const release of allItems) {
@@ -2461,7 +2483,6 @@ function renderCalendar() {
 
   const calendarFragment = document.createDocumentFragment();
   for (let month = 0; month < 12; month++) {
-    if (month > 0 && month % 3 === 0) addReflection(month / 3 - 1);
     const row = document.createElement("div");
     const initial = document.createElement("b");
     initial.textContent = monthFormat.format(new Date(2026, month, 1))[0];
@@ -2512,14 +2533,41 @@ function renderCalendar() {
 // Native scroll momentum can carry a gesture across multiple releases.
 const calendar = document.getElementById("calendar-scroll");
 const pixelsPerRelease = 240;
-const pixelsPerReflection = 1080;
 const opening = document.querySelector(".opening");
+
+// Readable moments in chronological order. The other prints form short sequences.
+const holds = new Map(Object.entries({
+  "chatgpt-health": 3600,
+  "cowork": 3300,
+  "personal-intelligence": 3050,
+  "project-genie": 3250,
+  "lyria-3": 3400,
+  "muse-spark": 3100,
+  "opus-47": 2300,
+  "hy-world-2": 2700,
+  "siri": 2800,
+  "gpt-6": 2600,
+  "openai-dots": 2700,
+  "genie-4": 2650,
+  "scribe-v3": 3400,
+  "midjourney-v9": 3200,
+  "gpt-63": 4300,
+}));
+const reflectionMs = 5000;
+function syncCut() {
+  calendarContent.classList.toggle("montage", playing && selection.montage && !reduceMotion.matches);
+}
 
 function layoutStops() {
   let distance = 0;
   for (const slide of slides) {
+    // Ease into the year, accelerate through work, then slow the final images.
+    const month = Number(slide.day.date.slice(5, 7));
+    const cut = month <= 1 ? 280 : month <= 5 ? 180 : month <= 10 ? 120 : 160;
+    slide.montage = !holds.has(slide.id);
+    slide.watchMs = holds.get(slide.id) ?? cut;
     slide.offset = distance;
-    distance += slide.release ? pixelsPerRelease : pixelsPerReflection;
+    distance += pixelsPerRelease;
   }
   calendar.style.setProperty("--scroll-distance", distance + "px");
 }
@@ -2592,6 +2640,16 @@ nextDate.addEventListener("click", () => {
 
 document.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (finale.getBoundingClientRect().top < innerHeight * .4) {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      setQuestion(questionIndex + (event.key === "ArrowRight" ? 1 : -1));
+    } else if (event.code === "Space" && !event.target.closest("button, a") && !endPlayback.hidden) {
+      event.preventDefault();
+      endPlayback.click();
+    }
+    return;
+  }
   if (miniCalendar.contains(event.target)) return;
   if (event.key === "ArrowRight" && calendar.getBoundingClientRect().top > 1) {
     event.preventDefault();
@@ -2620,7 +2678,7 @@ async function transitionTo(destination, navigate) {
     return;
   }
 
-  const forward = destination === finale;
+  const forward = destination === finale || opening.getBoundingClientRect().bottom > 1;
   const origin = forward ? calendarContent : (opening.getBoundingClientRect().bottom > 1 ? opening : finale);
   const distance = forward ? 18 : -18;
   const resting = { opacity: 1, transform: "translateY(0)" };
@@ -2633,6 +2691,7 @@ async function transitionTo(destination, navigate) {
 
     // Jump between sections while faded out, without cycling through releases.
     navigate();
+    if (destination === finale) return;
     await destination.animate([
       { opacity: 0, transform: `translateY(${distance}px)` },
       resting,
@@ -2642,7 +2701,87 @@ async function transitionTo(destination, navigate) {
   }
 }
 
+// Playback uses the same stops as manual navigation. Never capture the wheel.
+const playback = document.getElementById("playback");
+let playing = false;
+let watched = false;
+let playTimer;
+let deadline;
+let pausedSlide;
+let remaining;
+
+function pauseWatch() {
+  if (!playing) return;
+  playing = false;
+  syncCut();
+  clearTimeout(playTimer);
+  pausedSlide = selection;
+  remaining = Math.max(100, deadline - performance.now());
+  playback.textContent = "Resume";
+  playback.classList.remove("playing");
+}
+
+function queueNext() {
+  const duration = selection === pausedSlide ? remaining : (reduceMotion.matches && selection.montage ? 2800 : selection.watchMs);
+  pausedSlide = null;
+  deadline = performance.now() + duration;
+  playTimer = setTimeout(() => {
+    if (selection === slides.at(-1)) {
+      showFinale();
+      return;
+    }
+    goToSlide(selection.index + 1);
+    queueNext();
+  }, duration);
+}
+
+function startWatch() {
+  clearTimeout(finaleTimer);
+  goToSlide(selection.index);
+  watched = playing = true;
+  syncCut();
+  playback.textContent = "Pause";
+  playback.classList.add("playing");
+  queueNext();
+}
+
+function toggleWatch() {
+  if (playing) pauseWatch();
+  else startWatch();
+}
+
+document.getElementById("watch-year").addEventListener("click", () => {
+  transitionTo(calendarContent, () => {
+    pausedSlide = null;
+    goToSlide(0);
+    playback.focus({ preventScroll: true });
+    startWatch();
+  });
+});
+playback.addEventListener("click", toggleWatch);
+window.addEventListener("wheel", pauseWatch, { passive: true });
+window.addEventListener("touchmove", pauseWatch, { passive: true });
+window.addEventListener("hashchange", pauseWatch);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) pauseWatch();
+});
+calendar.addEventListener("click", event => {
+  if (!playback.contains(event.target)) pauseWatch();
+}, true);
+document.addEventListener("keydown", event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.code === "Space" && !event.target.closest("button, a") &&
+      calendar.getBoundingClientRect().top <= 0 && finale.getBoundingClientRect().top >= innerHeight - 1) {
+    event.preventDefault();
+    if (!event.repeat) toggleWatch();
+  } else if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(event.key)) {
+    pauseWatch();
+  }
+}, true);
+
 function showFinale() {
+  pauseWatch();
+  pausedSlide = null;
   clearTimeout(finaleTimer);
   const index = selection.index;
   transitionTo(finale, () => {
@@ -2679,15 +2818,125 @@ function openHashRelease() {
   else followScroll();
 }
 
+// Keep the complete line layout and an uninterrupted reading order for screen readers.
+function prepareQuestion(page) {
+  const paragraph = page === opening ? page.querySelector("p") : page;
+  const lines = [...paragraph.childNodes].filter(node => node.nodeType === Node.TEXT_NODE);
+  const fullText = lines.map(line => line.textContent).join(" ");
+  const interval = page === opening ? 36 : 1400 / fullText.length;
+  let delay = 100;
+  for (const line of lines) {
+    const fragment = document.createDocumentFragment();
+    for (const character of line.textContent) {
+      const letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = character;
+      letter.dataset.delay = Math.round(delay);
+      fragment.append(letter);
+      delay += interval;
+    }
+    line.replaceWith(fragment);
+    delay += page === opening ? 150 : 320;
+  }
+}
+
+// Reveal controls only after the last character has been painted.
+const typingFrames = new WeakMap();
+function typeQuestion(page) {
+  cancelAnimationFrame(typingFrames.get(page));
+  const letters = page.querySelectorAll(".letter");
+  page.classList.remove("typed");
+  letters.forEach(letter => letter.classList.remove("shown"));
+  let cursor = 0;
+  let finishedAt;
+  const start = performance.now();
+  function tick(now) {
+    const elapsed = now - start;
+    while (cursor < letters.length && elapsed >= Number(letters[cursor].dataset.delay)) {
+      letters[cursor++].classList.add("shown");
+    }
+    if (cursor === letters.length && !finishedAt) finishedAt = now;
+    if (reduceMotion.matches || (finishedAt && now - finishedAt >= 160)) {
+      page.classList.add("typed");
+      if (page === opening) document.getElementById("watch-year").hidden = false;
+      return;
+    }
+    typingFrames.set(page, requestAnimationFrame(tick));
+  }
+  tick(start);
+}
+
+// Only start typing on entry or when the question changes.
+const questions = [...finale.querySelectorAll("#questions p")];
+const endPlayback = document.getElementById("end-playback");
+let questionIndex = 0;
+let endTimer;
+let endVisible = false;
+let endPaused = false;
+let activeQuestion = null;
+
+function setQuestion(index) {
+  clearTimeout(endTimer);
+  questionIndex = Math.max(0, Math.min(questions.length - 1, index));
+  questions.forEach((line, i) => { line.hidden = i !== questionIndex; });
+  const current = endVisible ? questions[questionIndex] : null;
+  if (activeQuestion !== current) {
+    if (activeQuestion) {
+      cancelAnimationFrame(typingFrames.get(activeQuestion));
+      activeQuestion.classList.remove("typed");
+      activeQuestion.querySelectorAll(".shown").forEach(letter => letter.classList.remove("shown"));
+    }
+    activeQuestion = current;
+    if (current) typeQuestion(current);
+  }
+  const last = questionIndex === questions.length - 1;
+  if (last && document.activeElement === endPlayback) finale.focus({preventScroll:true});
+  endPlayback.hidden = last;
+  restartYear.hidden = !last;
+  endPlayback.textContent = endPaused ? "Resume" : "Pause";
+  if (endVisible && !last && !endPaused && !document.hidden) {
+    endTimer = setTimeout(() => setQuestion(questionIndex + 1), reflectionMs);
+  }
+}
+
+endPlayback.addEventListener("click", () => {
+  endPaused = !endPaused;
+  setQuestion(questionIndex);
+});
+document.addEventListener("visibilitychange", () => {
+  if (endVisible) setQuestion(questionIndex);
+});
 new IntersectionObserver(([entry]) => {
-  finale.classList.toggle("in-view", entry.isIntersecting && entry.intersectionRatio >= 0.6);
-}, { threshold: 0.6 }).observe(finale);
+  endVisible = entry.intersectionRatio >= .6;
+  if (!endVisible) endPaused = false;
+  setQuestion(endVisible ? questionIndex : 0);
+}, { threshold: .6 }).observe(finale);
 
 renderCalendar();
+
+// Reserve the tallest caption at this width so the first line and credits stay fixed.
+const captions = [...impact.querySelectorAll(".release-sentence")];
+const credits = [...impact.querySelectorAll(".release-credit")];
+function alignCaptions() {
+  impact.style.removeProperty("--credit-height");
+  impact.style.removeProperty("--caption-height");
+  const height = Math.max(...captions.map(el => el.getBoundingClientRect().height));
+  const creditHeight = Math.max(...credits.map(el => el.getBoundingClientRect().height));
+  impact.style.setProperty("--credit-height", creditHeight + "px");
+  impact.style.setProperty("--caption-height", height + "px");
+}
+alignCaptions();
+window.addEventListener("resize", alignCaptions);
+document.fonts.ready.then(alignCaptions);
+prepareQuestion(opening);
+questions.forEach(prepareQuestion);
+typeQuestion(opening);
 layoutStops();
 openHashRelease();
 window.addEventListener("hashchange", openHashRelease);
 window.addEventListener("scroll", () => {
+  // Catch scrollbar drags as well as assistive scrolling.
+  if (playing && Math.abs(calendar.getBoundingClientRect().top + selection.offset) > 1) pauseWatch();
   const questionTop = finale.getBoundingClientRect().top;
   if (questionTop >= innerHeight) returnIndex = undefined;
   if (window.scrollY < previousScrollY || questionTop <= 1) clearTimeout(finaleTimer);
